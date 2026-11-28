@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "definition": "Separate Section 5 application checklist. Each obligation has equal weight, and implemented denotes proposed proof source, not a kernel-checked theorem. Validated requires the exact-head module build and clean partial axiom report. Full release replay remains an additional gate. The 43 core obligations and the aged appendix are not included.",
+  "tracks": [
+    {
+      "id": "P",
+      "name": "General profile representation",
+      "scope": "application",
+      "items": [
+        {
+          "id": "P01",
+          "title": "Count-profile calculus and interval equality",
+          "module": "AxiomatizedMilliken.Applications.ProfileCount",
+          "status": "implemented",
+          "declarations": [
+            "AxiomatizedMilliken.Applications.ProfileCount.badSteps_trunc",
+            "AxiomatizedMilliken.Applications.ProfileCount.count_eq_iff_interval",
+            "AxiomatizedMilliken.Applications.ProfileCount.profile_pullback",
+            "AxiomatizedMilliken.Applications.ProfileCount.profile_mono",
+            "AxiomatizedMilliken.Applications.ProfileCount.profile_empty",
+            "AxiomatizedMilliken.Applications.ProfileCount.profile_eq_iff_interval",
+            "AxiomatizedMilliken.Applications.ProfileCount.profile_zero_completion"
+          ]
+        },
+        {
+          "id": "P02",
+          "title": "Labelled and hereditary endpoint-rule equivalence",
+          "module": "AxiomatizedMilliken.Applications.LabelledRules",
+          "status": "implemented",
+          "declarations": [
+            "AxiomatizedMilliken.Applications.LabelledRule.boring_pullback_iff",
+            "AxiomatizedMilliken.Applications.LabelledRule.boring_iff_set_boring",
+            "AxiomatizedMilliken.Applications.LabelledRule.ofBoringFamily",
+            "AxiomatizedMilliken.Applications.LabelledRule.recovered_family_iff"
+          ]
+        },
+        {
+          "id": "P03",
+          "title": "Sorted profile certificate to hereditary rule",
+          "module": "AxiomatizedMilliken.Applications.ProfileCertificate",
+          "status": "implemented",
+          "declarations": [
+            "AxiomatizedMilliken.Applications.Certificate.labelledRule",
+            "AxiomatizedMilliken.Applications.Certificate.step_iff_rule",
+            "AxiomatizedMilliken.Applications.Certificate.system_step_iff"
+          ]
+        },
+        {
+          "id": "P04",
+          "title": "General certificate whole-interval equivalence",
+          "module": "AxiomatizedMilliken.Applications.ProfileRepresentation",
+          "status": "implemented",
+          "declarations": [
+            "AxiomatizedMilliken.Applications.Certificate.interval_iff_value"
+          ]
+        },
+        {
+          "id": "P05",
+          "title": "Count profiles packaged as a certificate, exact recovery",
+          "module": "AxiomatizedMilliken.Applications.ProfileRepresentation",
+          "status": "implemented",
+          "declarations": [
+            "AxiomatizedMilliken.Applications.ProfileCount.certificate",
+            "AxiomatizedMilliken.Applications.ProfileCount.recovered_step_iff",
+            "AxiomatizedMilliken.Applications.ProfileCount.recovered_interval_iff"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "W",
+      "name": "Passing-pattern word-tree monoid",
+      "scope": "application",
+      "items": [
+        {
+          "id": "W01",
+          "title": "Full-level profile preservation gives shape compatibility",
+          "module": "AxiomatizedMilliken.Applications.ShapeProfile",
+          "status": "implemented",
+          "declarations": [
+            "AxiomatizedMilliken.Applications.ShapeProfile.preserves_family",
+            "AxiomatizedMilliken.Applications.ShapeProfile.interval_of_full",
+            "AxiomatizedMilliken.Applications.ShapeProfile.shape_compatibility",
+            "AxiomatizedMilliken.Applications.ShapeProfile.profileRamsey"
+          ]
+        },
+        {
+          "id": "W02",
+          "title": "Passing-pattern calculus and masked replay",
+          "module": "AxiomatizedMilliken.Applications.PassingPatterns",
+          "status": "implemented",
+          "declarations": [
+            "AxiomatizedMilliken.Applications.PassingPatterns.realized_functional",
+            "AxiomatizedMilliken.Applications.PassingPatterns.boring_column_iff",
+            "AxiomatizedMilliken.Applications.PassingPatterns.profile_pullback",
+            "AxiomatizedMilliken.Applications.PassingPatterns.pullProfile_id",
+            "AxiomatizedMilliken.Applications.PassingPatterns.pullProfile_comp",
+            "AxiomatizedMilliken.Applications.PassingPatterns.pullProfile_mono",
+            "AxiomatizedMilliken.Applications.PassingPatterns.empty_labels",
+            "AxiomatizedMilliken.Applications.PassingPatterns.zero_completion",
+            "AxiomatizedMilliken.Applications.PassingPatterns.append_preserves"
+          ]
+        },
+        {
+          "id": "W03",
+          "title": "Actual full word-tree certificate and one-step rule",
+          "module": "AxiomatizedMilliken.Applications.WordProfiles",
+          "status": "implemented",
+          "declarations": [
+            "AxiomatizedMilliken.Applications.WordProfiles.appendNode_covBy",
+            "AxiomatizedMilliken.Applications.WordProfiles.appendNode_surjective_child",
+            "AxiomatizedMilliken.Applications.WordProfiles.labelling",
+            "AxiomatizedMilliken.Applications.WordProfiles.columns_succ",
+            "AxiomatizedMilliken.Applications.WordProfiles.columns_pullback",
+            "AxiomatizedMilliken.Applications.WordProfiles.ignored_last_zero",
+            "AxiomatizedMilliken.Applications.WordProfiles.certificate",
+            "AxiomatizedMilliken.Applications.WordProfiles.step_iff_masked_replay"
+          ]
+        },
+        {
+          "id": "W04",
+          "title": "Full-profile induction and unconditional Ramsey corollary",
+          "module": "AxiomatizedMilliken.Applications.PassingRamsey",
+          "status": "implemented",
+          "declarations": [
+            "AxiomatizedMilliken.Applications.WordProfiles.appendAt_split",
+            "AxiomatizedMilliken.Applications.WordProfiles.first_edge",
+            "AxiomatizedMilliken.Applications.WordProfiles.image_profile",
+            "AxiomatizedMilliken.Applications.WordProfiles.preservesFull",
+            "AxiomatizedMilliken.Applications.WordProfiles.passing_shape_compatibility",
+            "AxiomatizedMilliken.Applications.WordProfiles.passingMonoid",
+            "AxiomatizedMilliken.Applications.WordProfiles.passingRamsey"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "X",
+      "name": "Concrete obstructions and illustrative examples",
+      "scope": "application",
+      "items": [
+        {
+          "id": "X01",
+          "title": "Joint versus transversal constraints",
+          "module": null,
+          "status": "open",
+          "declarations": []
+        },
+        {
+          "id": "X02",
+          "title": "Constant-column parity obstruction and closed monoid",
+          "module": null,
+          "status": "open",
+          "declarations": []
+        },
+        {
+          "id": "X03",
+          "title": "Nonautomatic shape compatibility on the binary tree",
+          "module": null,
+          "status": "open",
+          "declarations": []
+        }
+      ]
+    }
+  ]
+}

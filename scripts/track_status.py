@@ -17,11 +17,12 @@ def run(args):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--ledger", type=Path, default=ROOT / "docs/validation-tracks.json")
     ap.add_argument("--build-log", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
-    ledger = json.loads((ROOT / "docs/validation-tracks.json").read_text())
+    ledger = json.loads(args.ledger.read_text())
     head = run(["git", "rev-parse", "HEAD"])
     log = args.build_log.read_text(errors="replace")
     # The root build directory is not restored from a cache in this workflow.
@@ -77,13 +78,17 @@ def main():
         return dict(total=n, implemented=imp, validated=val,
                     implementation_pct=round(100*imp/n, 1),
                     validation_pct=round(100*val/n, 1))
-    evidence = dict(head=head, built_modules=sorted(built),
+    evidence = dict(head=head, ledger=args.ledger.name, built_modules=sorted(built),
                     audit_ok=audit_ok, diagnostic=diagnostic,
-                    tracks=summary, main=total("main"), overall=total(None),
+                    tracks=summary, overall=total(None),
                     validated_ids=sorted(validated))
+    if any(t["scope"] == "main" for t in summary):
+        evidence["main"] = total("main")
+        print("Main theorem:", evidence["main"])
+        print("Overall (including Ellentuck):", evidence["overall"])
+    else:
+        print("Application validation:", evidence["overall"])
     (args.out / "track-status.json").write_text(json.dumps(evidence, indent=2) + "\n")
-    print("Main theorem:", evidence["main"])
-    print("Overall (including Ellentuck):", evidence["overall"])
     if diagnostic:
         raise SystemExit(1)
 

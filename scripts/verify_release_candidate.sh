@@ -13,7 +13,18 @@ mkdir -p "$logdir"
   python3 scripts/check_source.py
   build_rc=0
   lake build AxiomatizedMilliken 2>&1 | tee "$logdir/build.log" || build_rc=$?
-  python3 scripts/track_status.py --build-log "$logdir/build.log" --out "$logdir"
+  # Keep the original 43 core obligations and their evidence independent
+  # of the additional application checks. Use the same build and exact
+  # revision, but separate partial axiom reports.
+  core_audit_rc=0
+  application_audit_rc=0
+  python3 scripts/track_status.py --build-log "$logdir/build.log" --out "$logdir" || core_audit_rc=$?
+  python3 scripts/track_status.py --ledger docs/application-tracks.json \
+    --build-log "$logdir/build.log" --out "$logdir/applications" || application_audit_rc=$?
+  if test "$core_audit_rc" -ne 0 || test "$application_audit_rc" -ne 0; then
+    echo "Partial audit failed at $head; see both track reports"
+    exit 1
+  fi
   if test "$build_rc" -ne 0; then
     echo "Build failed at $head; see the partial per-track report"
     exit "$build_rc"
