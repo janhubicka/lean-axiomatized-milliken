@@ -151,3 +151,11 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Cone.outside_cones_not_demand
 #print axioms AxiomatizedMilliken.dimensionStep_of_stabilization
 #print axioms AxiomatizedMilliken.denseMatrix_of_stabilization
+#print axioms AxiomatizedMilliken.Refinement.nodeValue_le_iff
+#print axioms AxiomatizedMilliken.Refinement.nodeValue_injective
+#print axioms AxiomatizedMilliken.Refinement.exists_direction
+#print axioms AxiomatizedMilliken.Refinement.direction_below
+#print axioms AxiomatizedMilliken.Refinement.mapStrong
+#print axioms AxiomatizedMilliken.Refinement.compose
+#print axioms AxiomatizedMilliken.Refinement.compose_refines
+#print axioms AxiomatizedMilliken.Refinement.compose_frontier

@@ -1,6 +1,5 @@
 import AxiomatizedMilliken.Refinement
 import AxiomatizedMilliken.Density
-import AxiomatizedMilliken.SectionMatrix
 
 /-!
 # Transport of one-step density through a safe strong refinement

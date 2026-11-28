@@ -35,3 +35,4 @@ import AxiomatizedMilliken.SectionMatrix
 import AxiomatizedMilliken.RefinementDensity
 import AxiomatizedMilliken.ConeChildCoverage
 import AxiomatizedMilliken.StabilizationAssembly
+import AxiomatizedMilliken.RefinementComposition
