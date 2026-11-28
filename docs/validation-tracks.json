@@ -222,15 +222,21 @@
         "Refinement",
         "Localization",
         "StrongFromDensity",
-        "Stabilization"
+        "Stabilization",
+        "IntrinsicGeometry",
+        "SafeFusion"
       ],
       "items": [
         {
           "id": "D01",
           "title": "Intrinsic trees and transported boringness",
-          "status": "open",
-          "module": null,
-          "declarations": []
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Refinement",
+          "declarations": [
+            "AxiomatizedMilliken.Intrinsic.tower",
+            "AxiomatizedMilliken.Refinement.boringInterval_iff",
+            "AxiomatizedMilliken.Refinement.admissible_iff"
+          ]
         },
         {
           "id": "D02",
@@ -256,9 +262,14 @@
         {
           "id": "D05",
           "title": "Protected fusion and preservation of previous decisions",
-          "status": "open",
-          "module": null,
-          "declarations": []
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.SafeFusion",
+          "declarations": [
+            "AxiomatizedMilliken.System.ProtectedSequence.limit",
+            "AxiomatizedMilliken.System.ProtectedSequence.limit_refines",
+            "AxiomatizedMilliken.System.ProtectedSequence.limit_approx",
+            "AxiomatizedMilliken.System.ProtectedSequence.limit_preserves"
+          ]
         },
         {
           "id": "D06",

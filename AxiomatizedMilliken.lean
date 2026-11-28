@@ -14,3 +14,6 @@ import AxiomatizedMilliken.ResponseTable
 import AxiomatizedMilliken.LevelTower
 import AxiomatizedMilliken.ResponseTower
 import AxiomatizedMilliken.Spectator
+import AxiomatizedMilliken.IntrinsicGeometry
+import AxiomatizedMilliken.Refinement
+import AxiomatizedMilliken.SafeFusion

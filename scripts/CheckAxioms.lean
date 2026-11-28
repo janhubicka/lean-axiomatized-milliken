@@ -58,3 +58,13 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.System.spectatorValue_neutral
 #print axioms AxiomatizedMilliken.System.spectatorValue_ancestor
 #print axioms AxiomatizedMilliken.System.admissible_neutral
+#print axioms AxiomatizedMilliken.Intrinsic.tower
+#print axioms AxiomatizedMilliken.Refinement.decode_ancestor
+#print axioms AxiomatizedMilliken.Refinement.decode_zero_first
+#print axioms AxiomatizedMilliken.Refinement.boringStep_iff
+#print axioms AxiomatizedMilliken.Refinement.boringInterval_iff
+#print axioms AxiomatizedMilliken.Refinement.admissible_iff
+#print axioms AxiomatizedMilliken.System.ProtectedSequence.limit
+#print axioms AxiomatizedMilliken.System.ProtectedSequence.limit_refines
+#print axioms AxiomatizedMilliken.System.ProtectedSequence.limit_approx
+#print axioms AxiomatizedMilliken.System.ProtectedSequence.limit_preserves
