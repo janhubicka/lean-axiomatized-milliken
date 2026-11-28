@@ -60,9 +60,15 @@
         {
           "id": "A203",
           "title": "Immediate-successor age map (move one base vertex into test)",
-          "status": "open",
-          "module": null,
-          "declarations": []
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Aged.ImmediateSuccessor",
+          "declarations": [
+            "AxiomatizedMilliken.Aged.moveVertexEmbedding",
+            "AxiomatizedMilliken.Aged.move_vertex_good_iff",
+            "AxiomatizedMilliken.Aged.successorMap_injective",
+            "AxiomatizedMilliken.Aged.successor_age",
+            "AxiomatizedMilliken.Aged.age_eq_iff"
+          ]
         },
         {
           "id": "A204",

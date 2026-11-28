@@ -20,3 +20,5 @@ import AxiomatizedMilliken.Applications.AlternatingPadding
 import AxiomatizedMilliken.Aged.ZeroRays
 
 import AxiomatizedMilliken.Aged.FreeAmalgamation
+
+import AxiomatizedMilliken.Aged.ImmediateSuccessor

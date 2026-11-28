@@ -452,3 +452,17 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Aged.exists_minimalBad
 #print axioms AxiomatizedMilliken.Aged.minimalBad_forb_iff
 #print axioms AxiomatizedMilliken.Aged.freeClosed_iff_forb
+
+#print axioms AxiomatizedMilliken.Aged.age_natural
+#print axioms AxiomatizedMilliken.Aged.pullAge_id
+#print axioms AxiomatizedMilliken.Aged.pullAge_comp
+#print axioms AxiomatizedMilliken.Aged.pullAge_mono
+#print axioms AxiomatizedMilliken.Aged.age_eq_iff
+#print axioms AxiomatizedMilliken.Aged.age_subset_of_base_embedding
+#print axioms AxiomatizedMilliken.Aged.age_empty_constant
+#print axioms AxiomatizedMilliken.Aged.free_of_embedding_cover
+#print axioms AxiomatizedMilliken.Aged.age_zero_completion
+#print axioms AxiomatizedMilliken.Aged.moveVertexEmbedding
+#print axioms AxiomatizedMilliken.Aged.move_vertex_good_iff
+#print axioms AxiomatizedMilliken.Aged.successorMap_injective
+#print axioms AxiomatizedMilliken.Aged.successor_age
