@@ -266,3 +266,5 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.SingleTree.pushApprox_trunc
 #print axioms AxiomatizedMilliken.SingleTree.pushApprox_top
 #print axioms AxiomatizedMilliken.SingleTree.pullApprox_trunc
+#print axioms AxiomatizedMilliken.SingleTree.compose_fixed_prefix
+#print axioms AxiomatizedMilliken.SingleTree.relative_in_refinement_of_dense
