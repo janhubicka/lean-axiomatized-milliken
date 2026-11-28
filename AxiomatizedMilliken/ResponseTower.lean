@@ -59,8 +59,8 @@ theorem zero_tableAt {n : ℕ} (f : ResponseTable F controller row n)
     (tableAt F controller row ((tower F controller row).encode f.zeroExtend)).value v =
       F.zeroStep row (f.value (AtLevel.ancestor (F.tree controller) (Nat.le_succ n) v)) := by
   change ((tower F controller row).decode ((tower F controller row).encode f.zeroExtend)).value v = _
-  rw [LevelTower.decode_encode]
-  exact f.zeroExtend_value v
+  exact (congrArg (fun g : ResponseTable F controller row (n + 1) => g.value v)
+    ((tower F controller row).decode_encode f.zeroExtend)).trans (f.zeroExtend_value v)
 
 end ResponseTable
 end

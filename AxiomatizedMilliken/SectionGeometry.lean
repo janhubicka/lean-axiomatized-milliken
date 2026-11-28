@@ -60,7 +60,8 @@ theorem spectatorNode_ancestor {m n : ℕ} (h : m ≤ n)
   change (⟨star, S.spectatorValue star
     (AtLevel.ancestor (S.spectatorTree star) h v)⟩ : S.forest.Node m) =
     ⟨star, AtLevel.ancestor (S.forest.tree star) h (S.spectatorValue star v)⟩
-  rw [S.spectatorValue_ancestor]
+  exact congrArg (fun x : AtLevel (S.forest.tree star) m =>
+    (⟨star, x⟩ : S.forest.Node m)) (S.spectatorValue_ancestor star h v)
 
 /-- One new coordinate, with evaluation into its original row. The
 spectator row ignores the table argument and returns the chosen controller.
@@ -127,8 +128,9 @@ def responseRow (i : Fin d) (hi : i ≠ star) : Row S star i where
         AtLevel (responseTower S star i).ambient (n + 1))).value v =
       S.forest.zeroStep i (((responseTower S star i).decode x).value
         (AtLevel.ancestor (S.spectatorTree star) (Nat.le_succ n) v))
-    rw [LevelTower.decode_zeroChild]
-    exact ((responseTower S star i).decode x).zeroExtend_value v
+    exact (congrArg (fun f : ResponseTable (pair S star i) 0 1 (n + 1) => f.value v)
+      ((responseTower S star i).decode_zeroChild x)).trans
+      (((responseTower S star i).decode x).zeroExtend_value v)
   at_spectator := by
     intro n v x h
     exact (hi h).elim

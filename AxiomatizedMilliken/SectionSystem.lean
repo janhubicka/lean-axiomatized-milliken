@@ -110,7 +110,8 @@ theorem evalFrontier_ancestor {m n : ℕ} (h : m ≤ n)
   unfold evalFrontier
   rw [Set.image_union, Set.image_singleton, spectatorNode_ancestor S star h]
   simp only [Set.image_image]
-  congr 1
+  apply congrArg (fun Y : Set (S.forest.Node m) =>
+    Y ∪ {S.forest.ancestor h (spectatorNode S star v)})
   apply congrArg (fun f : (forest S star).Node n → S.forest.Node m => f '' X)
   funext x
   exact evalNode_ancestor S star h v x
@@ -143,13 +144,13 @@ theorem evalFrontier_tuple {n : ℕ} (v : Controller S star n)
     evalFrontier S star v ((forest S star).tupleSet x) =
       S.forest.tupleSet (evalTuple S star v x) := by
   unfold evalFrontier
-  rw [eval_tupleSet S star]
+  rw [eval_tupleSet S star v x]
   apply Set.union_eq_left.mpr
   intro z hz
   have he : z = spectatorNode S star v := hz
   subst z
   refine ⟨star, ?_⟩
-  exact (evalNode_star S star v (x star))
+  exact evalNode_star S star v (x star)
 
 /-- Reduced admissibility tests every controller, even though the
 colouring below selects just one. -/

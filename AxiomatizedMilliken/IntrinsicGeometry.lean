@@ -31,8 +31,12 @@ theorem truncate_le {m n : ℕ} (h : m ≤ n) (x : Level R n) :
 theorem truncate_eq_of_le {m n : ℕ} (h : m ≤ n) (x : Level R m) (y : Level R n)
     (hxy : x.val ≤ y.val) : truncate R h y = x := by
   apply Subtype.ext
-  exact T.eq_of_common_descendant_of_level_eq (truncate_le R h y) hxy
-    ((truncate R h y).property.2.trans x.property.2.symm)
+  have hl := truncate_le R h y
+  have he : T.level (truncate R h y).val = T.level x.val :=
+    (truncate R h y).property.2.trans x.property.2.symm
+  rcases le_total_of_directed hl hxy with h₁ | h₂
+  · exact (T.eq_of_le_of_level_eq h₁ he.symm).symm
+  · exact T.eq_of_le_of_level_eq h₂ he
 
 theorem truncate_comp {l m n : ℕ} (hl : l ≤ m) (hm : m ≤ n)
     (x : Level R n) :
@@ -41,6 +45,7 @@ theorem truncate_comp {l m n : ℕ} (hl : l ≤ m) (hm : m ≤ n)
   apply truncate_eq_of_le
   exact (truncate_le R hl (truncate R hm x)).trans (truncate_le R hm x)
 
+include hz in
 theorem next_zero_exists {n : ℕ} (x : Level R n) :
     ∃ y : Level R (n + 1), z x.val ≤ y.val := by
   obtain ⟨y, hy, _⟩ := R.successor_unique n x.val x.property.1 x.property.2
@@ -59,11 +64,11 @@ def tower : LevelTower where
   finite := fun n => (R.sourceLevel_finite n).to_subtype
   root := ⟨R.root, R.root_mem, R.root_level⟩
   root_unique := by
-    intro x
+    rintro ⟨x, hx⟩
     apply Subtype.ext
-    have he := x.property
-    rw [R.sourceLevel_zero_eq_singleton] at he
-    exact he
+    change x ∈ R.sourceLevel 0 at hx
+    rw [R.sourceLevel_zero_eq_singleton] at hx
+    exact hx
   truncate := truncate R
   truncate_self := fun x => truncate_eq_of_le R _ x x le_rfl
   truncate_comp := truncate_comp R
@@ -109,8 +114,9 @@ theorem decode_ancestor (i : Fin d) {m n : ℕ} (h : m ≤ n)
   apply AtLevel.ancestor_eq_of_le
   change ((tower R i).decode (AtLevel.ancestor ((forest R).tree i) h x)).val ≤
     ((tower R i).decode x).val
-  rw [LevelTower.decode_ancestor]
-  exact Intrinsic.truncate_le (R.strong i) h ((tower R i).decode x)
+  have he := (tower R i).decode_ancestor h x
+  have hh := Intrinsic.truncate_le (R.strong i) h ((tower R i).decode x)
+  exact le_of_eq_of_le (congrArg Subtype.val he) hh
 
 theorem decodeNode_ancestor {m n : ℕ} (h : m ≤ n) (x : (forest R).Node n) :
     decodeNode R ((forest R).ancestor h x) =

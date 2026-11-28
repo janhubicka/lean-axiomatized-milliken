@@ -111,9 +111,8 @@ theorem spectatorValue_ancestor {m n : ℕ} (h : m ≤ n)
     (x : AtLevel (S.spectatorTree i) n) :
     S.spectatorValue i (AtLevel.ancestor (S.spectatorTree i) h x) =
       AtLevel.ancestor (S.forest.tree i) h (S.spectatorValue i x) := by
-  unfold spectatorValue
-  rw [LevelTower.decode_ancestor]
-  rfl
+  exact congrArg (fun z : S.SpectatorLevel i m => z.val)
+    ((S.spectatorTower i).decode_ancestor h x)
 
 /-- Every admissible cell supplies a neutral spectator coordinate. -/
 theorem admissible_neutral {n : ℕ} (x : S.forest.Tuple n)

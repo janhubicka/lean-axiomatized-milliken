@@ -45,7 +45,12 @@ theorem decode_ignored (S : System d) (a : CompressedSourceSelection)
     change (⟨i, AtLevel.ancestor (S.forest.tree i) (Nat.succ_le_of_lt ht)
       (decode (S.forest.tree i) a x)⟩ :
         S.forest.Node (t + 1)) ∈ S.ignored t
-    rw [← he, decode_zeroStep]
+    have hdecode : decode (S.forest.tree i) a x =
+        S.forest.zeroTo i (a.strictMono.monotone (Nat.le_succ n))
+          (decode (S.forest.tree i) a y) :=
+      (congrArg (decode (S.forest.tree i) a) he).symm.trans
+        (decode_zeroStep S.forest a i y)
+    rw [hdecode]
     exact S.zeroTo_ancestor_ignored i
       (a.strictMono.monotone (Nat.le_succ n)) hn ht (decode (S.forest.tree i) a y)
 
@@ -127,7 +132,12 @@ theorem admissible_iff (S : System d) (a : CompressedSourceSelection)
   change S.BoringInterval (a.indices 0)
       (decodeNode S.forest a '' (forest S.forest a).tupleSet x) ↔
     S.BoringInterval 0 (S.forest.tupleSet (decodeTuple S.forest a x))
-  rw [decode_tupleSet S.forest a, a.zero]
+  calc
+    S.BoringInterval (a.indices 0)
+        (decodeNode S.forest a '' (forest S.forest a).tupleSet x) ↔
+      S.BoringInterval (a.indices 0) (S.forest.tupleSet (decodeTuple S.forest a x)) :=
+        Iff.of_eq (congrArg (S.BoringInterval (a.indices 0)) (decode_tupleSet S.forest a x))
+    _ ↔ S.BoringInterval 0 (S.forest.tupleSet (decodeTuple S.forest a x)) := by rw [a.zero]
 
 noncomputable def pullColour (S : System d) (a : CompressedSourceSelection)
     {q : ℕ} (colour : S.LevelTuple → Fin (q + 1)) :

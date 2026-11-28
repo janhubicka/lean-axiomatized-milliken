@@ -78,18 +78,25 @@ theorem nextAt_above (i : Fin d) (k : ℕ)
     (y : AtLevel (S.forest.tree i) (A.levels k + 1)) :
     y.val ≤ (A.nextAt i k y).val := by
   classical
-  unfold nextAt
-  split
-  · rename_i hy
+  by_cases hy : y ∈ S.coneDemands eta (A.levels k + 1) i
+  · have he : A.nextAt i k y = (A.lift (A.levels k + 1)).map i ⟨y, hy⟩ := by
+      unfold nextAt
+      exact dif_pos hy
+    rw [he]
     exact (A.lift _).extends_node i ⟨y, hy⟩
-  · exact S.forest.zeroTo_le i _ y
+  · have he : A.nextAt i k y = S.forest.zeroTo i (A.later (A.levels k + 1)).le y := by
+      unfold nextAt
+      exact dif_neg hy
+    rw [he]
+    exact S.forest.zeroTo_le i _ y
 
 theorem nextAt_eq (i : Fin d) (k : ℕ)
     (y : AtLevel (S.forest.tree i) (A.levels k + 1))
     (hy : y ∈ S.coneDemands eta (A.levels k + 1) i) :
     A.nextAt i k y = (A.lift (A.levels k + 1)).map i ⟨y, hy⟩ := by
   classical
-  simp only [nextAt, dif_pos hy]
+  unfold nextAt
+  exact dif_pos hy
 
 def choice (i : Fin d) : StrongSubtree.LevelChoice (identity S i) A.levels where
   root := (A.rootTuple i).val
@@ -155,7 +162,10 @@ theorem gap_frontier_subset (k : ℕ) :
           S.forest.Node (A.levels (k + 1)))) := by
   rintro ⟨i, z⟩ hz
   obtain ⟨x, hx⟩ := A.next_frontier_rep i k z hz
-  exact ⟨⟨i, x⟩, by rw [hx]⟩
+  refine ⟨⟨i, x⟩, ?_⟩
+  change (⟨i, (A.lift (A.levels k + 1)).map i x⟩ :
+    S.forest.Node (A.levels (k + 1))) = ⟨i, z⟩
+  rw [hx]
 
 def safeStrong (he : S.Admissible eta) : S.SafeStrong where
   levels := A.levels
