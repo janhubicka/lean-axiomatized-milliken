@@ -2,7 +2,7 @@
 
 ## Current boundary
 
-This initial source batch has not been kernel-checked locally. Lean and Lake are absent in the authoring container and network access to install them is unavailable. CI is the verification route. The theorem statements are named proposition definitions; no result is assumed via an extra axiom, admitted proof or empty theorem wrapper. Do not count these definitions as proved theorems.
+Lean and Lake are absent in the authoring container and network access to install them is unavailable. CI is the verification route. The initial exact-head run (5497aa78, Actions run 46166026984) restored the pinned Mathlib cache, passed the source/pin checks, and compiled Boring.lean and Ellentuck/Restriction.lean. It failed in Tree.lean on the reversed cases of le_total_of_directed; the cases were corrected on density-foundations. No full green release-grade audit is claimed until the follow-up run completes. The theorem statements are named proposition definitions; no result is assumed via an extra axiom, admitted proof or empty theorem wrapper. Do not count these definitions as proved theorems.
 
 ## Reuse decisions
 
@@ -15,7 +15,7 @@ This initial source batch has not been kernel-checked locally. Lean and Lake are
 
 | Track | Scope | Status |
 |---|---|---|
-| A | Hereditary boring rule, zero completion, finite section guard | Initial proof source |
+| A | Hereditary boring rule, zero completion, finite section guard | Initial module compiled; full axiom audit pending |
 | B | Mathlib-rooted tree adapter, boring intervals, full-frontier lift | Initial proof source |
 | C | Level restriction / strong refinements, composition, localization, density reduction; exact ordinary HL bridge | Open |
 | D | Preliminary section stabilization with protected fusion | Open |
@@ -35,4 +35,4 @@ Adapted exact-head dependency cache, source integrity and axiom-report checks fr
 
 ## Staged density foundations
 
-The density-foundations branch adds zero paths, safe zero lifts, safe lift restriction and composition, the identity safe strong family, downward closure of monochromatic density and persistence of failure. It isolates the arbitrarily-high-target strengthening. These are proof sources awaiting exact-head checking. Complete-level cut selection and transport through compressed systems remain open. The branch is kept separate so the initial main build can finish without cancellation.
+The density-foundations branch adds zero paths, safe zero lifts, safe lift restriction and composition, the identity safe strong family, downward closure of monochromatic density and persistence of failure. It isolates the arbitrarily-high-target strengthening. These are proof sources awaiting exact-head checking. Complete-level cut selection and transport through compressed systems remain open. The initial work was staged on a separate branch so the first main build could finish without cancellation; after its diagnostic, the corrected branch is ready for the follow-up main CI.
