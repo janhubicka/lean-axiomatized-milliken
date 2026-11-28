@@ -177,3 +177,7 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.System.restore
 #print axioms AxiomatizedMilliken.System.restore_padded
 #print axioms AxiomatizedMilliken.System.restore_other
+#print axioms AxiomatizedMilliken.LocalSection.roots_injective
+#print axioms AxiomatizedMilliken.LocalSection.erased_card
+#print axioms AxiomatizedMilliken.LocalSection.section_admissible_iff
+#print axioms AxiomatizedMilliken.LocalSection.homogeneous_local
