@@ -76,10 +76,12 @@ theorem boringAmalgamation_nonempty {n : ℕ} (a : (boringSystem S).Approx n)
         ((boringSystem S).neighborhood a A).Nonempty := by
   intro A hA
   apply extension_of_containment S a A
-  have hsub := (bookLeFin_iff.mp (ordinaryDepth S a B hd).1).1
+  have hsub : a.val.carrier ⊆ (r d B.val).carrier :=
+    (bookLeFin_iff.mp (ordinaryDepth S a B hd).1).1
   have he : r d A.val = r d B.val := congrArg Subtype.val hA.2
-  rw [← he] at hsub
-  exact hsub.trans (A.val.initialPart_subset d)
+  have hsub' : a.val.carrier ⊆ (r d A.val).carrier :=
+    (congrArg (fun b : SFinite (T S) d => a.val.carrier ⊆ b.carrier) he).mpr hsub
+  exact hsub'.trans (A.val.initialPart_subset d)
 
 theorem boringDepth_zero (a : (boringSystem S).Approx 0)
     (B : (boringSystem S).Point) {d : ℕ}

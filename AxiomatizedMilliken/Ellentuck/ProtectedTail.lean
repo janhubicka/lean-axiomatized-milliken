@@ -102,9 +102,9 @@ def schedule : S.FullSchedule where
     (levels_strict X n (Nat.lt_succ_self k))) (endpoints X n k)
       (endpoints_boring X n k)
 
-def protected : S.SafeStrong := (schedule X n).safeStrong
+def protectedTree : S.SafeStrong := (schedule X n).safeStrong
 
-theorem fixes_prefix : FixesBefore S (protected X n) (cut X n + 1) := by
+theorem fixes_prefix : FixesBefore S (protectedTree X n) (cut X n + 1) := by
   constructor
   · intro j hj
     exact levels_before X n (by omega)
@@ -127,7 +127,7 @@ theorem lift_exact (k : ℕ) (hk : cut X n ≤ k)
 /-- Induction on the selected levels of the protected tree:
 every node above the used frontier is an X-node. -/
 theorem tail_at (k : ℕ) :
-    ∀ z : T S, z ∈ ((protected X n).strong 0).carrier →
+    ∀ z : T S, z ∈ ((protectedTree X n).strong 0).carrier →
       (T S).level z = levels X n k →
       (∃ w ∈ (X.strong 0).sourceLevel n, w ≤ z) →
       z ∈ (X.strong 0).carrier := by
@@ -155,7 +155,7 @@ theorem tail_at (k : ℕ) :
         exact hw.1
       · have hk' : cut X n ≤ k := Nat.le_of_not_gt hk
         let t := n + (k-cut X n)
-        let Q := protected X n
+        let Q := protectedTree X n
         have hlev : levels X n k = X.levels t := levels_tail X n hk'
         have hnext : levels X n (k+1) = X.levels (t+1) := tail_next X n hk'
         obtain ⟨p,hp,hpl,hpz⟩ := (Q.strong 0).predecessor_exists k z hz hzlev
@@ -210,11 +210,11 @@ theorem tail_at (k : ℕ) :
         exact hy.1
 
 theorem tail_confined :
-    ∀ z ∈ ((protected X n).strong 0).carrier,
+    ∀ z ∈ ((protectedTree X n).strong 0).carrier,
       (∃ w ∈ (X.strong 0).sourceLevel n, w ≤ z) →
       z ∈ (X.strong 0).carrier := by
   intro z hz hw
-  obtain ⟨k,hk⟩ := ((protected X n).strong 0).carrier_levels z hz
+  obtain ⟨k,hk⟩ := ((protectedTree X n).strong 0).carrier_levels z hz
   exact tail_at X n k z hz hk hw
 
 end SingleTree.ProtectedTail

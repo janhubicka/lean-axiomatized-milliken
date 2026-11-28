@@ -62,7 +62,7 @@ theorem boringAmalgamation_refine {n : ℕ} (a : (boringSystem S).Approx n)
           ((top_eq_of_realization S (toFiniteBoring S a) X ha).symm.trans htop)
       have hcut : W.levels k = j := R.strict.injective
         ((Refinement.pullIndices_spec R X hXB k).trans hXlev)
-      let P := SingleTree.ProtectedTail.protected W k
+      let P := SingleTree.ProtectedTail.protectedTree W k
       have hfix : FixesBefore L P (j+1) := by
         have hh := SingleTree.ProtectedTail.fixes_prefix W k
         change FixesBefore L P (W.levels k+1) at hh

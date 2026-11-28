@@ -336,3 +336,9 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Shape.interval_image
 #print axioms AxiomatizedMilliken.Shape.imageSafe
 #print axioms AxiomatizedMilliken.Shape.param_imageSafe
+
+#print axioms AxiomatizedMilliken.Shape.shapeMonoid
+#print axioms AxiomatizedMilliken.Shape.fixed_iff_prefix
+#print axioms AxiomatizedMilliken.Shape.transferColour_ofSafe
+#print axioms AxiomatizedMilliken.Shape.shapeRamsey
+#print axioms AxiomatizedMilliken.Shape.safeMaps_relativelyClosed

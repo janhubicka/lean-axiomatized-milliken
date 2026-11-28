@@ -218,8 +218,11 @@ theorem fuse_extension_decisions
     have hzle := carrier_level_le_top S a hza
     have he : (T S).level z = P.limit.levels (n+1) :=
       hz.2.trans (congrFun (P.limit.synchronized 0) (n+1))
-    have hh := P.limit.strict (Nat.lt_succ_self n)
-    omega
+    have hh : P.limit.levels n < P.limit.levels (n+1) :=
+      P.limit.strict (Nat.lt_succ_self n)
+    have hz' : P.limit.levels (n+1) ≤ P.limit.levels n :=
+      he.symm.le.trans (hzle.trans htop.le)
+    exact (not_le_of_gt hh) hz'
   let a' : StageStem S (seq n) n k :=
     ⟨a,stageStem_of_limit S P a ha n htop⟩
   have h := (hstep n).2.2 hnell a'

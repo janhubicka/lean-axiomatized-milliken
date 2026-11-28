@@ -428,7 +428,11 @@
         "RelativeRefinement",
         "HeightFusion",
         "HeightInduction",
-        "MillikenMain"
+        "MillikenMain",
+        "ShapeGeometry",
+        "ShapeComposition",
+        "ShapeSafety",
+        "ShapeMonoid"
       ],
       "items": [
         {
@@ -487,9 +491,15 @@
         {
           "id": "F06",
           "title": "Shape-compatible monoid corollary",
-          "status": "open",
-          "module": null,
-          "declarations": []
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.ShapeMonoid",
+          "declarations": [
+            "AxiomatizedMilliken.Shape.Labelling.ambientParam_imageStrong",
+            "AxiomatizedMilliken.Shape.param_imageSafe",
+            "AxiomatizedMilliken.Shape.shapeMonoid",
+            "AxiomatizedMilliken.Shape.shapeRamsey",
+            "AxiomatizedMilliken.Shape.safeMaps_relativelyClosed"
+          ]
         }
       ]
     },

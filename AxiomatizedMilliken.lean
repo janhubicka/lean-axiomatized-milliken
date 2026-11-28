@@ -71,3 +71,5 @@ import AxiomatizedMilliken.Ellentuck.Amalgamation
 import AxiomatizedMilliken.ShapeComposition
 
 import AxiomatizedMilliken.ShapeSafety
+
+import AxiomatizedMilliken.ShapeMonoid
