@@ -124,11 +124,11 @@ def rootEquiv (R Q : StrongSubtree U) : Frontier R 0 ≃ Frontier Q 0 where
 
 /-- Canonical letter-preserving bijections between the source levels
 of any two strong subtrees of a uniformly labelled ambient tree. -/
-def levelEquiv (R Q : StrongSubtree U) :
+def levelEquiv (L : Labelling U α) (R Q : StrongSubtree U) :
     (n : ℕ) → Frontier R n ≃ Frontier Q n
   | 0 => rootEquiv R Q
   | n+1 => (L.nextEquiv R n).symm.trans
-      (((L.levelEquiv R Q n).prodCongr (Equiv.refl α)).trans (L.nextEquiv Q n))
+      (((levelEquiv L R Q n).prodCongr (Equiv.refl α)).trans (L.nextEquiv Q n))
 
 theorem levelEquiv_next (R Q : StrongSubtree U) (n : ℕ)
     (x : Frontier R n) (a : α) :

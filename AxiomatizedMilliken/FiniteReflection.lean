@@ -24,6 +24,7 @@ variable {S : System 1} (R : S.SafeStrong)
 variable {n : ℕ} (W : IntrinsicFiniteWitness (SingleTree.T S) (n+1))
     (hsub : W.carrier ⊆ (R.strong 0).carrier)
 
+include hsub in
 theorem finiteLevel_exists (j : Fin (n+1)) :
     ∃ k, W.levels j = R.levels k := by
   obtain ⟨z,hz⟩ := W.sourceLevel_nonempty j

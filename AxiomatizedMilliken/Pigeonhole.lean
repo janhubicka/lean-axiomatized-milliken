@@ -165,7 +165,11 @@ theorem empty_pigeonhole {q : ℕ} (colour : FiniteBoringApprox S 1 → Fin (q+1
         have hi' : i = 0 := Subsingleton.elim _ _
         subst i
         have hz : x 0 = z := eq_of_heq (Sigma.mk.inj hi).2
-        exact ⟨z,(congrArg Subtype.val hz) ▸ G.root_mem,rfl⟩
+        refine ⟨z,?_,rfl⟩
+        change z.val ∈ G.carrier
+        have he' : G.root = z.val := congrArg Subtype.val hz
+        rw [← he']
+        exact G.root_mem
       · rintro ⟨y,hy,he⟩
         have he' : y = z := eq_of_heq (Sigma.mk.inj he).2
         subst y

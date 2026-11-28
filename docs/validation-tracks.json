@@ -513,16 +513,24 @@
         {
           "id": "G02",
           "title": "Boring subtree A.1 instantiation and A.2 finitization",
-          "status": "open",
-          "module": null,
-          "declarations": []
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Ellentuck.Space",
+          "declarations": [
+            "AxiomatizedMilliken.Ellentuck.boringSystem",
+            "AxiomatizedMilliken.Ellentuck.boringFin",
+            "AxiomatizedMilliken.Ellentuck.toSafe",
+            "AxiomatizedMilliken.Ellentuck.finiteBoringEquiv"
+          ]
         },
         {
           "id": "G03",
           "title": "Closedness of the approximation-code image",
-          "status": "open",
-          "module": null,
-          "declarations": []
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Ellentuck.Space",
+          "declarations": [
+            "AxiomatizedMilliken.Ellentuck.boringClosed",
+            "AxiomatizedMilliken.Ellentuck.boringTychonoffClosed"
+          ]
         },
         {
           "id": "G04",

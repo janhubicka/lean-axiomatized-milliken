@@ -59,3 +59,5 @@ import AxiomatizedMilliken.HeightFusion
 import AxiomatizedMilliken.HeightInduction
 import AxiomatizedMilliken.MillikenMain
 import AxiomatizedMilliken.ShapeGeometry
+
+import AxiomatizedMilliken.Ellentuck.Space

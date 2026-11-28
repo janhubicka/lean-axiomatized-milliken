@@ -290,3 +290,13 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Shape.Labelling.levelEquiv_trans
 #print axioms AxiomatizedMilliken.Shape.Labelling.levelEquiv_self
 #print axioms AxiomatizedMilliken.Shape.Labelling.ambientParam_identity
+
+#print axioms AxiomatizedMilliken.Ellentuck.restrictFinitization
+#print axioms AxiomatizedMilliken.Ellentuck.restrictClosed
+#print axioms AxiomatizedMilliken.Ellentuck.boringSystem
+#print axioms AxiomatizedMilliken.Ellentuck.boringFin
+#print axioms AxiomatizedMilliken.Ellentuck.toSafe
+#print axioms AxiomatizedMilliken.Ellentuck.finiteBoringEquiv
+#print axioms AxiomatizedMilliken.Ellentuck.boringClosed
+#print axioms AxiomatizedMilliken.Ellentuck.boringTychonoffClosed
+#print axioms AxiomatizedMilliken.Ellentuck.boringEllentuck_of_instance
