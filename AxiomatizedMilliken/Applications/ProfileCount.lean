@@ -118,8 +118,7 @@ def truncate {L : Type*} {n h : ℕ} (hn : n ≤ h)
 theorem truncate_image {L : Type*} {n h : ℕ} (hn : n ≤ h)
     (F : L → S.forest.Node h) (A : Set L) :
     truncate S hn F '' A = S.forest.ancestor hn '' (F '' A) := by
-  rw [Set.image_image]
-  rfl
+  rw [Set.image_image] <;> rfl
 
 /-- P1, for arbitrary label maps (in particular sort-preserving maps
 with repetitions). -/
@@ -147,15 +146,16 @@ theorem profile_empty {L : Type*} {h : ℕ} (F : L → S.forest.Node h) :
     constructor
     · intro ht
       obtain ⟨hth,hbad⟩ := (mem_badSteps S _ t).mp ht
-      exact (hbad (S.interval_empty 0 h t hth (Nat.zero_le t))).elim
+      rw [Set.image_empty] at hbad
+      exact (hbad ((S.rule t).boring_empty (S.ignored t))).elim
     · intro ht
       simp at ht
   unfold profile count
   rw [Set.image_empty,he,Finset.card_empty]
 
 /-- Equality of the whole count profile and joint boringness agree.
-The reverse implication uses the coordinate indexed by all labels;
-the forward implication uses heredity for every smaller subfamily. -/
+The forward implication uses the coordinate indexed by all labels;
+the reverse implication uses heredity for every smaller subfamily. -/
 theorem profile_eq_iff_interval {L : Type*} {n h : ℕ}
     (hn : n ≤ h) (F : L → S.forest.Node h) :
     profile S (truncate S hn F) = profile S F ↔

@@ -351,3 +351,18 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Shape.composeApprox_of_closed_eq
 #print axioms AxiomatizedMilliken.Shape.shapeRamsey_of_compClosed
 #print axioms AxiomatizedMilliken.Shape.shapeRamsey_of_twoSided
+
+#print axioms AxiomatizedMilliken.Applications.ProfileCount.badSteps_trunc
+#print axioms AxiomatizedMilliken.Applications.ProfileCount.count_eq_iff_interval
+#print axioms AxiomatizedMilliken.Applications.ProfileCount.profile_pullback
+#print axioms AxiomatizedMilliken.Applications.ProfileCount.profile_mono
+#print axioms AxiomatizedMilliken.Applications.ProfileCount.profile_empty
+#print axioms AxiomatizedMilliken.Applications.ProfileCount.profile_eq_iff_interval
+#print axioms AxiomatizedMilliken.Applications.ProfileCount.profile_zero_completion
+#print axioms AxiomatizedMilliken.Applications.LabelledRule.boring_pullback_iff
+#print axioms AxiomatizedMilliken.Applications.LabelledRule.boring_iff_set_boring
+#print axioms AxiomatizedMilliken.Applications.LabelledRule.ofBoringFamily
+#print axioms AxiomatizedMilliken.Applications.LabelledRule.recovered_family_iff
+#print axioms AxiomatizedMilliken.Applications.Certificate.labelledRule
+#print axioms AxiomatizedMilliken.Applications.Certificate.step_iff_rule
+#print axioms AxiomatizedMilliken.Applications.Certificate.system_step_iff

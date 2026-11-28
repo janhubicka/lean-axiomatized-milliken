@@ -78,3 +78,7 @@ import AxiomatizedMilliken.ShapeMonoid
 import AxiomatizedMilliken.Ellentuck.FiniteColouring
 
 import AxiomatizedMilliken.ShapeClosure
+
+import AxiomatizedMilliken.Applications.ProfileCount
+import AxiomatizedMilliken.Applications.LabelledRules
+import AxiomatizedMilliken.Applications.ProfileCertificate

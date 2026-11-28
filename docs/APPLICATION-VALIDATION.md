@@ -39,3 +39,7 @@ Do not fold it into F06 or change the denominator.
 
 No percentages are assigned to these additional obligations until the
 application checklist is defined and approved.
+
+## Second source batch and first application CI
+
+Core revision edd22cf is fully verified (43/43, full transitive-axiom audit and fresh kernel replay, run 46187629570). Keep main at that exact head while checking the applications. The new LabelledRules module formalizes both directions of the B1–B3 descent, explicitly preserving repetitions and reconstructing the labelled test after deleting ignored endpoints. ProfileCertificate introduces sorted profile data and derives those three axioms from P1/P3/P4, with the induced hereditary system and exact one-step equivalence. Monotonicity is in the interface, but the general certificate's whole-interval equivalence and the count-profile packaging as a Certificate still require checking/development. The count-vector module has been preflighted for empty images and is imported alongside the new modules. Their audit endpoints are included in the full axiom report on this branch, without changing the stable core denominator. One draft PR will run the existing strict workflow. All application declarations remain unvalidated until CI.
