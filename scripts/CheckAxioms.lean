@@ -438,3 +438,17 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Aged.ZeroRays.countable_tupleRays
 #print axioms AxiomatizedMilliken.Aged.ZeroRays.countable_admissible
 #print axioms AxiomatizedMilliken.Aged.ZeroRays.colour_extend
+
+#print axioms AxiomatizedMilliken.Aged.Model.Emb.comp
+#print axioms AxiomatizedMilliken.Aged.Model.Emb.inverse
+#print axioms AxiomatizedMilliken.Aged.Model.glue
+#print axioms AxiomatizedMilliken.Aged.Model.glueEmbedding
+#print axioms AxiomatizedMilliken.Aged.Model.irreducible_in_one_side
+#print axioms AxiomatizedMilliken.Aged.Model.freeCover_remove_pair
+#print axioms AxiomatizedMilliken.Aged.forb_hereditary
+#print axioms AxiomatizedMilliken.Aged.forb_empty
+#print axioms AxiomatizedMilliken.Aged.forb_freeClosed
+#print axioms AxiomatizedMilliken.Aged.minimalBad_irreducible
+#print axioms AxiomatizedMilliken.Aged.exists_minimalBad
+#print axioms AxiomatizedMilliken.Aged.minimalBad_forb_iff
+#print axioms AxiomatizedMilliken.Aged.freeClosed_iff_forb

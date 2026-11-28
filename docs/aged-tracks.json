@@ -10,16 +10,31 @@
         {
           "id": "A101",
           "title": "Normalized palettes, restrictions, embeddings and gluing",
-          "status": "open",
-          "module": null,
-          "declarations": []
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Aged.BinaryStructure",
+          "declarations": [
+            "AxiomatizedMilliken.Aged.Model.Emb.comp",
+            "AxiomatizedMilliken.Aged.Model.Emb.inverse",
+            "AxiomatizedMilliken.Aged.Model.glue",
+            "AxiomatizedMilliken.Aged.Model.glueEmbedding",
+            "AxiomatizedMilliken.Aged.Model.irreducible_in_one_side",
+            "AxiomatizedMilliken.Aged.Model.freeCover_remove_pair"
+          ]
         },
         {
           "id": "A102",
           "title": "Free-amalgamation / forbidden-irreducible equivalence",
-          "status": "open",
-          "module": null,
-          "declarations": []
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Aged.FreeAmalgamation",
+          "declarations": [
+            "AxiomatizedMilliken.Aged.forb_hereditary",
+            "AxiomatizedMilliken.Aged.forb_empty",
+            "AxiomatizedMilliken.Aged.forb_freeClosed",
+            "AxiomatizedMilliken.Aged.minimalBad_irreducible",
+            "AxiomatizedMilliken.Aged.exists_minimalBad",
+            "AxiomatizedMilliken.Aged.minimalBad_forb_iff",
+            "AxiomatizedMilliken.Aged.freeClosed_iff_forb"
+          ]
         }
       ]
     },

@@ -29,3 +29,7 @@ hide any of them in an assumption.
 
 This source batch is staged off the running Section 5 PR. Do not cancel
 its build or count an uncompiled source file as checked.
+
+## Finite binary structure and forbidden-irreducible batch
+
+BinaryStructure.lean uses normalized palettes and total pair colours (zero diagonal), the same model interface on arbitrary vertex types, restriction, embeddings and inverses, disjoint labelled gluing and its induced embeddings. Overlap-independent FreeCover expresses an actual free amalgam of its two induced sides; any embedded irreducible lies in one side. FreeAmalgamation.lean proves the exact hereditary/free-amalgamation iff forbidden-irreducibles characterization: select a least-cardinality excluded finite model embedding into the given excluded model, show every proper restriction is good, then use the two deletion sets to force irreducibility. The class is quantified over all finite vertex types; the hereditary-under-embeddings interface incorporates isomorphism invariance. No finite bound on the family of obstructions is imposed. A101 and A102 now have proposed source (four of thirteen appendix milestones implemented). No claim of left-dense existence or age-profile validation yet. Mathlib provides finite cardinalities, embeddings and the natural-number least-witness calculus; its general Fraïssé API does not supply the required enumeration with zero padding. The appendix batch is staged, pending compilation and axiom checks.

@@ -18,3 +18,5 @@ import AxiomatizedMilliken.Applications.ConstantColumns
 import AxiomatizedMilliken.Applications.AlternatingPadding
 
 import AxiomatizedMilliken.Aged.ZeroRays
+
+import AxiomatizedMilliken.Aged.FreeAmalgamation
