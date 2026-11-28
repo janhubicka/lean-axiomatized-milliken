@@ -55,3 +55,4 @@ import AxiomatizedMilliken.Reflection
 import AxiomatizedMilliken.FiniteReflection
 import AxiomatizedMilliken.FiniteTransport
 import AxiomatizedMilliken.RelativeRefinement
+import AxiomatizedMilliken.HeightFusion

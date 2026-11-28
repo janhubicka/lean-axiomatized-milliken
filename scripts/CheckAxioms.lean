@@ -268,3 +268,8 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.SingleTree.pullApprox_trunc
 #print axioms AxiomatizedMilliken.SingleTree.compose_fixed_prefix
 #print axioms AxiomatizedMilliken.SingleTree.relative_in_refinement_of_dense
+#print axioms AxiomatizedMilliken.SingleTree.extensionDecision_mono
+#print axioms AxiomatizedMilliken.SingleTree.stageStem_finite
+#print axioms AxiomatizedMilliken.SingleTree.decide_stems_stage
+#print axioms AxiomatizedMilliken.SingleTree.stageStem_of_limit
+#print axioms AxiomatizedMilliken.SingleTree.fuse_extension_decisions
