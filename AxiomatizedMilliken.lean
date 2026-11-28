@@ -17,3 +17,4 @@ import AxiomatizedMilliken.Spectator
 import AxiomatizedMilliken.IntrinsicGeometry
 import AxiomatizedMilliken.Refinement
 import AxiomatizedMilliken.SafeFusion
+import AxiomatizedMilliken.StrongFromDensity

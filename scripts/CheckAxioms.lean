@@ -68,3 +68,7 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.System.ProtectedSequence.limit_refines
 #print axioms AxiomatizedMilliken.System.ProtectedSequence.limit_approx
 #print axioms AxiomatizedMilliken.System.ProtectedSequence.limit_preserves
+#print axioms AxiomatizedMilliken.System.LiftSchedule.safeStrong
+#print axioms AxiomatizedMilliken.System.LiftSchedule.next_frontier_rep
+#print axioms AxiomatizedMilliken.System.LiftSchedule.homogeneous
+#print axioms AxiomatizedMilliken.System.strong_of_dense

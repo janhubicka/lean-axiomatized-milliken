@@ -255,9 +255,13 @@
         {
           "id": "D04",
           "title": "Strong monochromatic refinement from high density",
-          "status": "open",
-          "module": null,
-          "declarations": []
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.StrongFromDensity",
+          "declarations": [
+            "AxiomatizedMilliken.System.LiftSchedule.safeStrong",
+            "AxiomatizedMilliken.System.LiftSchedule.next_frontier_rep",
+            "AxiomatizedMilliken.System.strong_of_dense"
+          ]
         },
         {
           "id": "D05",
