@@ -46,3 +46,15 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.ResponseTable.truncate_zeroExtend
 #print axioms AxiomatizedMilliken.ResponseTable.extendAt_off_path
 #print axioms AxiomatizedMilliken.ResponseTable.exists_extension_eval
+#print axioms AxiomatizedMilliken.LevelTower.covBy_iff
+#print axioms AxiomatizedMilliken.LevelTower.level_eq_rank
+#print axioms AxiomatizedMilliken.LevelTower.levelEquiv
+#print axioms AxiomatizedMilliken.LevelTower.decode_ancestor
+#print axioms AxiomatizedMilliken.ResponseTable.tableLevelEquiv
+#print axioms AxiomatizedMilliken.ResponseTable.evaluate_ancestor
+#print axioms AxiomatizedMilliken.ResponseTable.zero_tableAt
+#print axioms AxiomatizedMilliken.System.spectatorTower
+#print axioms AxiomatizedMilliken.System.spectatorLevelEquiv
+#print axioms AxiomatizedMilliken.System.spectatorValue_neutral
+#print axioms AxiomatizedMilliken.System.spectatorValue_ancestor
+#print axioms AxiomatizedMilliken.System.admissible_neutral

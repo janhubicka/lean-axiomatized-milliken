@@ -11,3 +11,6 @@ import AxiomatizedMilliken.Compression
 import AxiomatizedMilliken.OrdinaryHL
 import AxiomatizedMilliken.InductionAssembly
 import AxiomatizedMilliken.ResponseTable
+import AxiomatizedMilliken.LevelTower
+import AxiomatizedMilliken.ResponseTower
+import AxiomatizedMilliken.Spectator

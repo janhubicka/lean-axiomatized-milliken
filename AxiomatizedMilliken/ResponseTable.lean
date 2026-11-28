@@ -254,7 +254,7 @@ theorem exists_extension_eval {h : ℕ} (hnh : n ≤ h)
     (hx : AtLevel.ancestor (F.tree row) hnh x =
       f.value (AtLevel.ancestor (F.tree controller) hnh v)) :
     ∃ g : ResponseTable F controller row h, g.truncate hnh = f ∧ g.value v = x := by
-  induction h, hnh using Nat.le_induction generalizing v x with
+  induction h, hnh using Nat.le_induction with
   | base =>
       refine ⟨f, f.truncate_self, ?_⟩
       simpa only [AtLevel.ancestor_self] using hx.symm

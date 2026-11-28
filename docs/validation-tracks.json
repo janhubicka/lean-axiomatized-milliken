@@ -277,22 +277,35 @@
         "SectionTree",
         "SectionSystem",
         "SectionLift",
-        "Induction"
+        "Induction",
+        "LevelTower",
+        "ResponseTable",
+        "ResponseTower",
+        "Spectator"
       ],
       "items": [
         {
           "id": "E01",
           "title": "Pruned singleton-admissible spectator tree",
-          "status": "open",
-          "module": null,
-          "declarations": []
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Spectator",
+          "declarations": [
+            "AxiomatizedMilliken.System.spectatorTower",
+            "AxiomatizedMilliken.System.spectatorValue_ancestor",
+            "AxiomatizedMilliken.System.admissible_neutral"
+          ]
         },
         {
           "id": "E02",
           "title": "Finite response-map trees with zero successor",
-          "status": "open",
-          "module": null,
-          "declarations": []
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.ResponseTower",
+          "declarations": [
+            "AxiomatizedMilliken.LevelTower.levelEquiv",
+            "AxiomatizedMilliken.ResponseTable.tableLevelEquiv",
+            "AxiomatizedMilliken.ResponseTable.evaluate_ancestor",
+            "AxiomatizedMilliken.ResponseTable.zero_tableAt"
+          ]
         },
         {
           "id": "E03",

@@ -79,8 +79,11 @@ theorem exists_obstructing_cuts {q : ℕ} (colour : S.LevelTuple → Fin (q + 1)
   let a : ℕ → ℕ := Nat.rec 0 (fun _ r => next r)
   have ha (j : ℕ) : a j < a (j + 1) :=
     (Classical.choose_spec (S.exists_next_cut colour hf (a j))).1
-  refine ⟨{ indices := a, zero := rfl,
-    strictMono := strictMono_nat_of_lt_succ ha }, ?_⟩
+  let cuts : CompressedSourceSelection :=
+    { indices := a
+      zero := rfl
+      strictMono := strictMono_nat_of_lt_succ ha }
+  refine ⟨cuts, ?_⟩
   intro j eta c he
   exact (Classical.choose_spec (S.exists_next_cut colour hf (a j))).2 eta c he
 
