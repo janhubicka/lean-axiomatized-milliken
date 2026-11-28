@@ -20,3 +20,6 @@ import AxiomatizedMilliken.SafeFusion
 import AxiomatizedMilliken.StrongFromDensity
 import AxiomatizedMilliken.SectionGeometry
 import AxiomatizedMilliken.SectionSystem
+import AxiomatizedMilliken.LiftCompletion
+import AxiomatizedMilliken.ConeGeometry
+import AxiomatizedMilliken.ConeSystem

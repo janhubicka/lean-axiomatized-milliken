@@ -86,3 +86,17 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Section.evaluationColour
 #print axioms AxiomatizedMilliken.ResponseTable.exists_prescribed_path
 #print axioms AxiomatizedMilliken.ResponseTable.prescribed_prefix
+#print axioms AxiomatizedMilliken.Forest.zeroTo_comp
+#print axioms AxiomatizedMilliken.System.Lift.complete
+#print axioms AxiomatizedMilliken.System.Lift.complete_agrees
+#print axioms AxiomatizedMilliken.System.Lift.complete_zero
+#print axioms AxiomatizedMilliken.System.Lift.map_injective
+#print axioms AxiomatizedMilliken.System.Lift.imageEquiv
+#print axioms AxiomatizedMilliken.System.Lift.follow_newTuple
+#print axioms AxiomatizedMilliken.Cone.levelEquiv
+#print axioms AxiomatizedMilliken.Cone.decode_le_iff
+#print axioms AxiomatizedMilliken.Cone.decodeNode_injective
+#print axioms AxiomatizedMilliken.Cone.decode_zeroStep
+#print axioms AxiomatizedMilliken.Cone.boringStep_iff
+#print axioms AxiomatizedMilliken.Cone.boringInterval_iff
+#print axioms AxiomatizedMilliken.Cone.admissible_iff
