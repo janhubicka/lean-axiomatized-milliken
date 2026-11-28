@@ -255,3 +255,14 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.SingleTree.pullApprox_carrier
 #print axioms AxiomatizedMilliken.SingleTree.finiteApproxEquiv
 #print axioms AxiomatizedMilliken.SingleTree.pushApprox_refinement
+#print axioms AxiomatizedMilliken.SingleTree.trunc_of_realization
+#print axioms AxiomatizedMilliken.SingleTree.trunc_ofSafe
+#print axioms AxiomatizedMilliken.SingleTree.trunc_subset
+#print axioms AxiomatizedMilliken.SingleTree.trunc_trunc
+#print axioms AxiomatizedMilliken.SingleTree.carrier_level_le_top
+#print axioms AxiomatizedMilliken.SingleTree.exists_top_node
+#print axioms AxiomatizedMilliken.SingleTree.pushApprox_ofSafe
+#print axioms AxiomatizedMilliken.SingleTree.pushApprox_injective
+#print axioms AxiomatizedMilliken.SingleTree.pushApprox_trunc
+#print axioms AxiomatizedMilliken.SingleTree.pushApprox_top
+#print axioms AxiomatizedMilliken.SingleTree.pullApprox_trunc
