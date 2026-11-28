@@ -330,3 +330,9 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Shape.Labelling.ambientParam_unique
 #print axioms AxiomatizedMilliken.Shape.Labelling.ambientParam_imageStrong
 #print axioms AxiomatizedMilliken.Shape.Labelling.ambientParam_prefix_eq_iff
+
+#print axioms AxiomatizedMilliken.Shape.paramNode_ancestor_image
+#print axioms AxiomatizedMilliken.Shape.preserves_of_twoSided
+#print axioms AxiomatizedMilliken.Shape.interval_image
+#print axioms AxiomatizedMilliken.Shape.imageSafe
+#print axioms AxiomatizedMilliken.Shape.param_imageSafe
