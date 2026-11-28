@@ -181,3 +181,7 @@ Manuscript [ddd4c970](https://github.com/janhubicka/axiomatized-milliken/commit/
 ## Exact-head audit 46174948626
 
 Run 46174948626 at 8b1bf5e compiled FullSchedule, ConeFrontier, ConeGraft, EndpointLift, and all previous section-system and synchronization modules. The strict ledger remains 25/37 main and 26/43 overall. The newly reported failures were explicit image equalities in RefinementComposition/SectionLift, projection inference in RefinementDensity, erasure projection and reflexive goals in EraseConstraint, and rank rewrites in ConeChildCoverage. This batch replaces fragile projection rewrites by typed congruences, and uses explicit rank equalities. None of the new downstream endpoints is counted as validated before CI.
+
+## Padding through composition and fusion
+
+PaddingTransport.lean proves the geometric transport of literal zero paths through cone decoding and through zero-padded intrinsic refinements. It gives composition of padded safe families and preservation of padding by the protected fusion limit, using the actual selected frontier at a finite stage for each gap. This is distinct from mere boringness: the spectator must follow the specified literal zero path, not just an allowed skipped interval. The new endpoints await CI; D02 and D06 are still open as complete obligations.

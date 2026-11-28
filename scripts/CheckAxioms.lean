@@ -181,3 +181,11 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.LocalSection.erased_card
 #print axioms AxiomatizedMilliken.LocalSection.section_admissible_iff
 #print axioms AxiomatizedMilliken.LocalSection.homogeneous_local
+#print axioms AxiomatizedMilliken.Forest.zeroTo_one
+#print axioms AxiomatizedMilliken.AtLevel.ancestor_val_eq
+#print axioms AxiomatizedMilliken.Cone.decode_zeroTo
+#print axioms AxiomatizedMilliken.Refinement.decode_zeroStep_padded
+#print axioms AxiomatizedMilliken.Refinement.decode_zeroTo_padded
+#print axioms AxiomatizedMilliken.Refinement.composed_node_exists
+#print axioms AxiomatizedMilliken.Refinement.compose_padded
+#print axioms AxiomatizedMilliken.System.ProtectedSequence.limit_padded
