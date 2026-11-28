@@ -52,3 +52,4 @@ import AxiomatizedMilliken.Pigeonhole
 import AxiomatizedMilliken.PigeonholeMain
 import AxiomatizedMilliken.ReflectionGeometry
 import AxiomatizedMilliken.Reflection
+import AxiomatizedMilliken.FiniteReflection

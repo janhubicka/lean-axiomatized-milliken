@@ -231,7 +231,10 @@
         "GraftPadding",
         "StabilizationDecisions",
         "StabilizationTransport",
-        "StabilizationFusion"
+        "StabilizationFusion",
+        "ReflectionGeometry",
+        "Reflection",
+        "FiniteReflection"
       ],
       "items": [
         {
@@ -248,9 +251,16 @@
         {
           "id": "D02",
           "title": "Composition and reflection for safe refinements",
-          "status": "open",
-          "module": null,
-          "declarations": []
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.FiniteReflection",
+          "declarations": [
+            "AxiomatizedMilliken.Refinement.compose",
+            "AxiomatizedMilliken.Refinement.pull",
+            "AxiomatizedMilliken.Refinement.compose_pull_carrier",
+            "AxiomatizedMilliken.Refinement.compose_pull_levels",
+            "AxiomatizedMilliken.SingleTree.finiteApproxEquiv",
+            "AxiomatizedMilliken.SingleTree.pushApprox_refinement"
+          ]
         },
         {
           "id": "D03",

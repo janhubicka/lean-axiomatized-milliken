@@ -248,3 +248,10 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Refinement.pull
 #print axioms AxiomatizedMilliken.Refinement.compose_pull_carrier
 #print axioms AxiomatizedMilliken.Refinement.compose_pull_levels
+#print axioms AxiomatizedMilliken.Refinement.pullWitness
+#print axioms AxiomatizedMilliken.Refinement.preimage_levelCarrier
+#print axioms AxiomatizedMilliken.Refinement.pullWitness_boring
+#print axioms AxiomatizedMilliken.SingleTree.pushApprox_carrier
+#print axioms AxiomatizedMilliken.SingleTree.pullApprox_carrier
+#print axioms AxiomatizedMilliken.SingleTree.finiteApproxEquiv
+#print axioms AxiomatizedMilliken.SingleTree.pushApprox_refinement
