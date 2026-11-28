@@ -29,6 +29,7 @@ theorem iterZero_level (i : Fin d) (x : F.tree i) (k : ℕ) :
   | zero => simp
   | succ k ih =>
     rw [iterZero_succ, (F.tree i).level_covBy (F.zero_child i _), ih]
+    omega
 
 theorem iterZero_le_iterZero (i : Fin d) (x : F.tree i)
     {a b : ℕ} (hab : a ≤ b) :

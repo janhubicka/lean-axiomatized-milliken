@@ -38,3 +38,11 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.System.oneStep_unprofiled
 #print axioms AxiomatizedMilliken.System.denseMatrix_unprofiled
 #print axioms AxiomatizedMilliken.denseMatrix_of_dimensionStep
+#print axioms AxiomatizedMilliken.Forest.ancestor_zeroTo
+#print axioms AxiomatizedMilliken.ResponseTable.finite
+#print axioms AxiomatizedMilliken.ResponseTable.root_unique
+#print axioms AxiomatizedMilliken.ResponseTable.truncate_value_ancestor
+#print axioms AxiomatizedMilliken.ResponseTable.truncate_comp
+#print axioms AxiomatizedMilliken.ResponseTable.truncate_zeroExtend
+#print axioms AxiomatizedMilliken.ResponseTable.extendAt_off_path
+#print axioms AxiomatizedMilliken.ResponseTable.exists_extension_eval

@@ -10,3 +10,4 @@ import AxiomatizedMilliken.CompressionGeometry
 import AxiomatizedMilliken.Compression
 import AxiomatizedMilliken.OrdinaryHL
 import AxiomatizedMilliken.InductionAssembly
+import AxiomatizedMilliken.ResponseTable
