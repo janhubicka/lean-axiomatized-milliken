@@ -149,3 +149,5 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Cone.child_coverage
 #print axioms AxiomatizedMilliken.Cone.gapLift_on_child
 #print axioms AxiomatizedMilliken.Cone.outside_cones_not_demand
+#print axioms AxiomatizedMilliken.dimensionStep_of_stabilization
+#print axioms AxiomatizedMilliken.denseMatrix_of_stabilization
