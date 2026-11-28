@@ -106,3 +106,13 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Section.evaluatedLift
 #print axioms AxiomatizedMilliken.Section.evaluatedCompletedLift
 #print axioms AxiomatizedMilliken.Section.evaluatedCompletedLift_zero
+#print axioms AxiomatizedMilliken.System.liftOfEndpoints
+#print axioms AxiomatizedMilliken.System.liftOfEndpoints_exact
+#print axioms AxiomatizedMilliken.System.fullEndpointLift_exact
+#print axioms AxiomatizedMilliken.System.fullEndpointLift_zero
+#print axioms AxiomatizedMilliken.System.strongFrontier_ancestor_injective
+#print axioms AxiomatizedMilliken.System.strongRoot_ancestor_injective
+#print axioms AxiomatizedMilliken.Cone.root_injective
+#print axioms AxiomatizedMilliken.Cone.gap_injective
+#print axioms AxiomatizedMilliken.Cone.rootLift_exact
+#print axioms AxiomatizedMilliken.Cone.gapLift_exact

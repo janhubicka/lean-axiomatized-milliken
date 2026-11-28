@@ -125,3 +125,7 @@ Manuscript revision [0ca7c656](https://github.com/janhubicka/axiomatized-millike
 ## Exact-head audit 46171039999
 
 Run 46171039999 at 1da5b75 validated 22/37 main and 23/43 overall: A, B, C complete, D04/D05, E01/E02, G01. OrdinaryHL and InductionAssembly compiled, as did LiftCompletion, ConeGeometry, and the prescribed-path ResponseTable theorem. The remaining errors were one image-composition rewrite in Refinement, an implicit starting level in ConeSystem, and dependent coordinate elimination/zero-evaluation in SectionGeometry. The corrective batch uses an explicit image-composition equality, fixes the starting level, and constructs the two-row forest using Fin.cases. The newly added sources await CI.
+
+## Endpoint formulation of the localization lift
+
+EndpointLift.lean proves that any boring endpoint frontier determines an actual lift on its projected demand set, and if the projection is injective the lift includes every prescribed endpoint exactly. Its completion on unused demands follows literal zero paths. The ancestor projection at the mandatory first child level is injective on a strong subtree's next frontier, by actual child-cone uniqueness. ConeFrontier.lean transports this statement through the disjoint tagged cone decoding and constructs the completed first and subsequent lifts for the ambient graft. The remaining D03 step is to assemble these lifts at the prescribed levels and prove exact agreement with the active cones. No D03 score yet. These are complete source proofs of the stated endpoints, awaiting CI.
