@@ -364,3 +364,8 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Applications.Certificate.labelledRule
 #print axioms AxiomatizedMilliken.Applications.Certificate.step_iff_rule
 #print axioms AxiomatizedMilliken.Applications.Certificate.system_step_iff
+
+#print axioms AxiomatizedMilliken.Applications.Certificate.interval_iff_value
+#print axioms AxiomatizedMilliken.Applications.ProfileCount.certificate
+#print axioms AxiomatizedMilliken.Applications.ProfileCount.recovered_step_iff
+#print axioms AxiomatizedMilliken.Applications.ProfileCount.recovered_interval_iff

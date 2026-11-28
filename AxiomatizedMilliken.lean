@@ -9,3 +9,5 @@ import AxiomatizedMilliken.PigeonholeMain
 import AxiomatizedMilliken.ShapeMonoid
 import AxiomatizedMilliken.Ellentuck.FiniteColouring
 import AxiomatizedMilliken.Applications.ProfileCertificate
+
+import AxiomatizedMilliken.Applications.ProfileRepresentation
