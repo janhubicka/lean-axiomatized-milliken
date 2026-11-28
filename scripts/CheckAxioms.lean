@@ -72,3 +72,15 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.System.LiftSchedule.next_frontier_rep
 #print axioms AxiomatizedMilliken.System.LiftSchedule.homogeneous
 #print axioms AxiomatizedMilliken.System.strong_of_dense
+#print axioms AxiomatizedMilliken.LevelTower.decode_zeroChild
+#print axioms AxiomatizedMilliken.Section.row_response
+#print axioms AxiomatizedMilliken.Section.row_independent
+#print axioms AxiomatizedMilliken.Section.evalNode_ancestor
+#print axioms AxiomatizedMilliken.Section.evalNode_zero
+#print axioms AxiomatizedMilliken.Section.controller_extension
+#print axioms AxiomatizedMilliken.Section.profiled_card
+#print axioms AxiomatizedMilliken.Section.boringStep_iff
+#print axioms AxiomatizedMilliken.Section.boringInterval_iff
+#print axioms AxiomatizedMilliken.Section.admissible_iff
+#print axioms AxiomatizedMilliken.Section.protectedEvaluation_admissible
+#print axioms AxiomatizedMilliken.Section.evaluationColour

@@ -1,0 +1,225 @@
+import AxiomatizedMilliken.Spectator
+import AxiomatizedMilliken.ResponseTower
+
+/-!
+# Geometry of the reduced section system
+
+Keep the old coordinate index set. Replace the spectator by its
+singleton-admissible subtree and the remaining constrained coordinates
+by response-table trees. Unconstrained coordinates are unchanged.
+The row interface isolates dependent tree types from the set calculus.
+-/
+
+namespace AxiomatizedMilliken
+open Milliken Milliken.GeneralTree
+noncomputable section
+
+namespace LevelTower
+
+variable (L : LevelTower)
+
+theorem decode_zeroChild {n : ℕ} (x : AtLevel L.ambient n) :
+    L.decode (⟨L.zeroNode x.val,
+      (L.ambient.level_covBy (L.zeroNode_child x.val)).trans
+        (congrArg (fun m : ℕ => m + 1) x.property)⟩ :
+          AtLevel L.ambient (n + 1)) = L.zero (L.decode x) := by
+  obtain ⟨⟨m, y⟩, hy⟩ := x
+  have he : m = n := (L.level_eq_rank ⟨m, y⟩).symm.trans hy
+  subst m
+  rfl
+
+end LevelTower
+
+namespace Section
+
+variable {d : ℕ} (S : System d) (star : Fin d)
+
+/-- The two actual factors needed for a response table, using the
+neutral controller rather than the whole original spectator tree. -/
+def pair (i : Fin d) : Forest 2 where
+  tree j := if j = 0 then S.spectatorTree star else S.forest.tree i
+  zero j := by
+    fin_cases j
+    · exact (S.spectatorTower star).zeroNode
+    · exact S.forest.zero i
+  zero_child := by
+    intro j
+    fin_cases j
+    · exact (S.spectatorTower star).zeroNode_child
+    · exact S.forest.zero_child i
+
+abbrev Controller (n : ℕ) := AtLevel (S.spectatorTree star) n
+
+def spectatorNode {n : ℕ} (v : Controller S star n) : S.forest.Node n :=
+  ⟨star, S.spectatorValue star v⟩
+
+theorem spectatorNode_ancestor {m n : ℕ} (h : m ≤ n)
+    (v : Controller S star n) :
+    spectatorNode S star (AtLevel.ancestor (S.spectatorTree star) h v) =
+      S.forest.ancestor h (spectatorNode S star v) := by
+  change (⟨star, S.spectatorValue star
+    (AtLevel.ancestor (S.spectatorTree star) h v)⟩ : S.forest.Node m) =
+    ⟨star, AtLevel.ancestor (S.forest.tree star) h (S.spectatorValue star v)⟩
+  rw [S.spectatorValue_ancestor]
+
+/-- One new coordinate, with evaluation into its original row. The
+spectator row ignores the table argument and returns the chosen controller.
+Its endpoints are harmless because that controller is tested separately. -/
+structure Row (i : Fin d) where
+  tree : AmbientTree
+  zero : tree → tree
+  zero_child : ∀ x, x ⋖ zero x
+  eval : {n : ℕ} → Controller S star n → AtLevel tree n →
+    AtLevel (S.forest.tree i) n
+  ancestor_eval : ∀ {m n : ℕ} (h : m ≤ n) (v : Controller S star n)
+      (x : AtLevel tree n),
+    eval (AtLevel.ancestor (S.spectatorTree star) h v)
+      (AtLevel.ancestor tree h x) =
+        AtLevel.ancestor (S.forest.tree i) h (eval v x)
+  zero_eval : ∀ {n : ℕ} (v : Controller S star (n + 1))
+      (x : AtLevel tree n), i ≠ star →
+    eval v ⟨zero x.val, (tree.level_covBy (zero_child x.val)).trans
+        (congrArg (fun k : ℕ => k + 1) x.property)⟩ =
+      S.forest.zeroStep i
+        (eval (AtLevel.ancestor (S.spectatorTree star) (Nat.le_succ n) v) x)
+  at_spectator : ∀ {n : ℕ} (v : Controller S star n)
+      (x : AtLevel tree n), i = star →
+    (⟨i, eval v x⟩ : S.forest.Node n) = spectatorNode S star v
+
+def spectatorRow : Row S star star where
+  tree := S.spectatorTree star
+  zero := (S.spectatorTower star).zeroNode
+  zero_child := (S.spectatorTower star).zeroNode_child
+  eval v _ := S.spectatorValue star v
+  ancestor_eval h v _ := S.spectatorValue_ancestor star h v
+  zero_eval := by
+    intro n v x h
+    exact (h rfl).elim
+  at_spectator := by
+    intros
+    rfl
+
+def independentRow (i : Fin d) (hi : i ≠ star) : Row S star i where
+  tree := S.forest.tree i
+  zero := S.forest.zero i
+  zero_child := S.forest.zero_child i
+  eval _ x := x
+  ancestor_eval := by intros; rfl
+  zero_eval := by intros; rfl
+  at_spectator := by
+    intro n v x h
+    exact (hi h).elim
+
+abbrev responseTower (i : Fin d) :=
+  ResponseTable.tower (pair S star i) 0 1
+
+def responseRow (i : Fin d) (hi : i ≠ star) : Row S star i where
+  tree := (responseTower S star i).ambient
+  zero := (responseTower S star i).zeroNode
+  zero_child := (responseTower S star i).zeroNode_child
+  eval v x := ((responseTower S star i).decode x).value v
+  ancestor_eval h v x :=
+    ResponseTable.evaluate_ancestor (pair S star i) 0 1 h x v
+  zero_eval := by
+    intro n v x _
+    change ((responseTower S star i).decode
+      (⟨(responseTower S star i).zeroNode x.val, _⟩ :
+        AtLevel (responseTower S star i).ambient (n + 1))).value v =
+      S.forest.zeroStep i (((responseTower S star i).decode x).value
+        (AtLevel.ancestor (S.spectatorTree star) (Nat.le_succ n) v))
+    rw [LevelTower.decode_zeroChild]
+    exact ((responseTower S star i).decode x).zeroExtend_value v
+  at_spectator := by
+    intro n v x h
+    exact (hi h).elim
+
+def row (i : Fin d) : Row S star i := by
+  classical
+  by_cases hi : i = star
+  · subst i
+    exact spectatorRow S star
+  · by_cases hp : i ∈ S.profiled
+    · exact responseRow S star i hi
+    · exact independentRow S star i hi
+
+@[simp] theorem row_star : row S star star = spectatorRow S star := by
+  classical
+  simp [row]
+
+theorem row_response (i : Fin d) (hi : i ≠ star) (hp : i ∈ S.profiled) :
+    row S star i = responseRow S star i hi := by
+  classical
+  simp [row, hi, hp]
+
+theorem row_independent (i : Fin d) (hi : i ≠ star) (hp : i ∉ S.profiled) :
+    row S star i = independentRow S star i hi := by
+  classical
+  simp [row, hi, hp]
+
+def forest : Forest d where
+  tree i := (row S star i).tree
+  zero i := (row S star i).zero
+  zero_child i := (row S star i).zero_child
+
+def evalNode {n : ℕ} (v : Controller S star n)
+    (x : (forest S star).Node n) : S.forest.Node n :=
+  ⟨x.1, (row S star x.1).eval v x.2⟩
+
+def evalTuple {n : ℕ} (v : Controller S star n)
+    (x : (forest S star).Tuple n) : S.forest.Tuple n :=
+  fun i => (row S star i).eval v (x i)
+
+theorem evalNode_ancestor {m n : ℕ} (h : m ≤ n) (v : Controller S star n)
+    (x : (forest S star).Node n) :
+    evalNode S star (AtLevel.ancestor (S.spectatorTree star) h v)
+      ((forest S star).ancestor h x) =
+        S.forest.ancestor h (evalNode S star v x) := by
+  rcases x with ⟨i, x⟩
+  change (⟨i, (row S star i).eval
+    (AtLevel.ancestor (S.spectatorTree star) h v)
+    (AtLevel.ancestor (row S star i).tree h x)⟩ : S.forest.Node m) =
+    ⟨i, AtLevel.ancestor (S.forest.tree i) h ((row S star i).eval v x)⟩
+  rw [(row S star i).ancestor_eval h v x]
+
+theorem evalNode_star {n : ℕ} (v : Controller S star n)
+    (x : AtLevel ((forest S star).tree star) n) :
+    evalNode S star v ⟨star, x⟩ = spectatorNode S star v :=
+  (row S star star).at_spectator v x rfl
+
+theorem evalNode_zero {n : ℕ} (v : Controller S star (n + 1))
+    (i : Fin d) (hi : i ≠ star) (x : AtLevel ((forest S star).tree i) n) :
+    evalNode S star v ⟨i, (forest S star).zeroStep i x⟩ ∈ S.ignored n := by
+  change (⟨i, (row S star i).eval v
+    ((forest S star).zeroStep i x)⟩ : S.forest.Node (n + 1)) ∈ S.ignored n
+  rw [(row S star i).zero_eval v x hi]
+  exact S.zeroStep_ignored i _
+
+/-- The actual controller argument of a reduced tuple. -/
+def chosenController {n : ℕ} (x : (forest S star).Tuple n) :
+    Controller S star n := by
+  have y := x star
+  change AtLevel (row S star star).tree n at y
+  rw [row_star] at y
+  exact y
+
+theorem eval_tupleSet {n : ℕ} (v : Controller S star n)
+    (x : (forest S star).Tuple n) :
+    evalNode S star v '' (forest S star).tupleSet x =
+      S.forest.tupleSet (evalTuple S star v x) := by
+  ext z
+  constructor
+  · rintro ⟨_, ⟨i, rfl⟩, rfl⟩
+    exact ⟨i, rfl⟩
+  · rintro ⟨i, rfl⟩
+    exact ⟨⟨i, x i⟩, ⟨i, rfl⟩, rfl⟩
+
+theorem controller_extension {m n : ℕ} (h : m ≤ n)
+    (v : Controller S star m) :
+    ∃ w : Controller S star n,
+      AtLevel.ancestor (S.spectatorTree star) h w = v := by
+  let w := (pair S star star).zeroTo 0 h v
+  exact ⟨w, (pair S star star).ancestor_zeroTo 0 h v⟩
+
+end Section
+end
+end AxiomatizedMilliken

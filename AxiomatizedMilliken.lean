@@ -18,3 +18,5 @@ import AxiomatizedMilliken.IntrinsicGeometry
 import AxiomatizedMilliken.Refinement
 import AxiomatizedMilliken.SafeFusion
 import AxiomatizedMilliken.StrongFromDensity
+import AxiomatizedMilliken.SectionGeometry
+import AxiomatizedMilliken.SectionSystem

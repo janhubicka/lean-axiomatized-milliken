@@ -296,7 +296,8 @@
         "LevelTower",
         "ResponseTable",
         "ResponseTower",
-        "Spectator"
+        "Spectator",
+        "SectionGeometry"
       ],
       "items": [
         {
@@ -325,16 +326,24 @@
         {
           "id": "E03",
           "title": "Reduced system and full evaluation transport",
-          "status": "open",
-          "module": null,
-          "declarations": []
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.SectionSystem",
+          "declarations": [
+            "AxiomatizedMilliken.Section.profiled_card",
+            "AxiomatizedMilliken.Section.boringStep_iff",
+            "AxiomatizedMilliken.Section.boringInterval_iff"
+          ]
         },
         {
           "id": "E04",
           "title": "Admissibility and evaluation colouring",
-          "status": "open",
-          "module": null,
-          "declarations": []
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.SectionSystem",
+          "declarations": [
+            "AxiomatizedMilliken.Section.admissible_iff",
+            "AxiomatizedMilliken.Section.protectedEvaluation_admissible",
+            "AxiomatizedMilliken.Section.evaluationColour"
+          ]
         },
         {
           "id": "E05",
