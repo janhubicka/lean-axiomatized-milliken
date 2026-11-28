@@ -42,8 +42,8 @@ abbrev tower : LevelTower where
   truncate_zero := by
     intro n w
     funext i
-    change Fin.snoc w zero i.castSucc = w i
-    exact Fin.snoc_castSucc _ _ _
+    change Fin.snoc (α := fun _ : Fin (n+1) => α) w zero i.castSucc = w i
+    exact Fin.snoc_castSucc (α := fun _ : Fin (n+1) => α) zero w i
 
 abbrev forest : Forest 1 where
   tree := fun _ => (tower zero).ambient
@@ -70,8 +70,8 @@ theorem appendNode_covBy (x : tree zero) (a : α) :
   apply ((tower zero).le_def _ _).mpr
   refine ⟨Nat.le_succ _,?_⟩
   funext i
-  change Fin.snoc x.data a i.castSucc = x.data i
-  exact Fin.snoc_castSucc _ _ _
+  change Fin.snoc (α := fun _ : Fin (x.rank+1) => α) x.data a i.castSucc = x.data i
+  exact Fin.snoc_castSucc (α := fun _ : Fin (x.rank+1) => α) a x.data i
 
 theorem appendNode_injective (x : tree zero) :
     Function.Injective (appendNode zero x) := by
@@ -80,7 +80,8 @@ theorem appendNode_injective (x : tree zero) :
       AtLevel (tree zero) (x.rank+1)) =
     ⟨appendNode zero x b,(tower zero).level_eq_rank _⟩ := Subtype.ext h
   have hw := congrArg ((tower zero).decode) he
-  change Fin.snoc x.data a = Fin.snoc x.data b at hw
+  change Fin.snoc (α := fun _ : Fin (x.rank+1) => α) x.data a =
+    Fin.snoc (α := fun _ : Fin (x.rank+1) => α) x.data b at hw
   have hl := congrFun hw (Fin.last x.rank)
   simpa only [Fin.snoc_last] using hl
 
@@ -143,7 +144,7 @@ theorem appendAt_split {n : ℕ} (x : AtLevel (tree zero) (n+1)) :
   rw [(tower zero).decode_encode,(tower zero).decode_ancestor]
   change Fin.snoc (Fin.init ((tower zero).decode x))
     ((tower zero).decode x (Fin.last n)) = (tower zero).decode x
-  exact Fin.snoc_init_self
+  exact Fin.snoc_init_self ((tower zero).decode x)
 
 theorem zeroStep_last (i : Fin 1) {n : ℕ}
     (x : AtLevel ((forest zero).tree i) n) :
@@ -181,8 +182,9 @@ theorem appendAt_ancestor {n : ℕ} (x : AtLevel (tree zero) n) (a : α) :
   unfold appendAt
   rw [(tower zero).decode_encode]
   funext i
-  change Fin.snoc ((tower zero).decode x) a i.castSucc = (tower zero).decode x i
-  exact Fin.snoc_castSucc _ _ _
+  change Fin.snoc (α := fun _ : Fin (n+1) => α)
+    ((tower zero).decode x) a i.castSucc = (tower zero).decode x i
+  exact Fin.snoc_castSucc (α := fun _ : Fin (n+1) => α) a ((tower zero).decode x) i
 
 end
 end AxiomatizedMilliken.Applications.WordProfiles

@@ -153,9 +153,21 @@
         {
           "id": "X02",
           "title": "Constant-column parity obstruction and closed monoid",
-          "module": null,
-          "status": "open",
-          "declarations": []
+          "module": "AxiomatizedMilliken.Applications.ConstantColumns",
+          "status": "implemented",
+          "declarations": [
+            "AxiomatizedMilliken.Applications.ConstantColumns.apply_append",
+            "AxiomatizedMilliken.Applications.ConstantColumns.expand_injective",
+            "AxiomatizedMilliken.Applications.ConstantColumns.canonical_data",
+            "AxiomatizedMilliken.Applications.ConstantColumns.comp_blocks",
+            "AxiomatizedMilliken.Applications.ConstantColumns.monoid",
+            "AxiomatizedMilliken.Applications.ConstantColumns.root_surjective",
+            "AxiomatizedMilliken.Applications.ConstantColumns.root_obstruction",
+            "AxiomatizedMilliken.Applications.ConstantColumns.blocks_iff_local",
+            "AxiomatizedMilliken.Applications.ConstantColumns.closed",
+            "AxiomatizedMilliken.Applications.ParityWitness.opposite_colours",
+            "AxiomatizedMilliken.Applications.ParityWitness.no_homogeneous_root"
+          ]
         },
         {
           "id": "X03",

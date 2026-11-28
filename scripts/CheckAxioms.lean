@@ -417,3 +417,13 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Applications.AlternatingPadding.no_safe_root
 #print axioms AxiomatizedMilliken.Applications.AlternatingPadding.not_compositionClosed
 #print axioms AxiomatizedMilliken.Applications.AlternatingPadding.not_preservesBoring
+
+#print axioms AxiomatizedMilliken.Applications.ConstantColumns.apply_append
+#print axioms AxiomatizedMilliken.Applications.ConstantColumns.expand_injective
+#print axioms AxiomatizedMilliken.Applications.ConstantColumns.canonical_data
+#print axioms AxiomatizedMilliken.Applications.ConstantColumns.comp_blocks
+#print axioms AxiomatizedMilliken.Applications.ConstantColumns.monoid
+#print axioms AxiomatizedMilliken.Applications.ConstantColumns.root_surjective
+#print axioms AxiomatizedMilliken.Applications.ConstantColumns.root_obstruction
+#print axioms AxiomatizedMilliken.Applications.ConstantColumns.blocks_iff_local
+#print axioms AxiomatizedMilliken.Applications.ConstantColumns.closed

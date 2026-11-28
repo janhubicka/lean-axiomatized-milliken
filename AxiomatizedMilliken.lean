@@ -13,6 +13,6 @@ import AxiomatizedMilliken.Applications.ShapeProfile
 import AxiomatizedMilliken.Applications.PassingRamsey
 
 import AxiomatizedMilliken.Applications.JointConstraints
-import AxiomatizedMilliken.Applications.ParityWitness
+import AxiomatizedMilliken.Applications.ConstantColumns
 
 import AxiomatizedMilliken.Applications.AlternatingPadding
