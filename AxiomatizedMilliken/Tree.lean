@@ -39,8 +39,8 @@ theorem ancestor_eq_of_le (T : AmbientTree) {m n : ℕ}
   have heq : T.level (ancestor T hmn y).val = T.level x.val :=
     (ancestor T hmn y).property.trans x.property.symm
   rcases le_total_of_directed h hxy with hax | hxa
-  · exact T.eq_of_le_of_level_eq hax heq
-  · exact (T.eq_of_le_of_level_eq hxa heq.symm).symm
+  · exact (T.eq_of_le_of_level_eq hax heq.symm).symm
+  · exact T.eq_of_le_of_level_eq hxa heq
 
 @[simp] theorem ancestor_self (T : AmbientTree) {n : ℕ}
     (x : AtLevel T n) : ancestor T (le_refl n) x = x :=
