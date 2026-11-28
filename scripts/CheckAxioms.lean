@@ -126,3 +126,8 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Section.row_hasPaths
 #print axioms AxiomatizedMilliken.Section.representRow_spec
 #print axioms AxiomatizedMilliken.Section.exists_admissible_representation
+#print axioms AxiomatizedMilliken.System.protected_now
+#print axioms AxiomatizedMilliken.System.protected_extension
+#print axioms AxiomatizedMilliken.System.protected_zeroStep
+#print axioms AxiomatizedMilliken.System.protect_finset
+#print axioms AxiomatizedMilliken.System.denseSome_of_protectedSections
