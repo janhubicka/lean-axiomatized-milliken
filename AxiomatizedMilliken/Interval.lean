@@ -89,7 +89,7 @@ theorem interval_split {m n h : ℕ} (hmn : m ≤ n) (hnh : n ≤ h)
       S.forest.ancestor (Nat.succ_le_of_lt ht) '' (S.forest.ancestor hnh '' X) =
         S.forest.ancestor (Nat.succ_le_of_lt (lt_of_lt_of_le ht hnh)) '' X := by
     rw [Set.image_image]
-    congr 1
+    apply congrArg (fun f : S.forest.Node h → S.forest.Node (t + 1) => f '' X)
     funext x
     exact S.forest.ancestor_comp (Nat.succ_le_of_lt ht) hnh x
   constructor
@@ -137,7 +137,7 @@ theorem tuple_interval (x : (i : Fin d) → {a // a ∈ X i}) :
 theorem tuple_ancestor (hn : n ≤ H)
     (x : (i : Fin d) → {a // a ∈ X i}) :
     S.forest.ancestor hn '' S.forest.tupleSet (L.newTuple x) =
-      S.forest.tupleSet (oldTuple x) := by
+      S.forest.tupleSet (oldTuple (S := S) (X := X) x) := by
   ext z
   constructor
   · rintro ⟨_, ⟨i, rfl⟩, rfl⟩
@@ -154,7 +154,7 @@ theorem tuple_ancestor (hn : n ≤ H)
 /-- Full-frontier safety both preserves and reflects eligible cells. -/
 theorem admissible_iff (hn : n ≤ H)
     (x : (i : Fin d) → {a // a ∈ X i}) :
-    S.Admissible (L.newTuple x) ↔ S.Admissible (oldTuple x) := by
+    S.Admissible (L.newTuple x) ↔ S.Admissible (oldTuple (S := S) (X := X) x) := by
   unfold Admissible
   rw [S.interval_split (Nat.zero_le n) hn, L.tuple_ancestor hn x]
   exact and_iff_left (L.tuple_interval x)

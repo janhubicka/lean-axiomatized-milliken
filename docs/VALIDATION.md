@@ -32,3 +32,7 @@ Define infinite points as safe strong subtrees. Use realized finite approximatio
 ## CI
 
 Adapted exact-head dependency cache, source integrity and axiom-report checks from lean-BANANA. The initial audit checks explicit theorem endpoints and replays the project umbrella with leanchecker. Expand the declaration inventory as tracks are completed. Source claims are provisional until successful exact-head build and audit.
+
+## Staged density foundations
+
+The density-foundations branch adds zero paths, safe zero lifts, safe lift restriction and composition, the identity safe strong family, downward closure of monochromatic density and persistence of failure. It isolates the arbitrarily-high-target strengthening. These are proof sources awaiting exact-head checking. Complete-level cut selection and transport through compressed systems remain open. The branch is kept separate so the initial main build can finish without cancellation.

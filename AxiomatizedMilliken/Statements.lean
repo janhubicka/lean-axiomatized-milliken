@@ -31,7 +31,7 @@ def DenseMatrixProperty : Prop :=
         ∃ H : ℕ, B ≤ H ∧
           ∃ L : S.Lift (S.coneDemands eta n) H,
             ∀ x : (i : Fin d) → {a // a ∈ S.coneDemands eta n i},
-              S.Admissible (Lift.oldTuple x) →
+              S.Admissible (Lift.oldTuple (S := S) (X := S.coneDemands eta n) x) →
                 colour ⟨H, L.newTuple x⟩ = c
 
 /-- Intrinsic finite strong subtrees are used in the main theorem,
@@ -57,7 +57,8 @@ variable (S : System 1)
 abbrev T := S.forest.tree 0
 
 def levelCarrier (C : Set (T S)) (n : ℕ) : Set (S.forest.Node n) :=
-  {x | ∃ hx : x.1 = 0, (hx ▸ x.2.val) ∈ C}
+  (fun x : AtLevel (T S) n => (⟨0, x⟩ : S.forest.Node n)) ''
+    {x | x.val ∈ C}
 
 /-- The finite boringness predicate uses only the internal gaps of
 an intrinsic finite strong-tree witness. -/

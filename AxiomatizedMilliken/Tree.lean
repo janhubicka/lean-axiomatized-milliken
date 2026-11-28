@@ -82,8 +82,7 @@ theorem ancestor_comp {l m n : ℕ}
   rcases x with ⟨i, x⟩
   change (⟨i, AtLevel.ancestor (F.tree i) hlm
     (AtLevel.ancestor (F.tree i) hmn x)⟩ : F.Node l) = _
-  rw [AtLevel.ancestor_comp]
-  rfl
+  simp only [AtLevel.ancestor_comp]
 
 def zeroStep (i : Fin d) {n : ℕ}
     (x : AtLevel (F.tree i) n) : AtLevel (F.tree i) (n + 1) :=
