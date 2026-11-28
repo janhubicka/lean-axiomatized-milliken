@@ -53,20 +53,20 @@ theorem root_injective (hr : Function.Injective roots) :
 theorem gap_injective (hr : Function.Injective roots) (k : ℕ) :
     Set.InjOn (S.forest.ancestor
       (show m + R.levels k + 1 ≤ m + R.levels (k + 1) by
-        have h := R.strict (Nat.lt_succ_self k)
+        have h : R.levels k < R.levels (k + 1) := R.strict (Nat.lt_succ_self k)
         omega)) (frontier S roots R (k + 1)) :=
   image_ancestor_injective S roots
     (Nat.succ_le_of_lt (R.strict (Nat.lt_succ_self k))) hr _
     ((system S roots).strongFrontier_ancestor_injective R k)
 
 /-- First completed lift of the localized cone system. -/
-def rootLift : S.Lift (fun _ => Set.univ) (m + R.levels 0) :=
+def rootLift : S.Lift (n := m) (fun _ => Set.univ) (m + R.levels 0) :=
   S.fullEndpointLift (n := m) (by omega) _ (root_boring S roots R)
 
 /-- Subsequent completed lift of the localized cone system. -/
 def gapLift (k : ℕ) : S.Lift (n := m + R.levels k + 1) (fun _ => Set.univ)
     (m + R.levels (k + 1)) :=
-  S.fullEndpointLift (by have h := R.strict (Nat.lt_succ_self k); omega)
+  S.fullEndpointLift (by have h : R.levels k < R.levels (k + 1) := R.strict (Nat.lt_succ_self k); omega)
     _ (gap_boring S roots R k)
 
 theorem rootLift_exact (hr : Function.Injective roots)
@@ -81,7 +81,7 @@ theorem gapLift_exact (hr : Function.Injective roots) (k : ℕ)
     (hy : (⟨i, y⟩ : S.forest.Node (m + R.levels (k + 1))) ∈ frontier S roots R (k + 1)) :
     (gapLift S roots R k).map i ⟨AtLevel.ancestor (S.forest.tree i)
       (show m + R.levels k + 1 ≤ m + R.levels (k + 1) by
-        have h := R.strict (Nat.lt_succ_self k); omega) y, Set.mem_univ _⟩ = y :=
+        have h : R.levels k < R.levels (k + 1) := R.strict (Nat.lt_succ_self k); omega) y, Set.mem_univ _⟩ = y :=
   S.fullEndpointLift_exact _ _ _ (gap_injective S roots R hr k) i y hy
 
 end Cone

@@ -218,7 +218,7 @@ theorem full_prefix (m : ℕ) (hfixed : ∀ j, j < m → A.levels j = j)
     obtain ⟨z, hz, _⟩ := (A.strong i).successor_unique k p.val hp hp' x hcov
     have hzlev : T.level z = T.level x :=
       hz.2.1.trans ((hfixed (k + 1) hk).trans hx.symm)
-    have he : z = x := T.eq_of_le_of_level_eq hz.2.2 hzlev
+    have he : z = x := (T.eq_of_le_of_level_eq hz.2.2 hzlev.symm).symm
     rw [← he]
     exact hz.1
 

@@ -63,7 +63,7 @@ theorem prescribed_admissible {r n : ℕ} (hr : r ≤ n)
   constructor
   · change (system S star).BoringInterval 0
       ((forest S star).ancestor hr '' (forest S star).tupleSet x)
-    rw [Forest.ancestor_tupleSet]
+    rw [Forest.ancestor_tupleSet (forest S star) hr x]
     exact hbase
   · intro t ht hrt
     apply (boringStep_iff S star t _).mpr
@@ -74,7 +74,7 @@ theorem prescribed_admissible {r n : ℕ} (hr : r ≤ n)
     · rw [hw, evalFrontier_ancestor S star (Nat.succ_le_of_lt ht) v,
         evalFrontier_tuple S star v x]
       exact hchosen t ht (Nat.zero_le t)
-    · rw [Forest.ancestor_tupleSet]
+    · rw [Forest.ancestor_tupleSet (forest S star) (Nat.succ_le_of_lt ht) x]
       have hs := spectator_lastStep S star t w
       apply (S.rule t).downward _ hs
       intro z hz

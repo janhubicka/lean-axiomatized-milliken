@@ -74,7 +74,7 @@ theorem gapLift_on_child (hr : Function.Injective roots) (j : Fin e) (k : ℕ)
   have hz : (⟨(roots j).1, z⟩ : S.forest.Node (m + R.levels (k + 1))) ∈
       frontier S roots R (k + 1) := ⟨⟨j, y⟩, hy, rfl⟩
   let h : m + R.levels k + 1 ≤ m + R.levels (k + 1) := by
-    have h := R.strict (Nat.lt_succ_self k)
+    have h : R.levels k < R.levels (k + 1) := R.strict (Nat.lt_succ_self k)
     omega
   have ha := AtLevel.ancestor_eq_of_le (S.forest.tree (roots j).1) h u z huy
   refine ⟨y, hy, ?_⟩
