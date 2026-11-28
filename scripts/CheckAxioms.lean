@@ -299,7 +299,6 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Ellentuck.finiteBoringEquiv
 #print axioms AxiomatizedMilliken.Ellentuck.boringClosed
 #print axioms AxiomatizedMilliken.Ellentuck.boringTychonoffClosed
-#print axioms AxiomatizedMilliken.Ellentuck.boringEllentuck_of_instance
 
 #print axioms AxiomatizedMilliken.Ellentuck.toFiniteBoring_approx
 #print axioms AxiomatizedMilliken.Ellentuck.fromFiniteBoring_ofSafe
@@ -311,7 +310,6 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Ellentuck.boringDepth_succ
 #print axioms AxiomatizedMilliken.Ellentuck.binaryColour_homogeneous
 #print axioms AxiomatizedMilliken.Ellentuck.boringPigeonhole
-#print axioms AxiomatizedMilliken.Ellentuck.boringEllentuck_of_amalgamation
 
 #print axioms AxiomatizedMilliken.SingleTree.ProtectedTail.endpoints_boring
 #print axioms AxiomatizedMilliken.SingleTree.ProtectedTail.endpoints_injective

@@ -10,6 +10,29 @@ for f in files:
     match = bad.search(lexical_code(f.read_text(), mask_literals=True))
     if match:
         raise SystemExit(f"{f}: forbidden token {match.group()}")
+# Reject orphan project modules: leanchecker on the umbrella can only replay
+# modules reachable through imports. Source hygiene alone would not detect
+# an unused file that failed to elaborate. Imports are read outside comments.
+modules = {".".join(f.relative_to(root).with_suffix("").parts): f for f in files}
+imports = {}
+for name, path in modules.items():
+    src = lexical_code(path.read_text(), mask_literals=True)
+    imports[name] = set(re.findall(
+        r"(?m)^\s*import\s+(AxiomatizedMilliken(?:\.[A-Za-z0-9_]+)*)\b", src))
+    missing = imports[name] - modules.keys()
+    if missing:
+        raise SystemExit(f"{name}: missing local imports {sorted(missing)}")
+reachable = set()
+todo = ["AxiomatizedMilliken"]
+while todo:
+    name = todo.pop()
+    if name not in reachable:
+        reachable.add(name)
+        todo.extend(imports[name] - reachable)
+orphans = set(modules) - reachable
+if orphans:
+    raise SystemExit(f"Project modules outside the umbrella: {sorted(orphans)}")
+print(f"All {len(modules)} project modules are reachable from the umbrella.")
 manifest = json.loads((root / "lake-manifest.json").read_text())
 for p in manifest["packages"]:
     d = root / manifest["packagesDir"] / p["name"].strip("«»")

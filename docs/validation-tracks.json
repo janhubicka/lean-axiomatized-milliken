@@ -55,7 +55,11 @@
       "owner_modules": [
         "Tree",
         "Interval",
-        "ZeroPath"
+        "ZeroPath",
+        "Statements",
+        "LiftCompletion",
+        "EndpointLift",
+        "FullSchedule"
       ],
       "items": [
         {
@@ -219,14 +223,20 @@
       "name": "Refinements, localization and stabilization",
       "scope": "main",
       "owner_modules": [
-        "Refinement",
-        "Localization",
-        "StrongFromDensity",
-        "Stabilization",
         "IntrinsicGeometry",
+        "Refinement",
         "SafeFusion",
-        "RefinementComposition",
+        "StrongFromDensity",
+        "ConeGeometry",
+        "ConeSystem",
+        "ConeFrontier",
+        "ConeGraft",
+        "ConeChildCoverage",
         "GraftAgreement",
+        "RefinementDensity",
+        "RefinementComposition",
+        "EraseConstraint",
+        "LocalSection",
         "PaddingTransport",
         "GraftPadding",
         "StabilizationDecisions",
@@ -315,19 +325,19 @@
       "name": "Section trees and coupled-dimension induction",
       "scope": "main",
       "owner_modules": [
-        "SectionTree",
-        "SectionSystem",
-        "SectionLift",
-        "Induction",
         "LevelTower",
         "ResponseTable",
         "ResponseTower",
         "Spectator",
         "SectionGeometry",
+        "SectionSystem",
+        "SectionLift",
         "SectionPath",
         "Synchronization",
         "SectionRepresentations",
-        "SectionMatrix"
+        "SectionMatrix",
+        "InductionAssembly",
+        "StabilizationAssembly"
       ],
       "items": [
         {
@@ -417,15 +427,14 @@
       "scope": "main",
       "owner_modules": [
         "FiniteCompletion",
-        "Pigeonhole",
-        "Milliken",
-        "Monoid",
         "FinitePrefix",
         "BoundaryColour",
         "BoundaryInverse",
+        "Pigeonhole",
         "PigeonholeMain",
         "FiniteTransport",
         "RelativeRefinement",
+        "RelativeSingleton",
         "HeightFusion",
         "HeightInduction",
         "MillikenMain",
@@ -498,7 +507,10 @@
             "AxiomatizedMilliken.Shape.param_imageSafe",
             "AxiomatizedMilliken.Shape.shapeMonoid",
             "AxiomatizedMilliken.Shape.shapeRamsey",
-            "AxiomatizedMilliken.Shape.safeMaps_relativelyClosed"
+            "AxiomatizedMilliken.Shape.safeMaps_relativelyClosed",
+            "AxiomatizedMilliken.Shape.compositionClosed_of_twoSided",
+            "AxiomatizedMilliken.Shape.shapeRamsey_of_compClosed",
+            "AxiomatizedMilliken.Shape.shapeRamsey_of_twoSided"
           ]
         }
       ]
@@ -508,7 +520,13 @@
       "name": "Ellentuck extension",
       "scope": "ellentuck",
       "owner_modules": [
-        "Ellentuck"
+        "Ellentuck.Restriction",
+        "Ellentuck.Space",
+        "Ellentuck.Extension",
+        "Ellentuck.Pigeonhole",
+        "Ellentuck.ProtectedTail",
+        "Ellentuck.Amalgamation",
+        "Ellentuck.FiniteColouring"
       ],
       "items": [
         {

@@ -94,7 +94,7 @@ theorem boring_iff_set_boring {L : Type} [Finite L] (f : L → α) :
     have hg : R.boring g := R.pullback f (fun l : A => l.val) hb
     exact htransport.mp ((R.boring_range_iff g).mp hg)
   · intro hb
-    change R.boring (fun x : Set.range f \ Z => x.val) at hb
+    change R.boring (fun x : (Set.range f \ Z : Set α) => x.val) at hb
     have hg := (R.boring_range_iff g).mpr (htransport.mpr hb)
     apply R.complete f A hg
     intro l hl

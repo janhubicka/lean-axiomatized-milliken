@@ -119,7 +119,7 @@ def boringRamseySpace : RamseySpace.AbstractRamseySpace (boringSystem S) where
 pinned, already formalized abstract Ellentuck theorem. -/
 theorem boringEllentuck :
     RamseySpace.IsTopologicalRamseySpaceTextbook (S := boringSystem S) :=
-  boringEllentuck_of_instance S (boringRamseySpace S)
+  RamseySpace.abstractEllentuck_textbook (boringRamseySpace S) (boringTychonoffClosed S)
 
 end
 end AxiomatizedMilliken.Ellentuck

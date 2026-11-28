@@ -97,23 +97,5 @@ theorem boringPigeonhole {n : ℕ} (a : (boringSystem S).Approx n)
         rw [fromFiniteBoring_ofSafe S X (k+2), hXb] at he
         exact he
 
-/-- The only remaining input to the imported abstract theorem is
-the genuine boringness-sensitive A.3(2). This is a conditional
-assembly statement, not the final unconditional result. -/
-theorem boringEllentuck_of_amalgamation
-    (amalgamation : ∀ {n : ℕ} (a : (boringSystem S).Approx n)
-      (B : (boringSystem S).Point) {d : ℕ},
-      (boringFin S).HasDepth a B d → ∀ {A : (boringSystem S).Point},
-      (boringSystem S).le A B →
-      ((boringSystem S).neighborhood a A).Nonempty →
-      ∃ C, C ∈ (boringSystem S).levelNeighborhood d B ∧
-        (boringSystem S).neighborhood a C ⊆ (boringSystem S).neighborhood a A) :
-    RamseySpace.IsTopologicalRamseySpaceTextbook (S := boringSystem S) :=
-  boringEllentuck_of_instance S {
-    fin := boringFin S
-    amalgamation_nonempty := boringAmalgamation_nonempty S
-    amalgamation_refine := amalgamation
-    pigeonhole := boringPigeonhole S }
-
 end
 end AxiomatizedMilliken.Ellentuck

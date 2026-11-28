@@ -1,84 +1,11 @@
-import AxiomatizedMilliken.Boring
-import AxiomatizedMilliken.Tree
-import AxiomatizedMilliken.Interval
-import AxiomatizedMilliken.Statements
-import AxiomatizedMilliken.Ellentuck.Restriction
-import AxiomatizedMilliken.ZeroPath
-import AxiomatizedMilliken.Density
-import AxiomatizedMilliken.CutSelection
-import AxiomatizedMilliken.CompressionGeometry
-import AxiomatizedMilliken.Compression
-import AxiomatizedMilliken.OrdinaryHL
-import AxiomatizedMilliken.InductionAssembly
-import AxiomatizedMilliken.ResponseTable
-import AxiomatizedMilliken.LevelTower
-import AxiomatizedMilliken.ResponseTower
-import AxiomatizedMilliken.Spectator
-import AxiomatizedMilliken.IntrinsicGeometry
-import AxiomatizedMilliken.Refinement
-import AxiomatizedMilliken.SafeFusion
-import AxiomatizedMilliken.StrongFromDensity
-import AxiomatizedMilliken.SectionGeometry
-import AxiomatizedMilliken.SectionSystem
-import AxiomatizedMilliken.LiftCompletion
-import AxiomatizedMilliken.ConeGeometry
-import AxiomatizedMilliken.ConeSystem
-import AxiomatizedMilliken.SectionLift
-import AxiomatizedMilliken.EndpointLift
-import AxiomatizedMilliken.ConeFrontier
-import AxiomatizedMilliken.FullSchedule
-import AxiomatizedMilliken.ConeGraft
-import AxiomatizedMilliken.SectionPath
-import AxiomatizedMilliken.Synchronization
-import AxiomatizedMilliken.SectionRepresentations
-import AxiomatizedMilliken.SectionMatrix
-import AxiomatizedMilliken.RefinementDensity
-import AxiomatizedMilliken.ConeChildCoverage
-import AxiomatizedMilliken.StabilizationAssembly
-import AxiomatizedMilliken.RefinementComposition
-import AxiomatizedMilliken.GraftAgreement
-import AxiomatizedMilliken.EraseConstraint
-import AxiomatizedMilliken.LocalSection
-import AxiomatizedMilliken.PaddingTransport
-import AxiomatizedMilliken.GraftPadding
-import AxiomatizedMilliken.StabilizationDecisions
-import AxiomatizedMilliken.StabilizationTransport
-import AxiomatizedMilliken.StabilizationFusion
-import AxiomatizedMilliken.FiniteCompletion
-import AxiomatizedMilliken.FinitePrefix
-import AxiomatizedMilliken.BoundaryColour
-import AxiomatizedMilliken.BoundaryInverse
-import AxiomatizedMilliken.Pigeonhole
+/-
+# Public endpoints
+
+Every project module must be reachable from these imports (checked by
+scripts/check_source.py). Keep the umbrella focused on the unconditional
+partition theorems, the shape monoid, Ellentuck and applications.
+-/
 import AxiomatizedMilliken.PigeonholeMain
-import AxiomatizedMilliken.ReflectionGeometry
-import AxiomatizedMilliken.Reflection
-import AxiomatizedMilliken.FiniteReflection
-import AxiomatizedMilliken.FiniteTransport
-import AxiomatizedMilliken.RelativeRefinement
-import AxiomatizedMilliken.RelativeSingleton
-import AxiomatizedMilliken.HeightFusion
-import AxiomatizedMilliken.HeightInduction
-import AxiomatizedMilliken.MillikenMain
-import AxiomatizedMilliken.ShapeGeometry
-
-import AxiomatizedMilliken.Ellentuck.Space
-
-import AxiomatizedMilliken.Ellentuck.Extension
-import AxiomatizedMilliken.Ellentuck.Pigeonhole
-
-import AxiomatizedMilliken.Ellentuck.ProtectedTail
-import AxiomatizedMilliken.Ellentuck.Amalgamation
-
-import AxiomatizedMilliken.ShapeComposition
-
-import AxiomatizedMilliken.ShapeSafety
-
 import AxiomatizedMilliken.ShapeMonoid
-
 import AxiomatizedMilliken.Ellentuck.FiniteColouring
-
-import AxiomatizedMilliken.ShapeClosure
-
-import AxiomatizedMilliken.Applications.ProfileCount
-import AxiomatizedMilliken.Applications.LabelledRules
 import AxiomatizedMilliken.Applications.ProfileCertificate

@@ -2,12 +2,12 @@
 
 Formalization of [A Milliken theorem for trees with boring extensions](https://github.com/janhubicka/axiomatized-milliken).
 
-The first target is the main finite-colouring theorem, including unbounded finite branching. Applications to replay and ages are deferred.
+The core covers the dense-matrix theorem, absolute and relative Milliken, shape monoids, and abstract Ellentuck with arbitrary locally finite branching. Application validation is separate.
 
 - `Boring.lean`: hereditary rules, zero completion, restriction and finite section-rule closure.
 - `Tree.lean`: rank-indexed nodes and ancestors, using mathlib's RootedTree through lean-milliken's thin AmbientTree wrapper.
 - `Interval.lean`: boring blocks, full-frontier lifts and admissibility reflection.
-- `Statements.lean`: dense-matrix and intrinsic finite Milliken target properties. These are **definitions, not proved theorems**.
+- `Statements.lean`: the exact dense-matrix and intrinsic finite Milliken properties; `StabilizationFusion.lean` and `MillikenMain.lean` prove them.
 - `Ellentuck/Restriction.lean` and `Ellentuck/Space.lean`: restriction, finitization and closedness of the boring space.
 
 See [validation plan](docs/VALIDATION.md) for remaining proof obligations and dependency choices.

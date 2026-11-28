@@ -36,10 +36,31 @@ theorem safeMaps_comp (hp : PreservesBoring L) {f g : T S → T S}
   obtain ⟨Q,rfl⟩ := hg
   exact ⟨imageSafe L hp R Q,param_imageSafe L hp R Q⟩
 
-def shapeMonoid (hp : PreservesBoring L) : Submonoid (Function.End (T S)) where
+/-- Composition closure as a property of the actual set of maps. -/
+def CompositionClosed : Prop :=
+  ∀ f g : T S → T S, f ∈ safeMaps L → g ∈ safeMaps L →
+    f ∘ g ∈ safeMaps L
+
+theorem compositionClosed_of_preserves (hp : PreservesBoring L) :
+    CompositionClosed L := by
+  intro f g hf hg
+  exact safeMaps_comp L hp hf hg
+
+theorem compositionClosed_of_twoSided (hp : ReflectsAndPreserves L) :
+    CompositionClosed L :=
+  compositionClosed_of_preserves L (preserves_of_twoSided L hp)
+
+/-- Even the weaker composition-only hypothesis supplies a submonoid. -/
+def closedShapeMonoid (hc : CompositionClosed L) :
+    Submonoid (Function.End (T S)) where
   carrier := safeMaps L
   one_mem' := identity_mem L
-  mul_mem' := fun hf hg => safeMaps_comp L hp hf hg
+  mul_mem' := fun hf hg => hc _ _ hf hg
+
+/-- Retained-step preservation is a sufficient condition for the
+composition-closed monoid. -/
+def shapeMonoid (hp : PreservesBoring L) : Submonoid (Function.End (T S)) :=
+  closedShapeMonoid L (compositionClosed_of_preserves L hp)
 
 /-- Fix the first n full source levels pointwise. -/
 def Fixed (R : S.SafeStrong) (n : ℕ) : Prop :=
@@ -64,34 +85,37 @@ def Approx (n k : ℕ) :=
 def mkApprox (n k : ℕ) (R : S.SafeStrong) (hR : Fixed L R n) : Approx L n k :=
   ⟨fun x => param L R x.val,⟨R,hR,rfl⟩⟩
 
-theorem image_fixed (hp : PreservesBoring L) (n : ℕ) (R Q : S.SafeStrong)
-    (hR : Fixed L R n) (hQ : Fixed L Q n) :
-    Fixed L (imageSafe L hp R Q) n := by
-  intro x hx
-  rw [param_imageSafe L hp R Q]
-  change param L R (param L Q x) = x
-  rw [hQ x hx,hR x hx]
-
-def composeApprox (hp : PreservesBoring L) (n k : ℕ)
+/-- Witness that composition of the restricted maps remains an
+approximation, without choosing any particular geometric image. -/
+def composeApprox_of_closed (hc : CompositionClosed L) (n k : ℕ)
     (R : S.SafeStrong) (hR : Fixed L R n) (a : Approx L n k) :
     Approx L n k := by
   refine ⟨fun x => param L R (a.val x),?_⟩
   obtain ⟨Q,hQ,he⟩ := a.property
-  refine ⟨imageSafe L hp R Q,image_fixed L hp n R Q hR hQ,?_⟩
-  funext x
-  rw [param_imageSafe L hp R Q]
-  change param L R (a.val x) = param L R (param L Q x.val)
-  rw [he]
+  obtain ⟨P,hP⟩ := hc (param L R) (param L Q) ⟨R,rfl⟩ ⟨Q,rfl⟩
+  refine ⟨P,?_,?_⟩
+  · intro x hx
+    have h := congrFun hP x
+    change param L P x = param L R (param L Q x) at h
+    exact h.trans ((congrArg (param L R) (hQ x hx)).trans (hR x hx))
+  · funext x
+    have h := congrFun hP x.val
+    change param L P x.val = param L R (param L Q x.val) at h
+    exact (congrArg (param L R) (congrFun he x)).trans h.symm
 
-theorem composeApprox_mk (hp : PreservesBoring L) (n k : ℕ)
-    (R Q : S.SafeStrong) (hR : Fixed L R n) (hQ : Fixed L Q n) :
-    composeApprox L hp n k R hR (mkApprox L n k Q hQ) =
-      mkApprox L n k (imageSafe L hp R Q) (image_fixed L hp n R Q hR hQ) := by
-  apply Subtype.ext
-  funext x
-  change param L R (param L Q x.val) = param L (imageSafe L hp R Q) x.val
-  rw [param_imageSafe L hp R Q]
-  rfl
+/-- The same finite restriction operation under the stronger
+retained-step hypothesis. -/
+def composeApprox (hp : PreservesBoring L) (n k : ℕ)
+    (R : S.SafeStrong) (hR : Fixed L R n) (a : Approx L n k) :
+    Approx L n k :=
+  composeApprox_of_closed L (compositionClosed_of_preserves L hp) n k R hR a
+
+theorem composeApprox_of_closed_eq (hc : CompositionClosed L)
+    (hp : PreservesBoring L) (n k : ℕ) (R : S.SafeStrong)
+    (hR : Fixed L R n) (a : Approx L n k) :
+    composeApprox_of_closed L hc n k R hR a =
+      composeApprox L hp n k R hR a :=
+  Subtype.ext rfl
 
 /-- Transfer the coloring to intrinsic finite approximations.
 The unused color on incompatible prefixes is immaterial. -/
@@ -121,37 +145,75 @@ theorem transferColour_ofSafe (n k q : ℕ) (colour : Approx L n k → Fin (q+1)
   funext x
   exact hagree x.val x.property
 
-/-- Relative Ramsey theorem for actual finite canonical maps,
-including n=0 and k=0. -/
-theorem shapeRamsey (hp : PreservesBoring L) (n k q : ℕ)
-    (colour : Approx L n k → Fin (q+1)) :
+/-- Composition closure is sufficient for the relative finite Ramsey
+property of all canonical map restrictions. The underlying safe
+carrier of a composite is contained in the outer carrier simply
+because the range of the composite is contained in its range. -/
+theorem shapeRamsey_of_compClosed (hc : CompositionClosed L)
+    (n k q : ℕ) (colour : Approx L n k → Fin (q+1)) :
     ∃ (R : S.SafeStrong) (hR : Fixed L R n) (c : Fin (q+1)),
-      ∀ a : Approx L n k, colour (composeApprox L hp n k R hR a) = c := by
+      ∀ a : Approx L n k,
+        colour (composeApprox_of_closed L hc n k R hR a) = c := by
   obtain ⟨R,hRA,hprefix,c,hcol⟩ :=
     fixedStemMilliken S (n+k) n q (by omega) S.identitySafeStrong
       (transferColour L n k q colour)
   have hR : Fixed L R n := (fixed_iff_prefix L R n).mpr hprefix
   refine ⟨R,hR,c,?_⟩
   intro a
-  obtain ⟨Q,hQ,he⟩ := a.property
-  have ha : a = mkApprox L n k Q hQ := Subtype.ext he
-  subst a
-  let P := imageSafe L hp R Q
-  have hP : Fixed L P n := image_fixed L hp n R Q hR hQ
+  obtain ⟨Q,hQ,ha⟩ := a.property
+  obtain ⟨P,hPmap⟩ := hc (param L R) (param L Q) ⟨R,rfl⟩ ⟨Q,rfl⟩
+  have hP : Fixed L P n := by
+    intro x hx
+    have h := congrFun hPmap x
+    change param L P x = param L R (param L Q x) at h
+    exact h.trans ((congrArg (param L R) (hQ x hx)).trans (hR x hx))
   have htr : trunc S (ofSafe S P (n+k)) n =
       ofSafe S S.identitySafeStrong n := by
     rw [trunc_ofSafe S P (by omega : n ≤ n+k)]
     apply finiteBoringApprox_ext S
     exact congrArg FiniteApprox.carrier ((fixed_iff_prefix L P n).mp hP)
-  have hsub : (ofSafe S P (n+k)).val.carrier ⊆ (R.strong 0).carrier := by
-    change (P.strong 0).initialPart (n+k) ⊆ (R.strong 0).carrier
-    apply ((P.strong 0).initialPart_subset (n+k)).trans
-    rintro _ ⟨x,hx,rfl⟩
-    exact L.ambientParam_mem (R.strong 0) x
-  have hc := hcol (ofSafe S P (n+k)) htr hsub
-  rw [transferColour_ofSafe L n k q colour P hP] at hc
-  rw [composeApprox_mk L hp n k R Q hR hQ]
-  exact hc
+  have hcar : (P.strong 0).carrier ⊆ (R.strong 0).carrier := by
+    intro y hy
+    have hyr : y ∈ Set.range (param L P) := by
+      change y ∈ Set.range (L.ambientParam (P.strong 0))
+      rw [L.ambientParam_range]
+      exact hy
+    obtain ⟨x,hx⟩ := hyr
+    have h : param L P x = param L R (param L Q x) :=
+      congrFun hPmap x
+    have he : param L R (param L Q x) = y := h.symm.trans hx
+    rw [← he]
+    exact L.ambientParam_mem (R.strong 0) (param L Q x)
+  have hsub : (ofSafe S P (n+k)).val.carrier ⊆ (R.strong 0).carrier :=
+    ((P.strong 0).initialPart_subset (n+k)).trans hcar
+  have h := hcol (ofSafe S P (n+k)) htr hsub
+  rw [transferColour_ofSafe L n k q colour P hP] at h
+  have he : composeApprox_of_closed L hc n k R hR a =
+      mkApprox L n k P hP := by
+    apply Subtype.ext
+    funext x
+    change param L R (a.val x) = param L P x.val
+    exact (congrArg (param L R) (congrFun ha x)).trans
+      (congrFun hPmap x.val).symm
+  rw [he]
+  exact h
+
+/-- The introductory corollary under one-sided preservation. -/
+theorem shapeRamsey (hp : PreservesBoring L) (n k q : ℕ)
+    (colour : Approx L n k → Fin (q+1)) :
+    ∃ (R : S.SafeStrong) (hR : Fixed L R n) (c : Fin (q+1)),
+      ∀ a : Approx L n k, colour (composeApprox L hp n k R hR a) = c :=
+  shapeRamsey_of_compClosed L (compositionClosed_of_preserves L hp) n k q colour
+
+/-- Literal two-sided retained-step hypothesis of the introductory
+corollary, using the existing stronger one-sided result. -/
+theorem shapeRamsey_of_twoSided (hp : ReflectsAndPreserves L)
+    (n k q : ℕ) (colour : Approx L n k → Fin (q+1)) :
+    ∃ (R : S.SafeStrong) (hR : Fixed L R n) (c : Fin (q+1)),
+      ∀ a : Approx L n k,
+        colour (composeApprox L (preserves_of_twoSided L hp) n k R hR a) = c :=
+  shapeRamsey L (preserves_of_twoSided L hp) n k q colour
+
 
 /-- In the ordinary canonical-map space, safety is determined by
 finite restrictions. This is the exact relative closedness criterion. -/

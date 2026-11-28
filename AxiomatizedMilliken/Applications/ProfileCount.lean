@@ -126,7 +126,7 @@ theorem profile_pullback {L L' : Type*} {h : ℕ}
     (F : L → S.forest.Node h) (θ : L' → L) (A : Set L') :
     profile S (F ∘ θ) A = profile S F (θ '' A) := by
   unfold profile
-  rw [Set.image_image]
+  rw [Set.image_image] <;> rfl
 
 /-- P2 in the numerical coordinates: the profile order is reverse
 coordinatewise order. -/

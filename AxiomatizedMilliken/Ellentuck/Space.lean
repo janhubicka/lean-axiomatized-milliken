@@ -98,13 +98,5 @@ def finiteBoringEquiv (k : ℕ) :
     apply finiteBoringApprox_ext S
     exact fromFiniteBoring_carrier S a
 
-/-- Exact final interface. The remaining A.3 and A.4 proofs must
-construct the three fields of this instance for the specified
-book finitization. No abstract theorem is reproved. -/
-theorem boringEllentuck_of_instance
-    (R : RamseySpace.AbstractRamseySpace (boringSystem S)) :
-    RamseySpace.IsTopologicalRamseySpaceTextbook (S := boringSystem S) :=
-  RamseySpace.abstractEllentuck_textbook R (boringTychonoffClosed S)
-
 end
 end AxiomatizedMilliken.Ellentuck
