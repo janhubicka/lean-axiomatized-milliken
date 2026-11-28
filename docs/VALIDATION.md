@@ -8,7 +8,7 @@ on 28 November 2026: 43/43 obligations, complete build, transitive axiom
 audit and fresh kernel replay. [Archived evidence](https://github.com/janhubicka/lean-axiomatized-milliken/actions/runs/46187629570/artifacts/15280164282).
 The checked core has 73 Lean modules including the umbrella. All theorem
 endpoints use only propext, Classical.choice and Quot.sound.
-Application PR #1 is separate and is not part of that claim.
+The cleanup and its first application endpoints were subsequently fully checked at [b10c9b7](https://github.com/janhubicka/lean-axiomatized-milliken/commit/b10c9b72fa4e07767abdd14fff76c87eab5b75bf), in [run 46193902529](https://github.com/janhubicka/lean-axiomatized-milliken/actions/runs/46193902529). All 43 obligations, 75 reachable modules, the full transitive-axiom audit and fresh kernel replay passed. [Archived evidence](https://github.com/janhubicka/lean-axiomatized-milliken/actions/runs/46193902529/artifacts/15283239014). Main was fast-forwarded to that exact revision. The additional profile and word-tree source on the application branch has not yet been checked.
 
 Historical incremental work notes are preserved in Git at edd22cf
 and the earlier commits. The present file documents the live architecture,
@@ -76,7 +76,7 @@ is unchanged; F06 now also audits the composition-only and two-sided
 endpoints. All revisions after edd22cf require their own exact-head
 checks. The application branch's initial CI (46191128142) had a
 green 43/43 core partial audit but failed in the new application files.
-The corrected branch has not yet been checked.
+The corrected cleanup revision b10c9b7 passed all checks; further application changes await a fresh check.
 
 Build using the pinned toolchain and workspace:
 `lake exe cache get`, then `bash scripts/verify_release_candidate.sh`.
