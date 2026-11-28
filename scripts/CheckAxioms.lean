@@ -167,3 +167,13 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Cone.graft_agrees
 #print axioms AxiomatizedMilliken.Cone.gapLift_unused_zero
 #print axioms AxiomatizedMilliken.Cone.rootLift_unused_zero
+#print axioms AxiomatizedMilliken.System.erase_card
+#print axioms AxiomatizedMilliken.System.erase_step_iff
+#print axioms AxiomatizedMilliken.System.erase_interval_iff
+#print axioms AxiomatizedMilliken.System.restore_interval
+#print axioms AxiomatizedMilliken.System.zeroSchedule_padded
+#print axioms AxiomatizedMilliken.System.padded_root_ignored
+#print axioms AxiomatizedMilliken.System.padded_gap_ignored
+#print axioms AxiomatizedMilliken.System.restore
+#print axioms AxiomatizedMilliken.System.restore_padded
+#print axioms AxiomatizedMilliken.System.restore_other
