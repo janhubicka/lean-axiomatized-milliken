@@ -82,7 +82,7 @@ theorem tail_ancestor {x y : T} (hy : y ∈ W.lastFrontier) (hyx : y ≤ x)
   have hyl : T.level y = last W := hy.2
   have hle : y ≤ p.val := by
     rcases le_total_of_directed hyx hp with hc | hc
-    · have hl := T.level_mono hc
+    · have hl : T.level p.val ≤ T.level y := T.level_mono hc
       have hpl : T.level p.val = j := p.property
       have he : T.level p.val = T.level y := by omega
       exact le_of_eq (T.eq_of_le_of_level_eq hc he).symm
@@ -153,10 +153,12 @@ def extend : StrongSubtree T where
       exact huniq w ⟨old_of_mem_le_last W hw.1 (hw.2.1.le.trans hlast),
         hw.2.1.trans (levels_old W hj'), hw.2.2⟩
     · have hj' : n ≤ j := Nat.le_of_not_gt hj
-      have hcur := levels_tail W hj'
-      have hnext := levels_tail W (hj'.trans (Nat.le_succ j))
+      have hcur : levels W j = last W + (j - n) := levels_tail W hj'
+      have hnext : levels W (j+1) = last W + (j+1-n) :=
+        levels_tail W (hj'.trans (Nat.le_succ j))
       have hy : T.level y = levels W (j+1) := by
-        have hh := (T.level_covBy hxy).trans (congrArg (fun a : ℕ => a+1) hxl)
+        have hh : T.level y = levels W j + 1 :=
+          (T.level_covBy hxy).trans (congrArg (fun a : ℕ => a+1) hxl)
         omega
       obtain ⟨z, hz, hzx⟩ := tail_of_mem_last_le W hx (by omega)
       refine ⟨y, ⟨Or.inr ⟨z, hz, hzx.trans hxy.le⟩, hy, le_rfl⟩, ?_⟩

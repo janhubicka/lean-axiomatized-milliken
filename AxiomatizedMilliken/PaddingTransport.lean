@@ -133,10 +133,12 @@ theorem compose_padded (Q : (system R).SafeStrong)
     let u := (system R).rootAt star
     have hy' : y = (forest R).zeroTo star (Nat.zero_le _) u := hq.1 y hy
     have hu := hp.1 (decode R star u) (decode_mem R star u)
+    have hdy : decode R star y =
+        decode R star ((forest R).zeroTo star (Nat.zero_le (Q.levels 0)) u) :=
+      congrArg (fun z : AtLevel ((forest R).tree star) (Q.levels 0) => decode R star z) hy'
     calc
-      x = decode R star y := he.symm
-      _ = decode R star ((forest R).zeroTo star (Nat.zero_le _) u) :=
-        congrArg (decode R star) hy'
+      x = decode R star ((forest R).zeroTo star (Nat.zero_le (Q.levels 0)) u) :=
+        he.symm.trans hdy
       _ = S.forest.zeroTo star (R.strict.monotone (Nat.zero_le (Q.levels 0)))
           (decode R star u) := decode_zeroTo_padded R star hp _ _
       _ = S.forest.zeroTo star (R.strict.monotone (Nat.zero_le (Q.levels 0)))
@@ -161,9 +163,10 @@ theorem compose_padded (Q : (system R).SafeStrong)
       have hdu : decode R star u = AtLevel.ancestor (S.forest.tree star) f (decode R star y) :=
         decode_ancestor R star h y
       rw [hdu, AtLevel.ancestor_comp, he]
+    have hdy : decode R star y = decode R star ((forest R).zeroTo star h u) :=
+      congrArg (fun z : AtLevel ((forest R).tree star) H => decode R star z) hy'
     calc
-      x = decode R star y := he.symm
-      _ = decode R star ((forest R).zeroTo star h u) := congrArg (decode R star) hy'
+      x = decode R star ((forest R).zeroTo star h u) := he.symm.trans hdy
       _ = S.forest.zeroTo star f (decode R star u) := decode_zeroTo_padded R star hp h u
       _ = S.forest.zeroTo star f (S.forest.zeroTo star e
           (AtLevel.ancestor (S.forest.tree star) e (decode R star u))) :=
@@ -219,8 +222,9 @@ theorem ProtectedSequence.limit_padded (P : ProtectedSequence S) (star : Fin d)
     apply Subtype.ext
     change x.val = S.forest.iterZero star v.val
       (P.limit.levels (k + 1) - (P.limit.levels k + 1))
-    rw [hlev, hprev, ← huv]
-    exact he
+    have hlen : A.levels (k + 1) - (A.levels k + 1) =
+        P.limit.levels (k + 1) - (P.limit.levels k + 1) := by omega
+    exact he.trans (congrArg₂ (S.forest.iterZero star) huv hlen)
 
 end System
 end

@@ -60,12 +60,9 @@ theorem response_hasPaths (i : Fin d) (hi : i ≠ star) :
   refine ⟨y, ?_, ?_, ?_⟩
   · apply (L.levelEquiv r).injective
     change L.decode (AtLevel.ancestor L.ambient hr y) = L.decode a
-    calc
-      L.decode (AtLevel.ancestor L.ambient hr y) = (L.decode y).truncate hr :=
-        L.decode_ancestor hr y
-      _ = g.truncate hr := congrArg (fun b : ResponseTable (pair S star i) 0 1 n =>
-        b.truncate hr) hdecode
-      _ = f := hg
+    have htr : (L.decode y).truncate hr = g.truncate hr :=
+      congrArg (fun b : ResponseTable (pair S star i) 0 1 n => b.truncate hr) hdecode
+    exact (L.decode_ancestor hr y).trans (htr.trans hg)
   · change (L.decode y).value v = x
     exact (congrArg (fun b : ResponseTable (pair S star i) 0 1 n =>
       b.value v) hdecode).trans hgv
@@ -146,6 +143,7 @@ theorem exists_admissible_representation {r n : ℕ} (hr : r ≤ n)
   have ystar : y star = ys := by
     dsimp [y]
     simp only [dif_pos rfl]
+    rfl
   have yother (i : Fin d) (hi : i ≠ star) :
       y i = representRow S star hr i hi (a i) v (x i) (hmatch i) := by
     dsimp [y]

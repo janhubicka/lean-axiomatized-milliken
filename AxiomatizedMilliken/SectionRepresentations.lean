@@ -137,6 +137,7 @@ def makeRepresentation {r n : ℕ} (hr : r ≤ n)
   have hrepStar (x : {x // x ∈ X star}) : repNode star x = ys := by
     dsimp [repNode]
     simp only [dif_pos rfl]
+    rfl
   have hrepOther (i : Fin d) (hi : i ≠ star) (x : {x // x ∈ X i}) :
       repNode i x = representRow S star hr i hi (a i) v x.val (hmatch i x) := by
     dsimp [repNode]
