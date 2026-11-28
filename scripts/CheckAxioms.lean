@@ -384,3 +384,12 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Applications.PassingPatterns.empty_labels
 #print axioms AxiomatizedMilliken.Applications.PassingPatterns.zero_completion
 #print axioms AxiomatizedMilliken.Applications.PassingPatterns.append_preserves
+
+#print axioms AxiomatizedMilliken.Applications.WordProfiles.appendNode_covBy
+#print axioms AxiomatizedMilliken.Applications.WordProfiles.appendNode_surjective_child
+#print axioms AxiomatizedMilliken.Applications.WordProfiles.labelling
+#print axioms AxiomatizedMilliken.Applications.WordProfiles.columns_succ
+#print axioms AxiomatizedMilliken.Applications.WordProfiles.columns_pullback
+#print axioms AxiomatizedMilliken.Applications.WordProfiles.ignored_last_zero
+#print axioms AxiomatizedMilliken.Applications.WordProfiles.certificate
+#print axioms AxiomatizedMilliken.Applications.WordProfiles.step_iff_masked_replay
