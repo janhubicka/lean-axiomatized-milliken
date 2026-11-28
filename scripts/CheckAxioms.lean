@@ -369,3 +369,8 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Applications.ProfileCount.certificate
 #print axioms AxiomatizedMilliken.Applications.ProfileCount.recovered_step_iff
 #print axioms AxiomatizedMilliken.Applications.ProfileCount.recovered_interval_iff
+
+#print axioms AxiomatizedMilliken.Applications.ShapeProfile.preserves_family
+#print axioms AxiomatizedMilliken.Applications.ShapeProfile.interval_of_full
+#print axioms AxiomatizedMilliken.Applications.ShapeProfile.shape_compatibility
+#print axioms AxiomatizedMilliken.Applications.ShapeProfile.profileRamsey
