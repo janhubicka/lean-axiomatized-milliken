@@ -321,3 +321,12 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Ellentuck.boringAmalgamation_refine
 #print axioms AxiomatizedMilliken.Ellentuck.boringRamseySpace
 #print axioms AxiomatizedMilliken.Ellentuck.boringEllentuck
+
+#print axioms AxiomatizedMilliken.Shape.Labelling.ambientParam_child_above
+#print axioms AxiomatizedMilliken.Shape.Labelling.ambientParam_mono
+#print axioms AxiomatizedMilliken.Shape.Labelling.ambientParam_le_iff
+#print axioms AxiomatizedMilliken.Shape.Labelling.ambientParam_direction_iff
+#print axioms AxiomatizedMilliken.Shape.Labelling.imageStrong
+#print axioms AxiomatizedMilliken.Shape.Labelling.ambientParam_unique
+#print axioms AxiomatizedMilliken.Shape.Labelling.ambientParam_imageStrong
+#print axioms AxiomatizedMilliken.Shape.Labelling.ambientParam_prefix_eq_iff

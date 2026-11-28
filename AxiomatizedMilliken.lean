@@ -67,3 +67,5 @@ import AxiomatizedMilliken.Ellentuck.Pigeonhole
 
 import AxiomatizedMilliken.Ellentuck.ProtectedTail
 import AxiomatizedMilliken.Ellentuck.Amalgamation
+
+import AxiomatizedMilliken.ShapeComposition
