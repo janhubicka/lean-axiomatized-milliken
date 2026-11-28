@@ -161,13 +161,15 @@ theorem tail_at (k : ℕ) :
         obtain ⟨p,hp,hpl,hpz⟩ := (Q.strong 0).predecessor_exists k z hz hzlev
         have hpl' : (T S).level p = levels X n k := hpl
         have hwp : w ≤ p := by
-          rcases le_total_of_directed hwz hpz with h | h
-          · exact h
-          · have hlt : cut X n ≤ X.levels t := X.strict.monotone (by dsimp [t]; omega)
-            have he : p = w := (T S).eq_of_le_of_level_eq h (by
-              have hh := (T S).level_mono h
-              omega)
-            rw [he]
+          rcases le_total_of_directed hwz hpz with hpw | hwp
+          · have hlt : cut X n ≤ X.levels t :=
+              X.strict.monotone (by dsimp [t]; omega)
+            have hge : (T S).level w ≤ (T S).level p :=
+              hwlev.le.trans (hlt.trans_eq (hpl'.trans hlev).symm)
+            have he : p = w := (T S).eq_of_le_of_level_eq hpw
+              (le_antisymm ((T S).level_mono hpw) hge)
+            exact le_of_eq he.symm
+          · exact hwp
         have hpX := ih p hp hpl' ⟨w,hw,hwp⟩
         have hpXlev : (T S).level p = (X.strong 0).levels t :=
           hpl'.trans (hlev.trans (congrFun (X.synchronized 0) t).symm)
@@ -175,11 +177,11 @@ theorem tail_at (k : ℕ) :
           (Nat.succ_le_of_lt (levels_strict X n (Nat.lt_succ_self k))) ⟨z,hzlev⟩
         have hcz : child.val ≤ z := AtLevel.ancestor_le _ _ _
         have hpc : p ≤ child.val := by
-          rcases le_total_of_directed hpz hcz with h | h
-          · exact h
-          · have hc := child.property
-            have hh := (T S).level_mono h
+          rcases le_total_of_directed hpz hcz with hcp | hpc
+          · have hc : (T S).level child.val = levels X n k + 1 := child.property
+            have hh := (T S).level_mono hcp
             omega
+          · exact hpc
         have hcov : p ⋖ child.val := by
           have hcl := child.property
           have hlt : p < child.val := by
@@ -199,14 +201,19 @@ theorem tail_at (k : ℕ) :
         have he : AtLevel.ancestor (T S)
             (Nat.succ_le_of_lt (levels_strict X n (Nat.lt_succ_self k))) yAt = child :=
           AtLevel.ancestor_eq_of_le _ _ _ _ hy.2.2
-        have hmap := lift_exact X n k hk' yAt hy.1
-        rw [he] at hmap
-        have hyQ := (schedule X n).child_image_mem 0 k ⟨p,hpl'⟩ hp child hpc
-        rw [hmap] at hyQ
-        obtain ⟨v,hv,hunique⟩ := (Q.strong 0).successor_unique k p hp hpl child.val hcov
-        have hyv : y = v := hunique y ⟨hyQ,hyl,hy.2.2⟩
-        have hzv : z = v := hunique z ⟨hz,hzlev,hcz⟩
-        rw [← (hyv.trans hzv.symm)]
+        let zAt : AtLevel (T S) (levels X n (k+1)) := ⟨z,hzlev⟩
+        have hchild : AtLevel.ancestor (T S)
+            (Nat.succ_le_of_lt (levels_strict X n (Nat.lt_succ_self k))) zAt = child := rfl
+        have hmapY := lift_exact X n k hk' yAt hy.1
+        have hmapZ := ((schedule X n).next_mem_iff 0 k zAt).mp hz
+        have hm : ((schedule X n).lift k).map 0 ⟨child,Set.mem_univ _⟩ = yAt :=
+          (congrArg (fun u : AtLevel (T S) (levels X n k+1) =>
+            ((schedule X n).lift k).map 0 ⟨u,Set.mem_univ _⟩) he).symm.trans hmapY
+        have hm' : ((schedule X n).lift k).map 0 ⟨child,Set.mem_univ _⟩ = zAt :=
+          (congrArg (fun u : AtLevel (T S) (levels X n k+1) =>
+            ((schedule X n).lift k).map 0 ⟨u,Set.mem_univ _⟩) hchild).symm.trans hmapZ.2
+        have hyz : y = z := congrArg Subtype.val (hm.symm.trans hm')
+        rw [← hyz]
         exact hy.1
 
 theorem tail_confined :

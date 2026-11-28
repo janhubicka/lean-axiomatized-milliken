@@ -86,7 +86,8 @@ theorem ambientParam_le_iff (R : StrongSubtree U) (x y : U) :
     have hxz := L.ambientParam_injective R he
     rw [hxz]
     exact hz
-  · exact L.ambientParam_mono R
+  · intro h
+    exact L.ambientParam_mono R h
 
 /-- An ambient letter direction is reflected on all descendants,
 not just on the immediately following selected level. -/
