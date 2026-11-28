@@ -205,9 +205,12 @@
         {
           "id": "C07",
           "title": "Unrestricted heterogeneous HL bridge including dimension zero",
-          "status": "open",
-          "module": null,
-          "declarations": []
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.OrdinaryHL",
+          "declarations": [
+            "AxiomatizedMilliken.System.oneStep_unprofiled",
+            "AxiomatizedMilliken.System.denseMatrix_unprofiled"
+          ]
         }
       ]
     },

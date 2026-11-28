@@ -71,3 +71,7 @@ selection, full compressed geometry, preservation/reflection of boring
 intervals and the reduction from dense matrices to one-step density on
 full compressions. These new proofs await the next exact-head audit.
 No main dense-matrix or Milliken theorem is claimed yet.
+
+## Ordinary HL and induction assembly (staged batch)
+
+OrdinaryHL.lean encodes positive-dimensional level tuples into the common-root wedge, proves that the encoding retains both rank and coordinate labels, and uses the pinned universal heterogeneous HL result to cover every immediate successor at one common target. The empty dimension retains its explicit level index and is handled directly. Compression turns the one-step base case into high density. InductionAssembly.lean gives the conditional final induction assembly with an explicit DimensionStep hypothesis; this is a proof interface only, not validation of the remaining coupled-dimension step. Both modules await CI. C07 is implemented in this batch; E07 is still open.

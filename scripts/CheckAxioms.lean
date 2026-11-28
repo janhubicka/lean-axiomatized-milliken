@@ -31,3 +31,10 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Compression.admissible_iff
 #print axioms AxiomatizedMilliken.Compression.denseAt_decode
 #print axioms AxiomatizedMilliken.Compression.denseMatrix_of_oneStep_compressions
+#print axioms AxiomatizedMilliken.Forest.taggedTuple_injective
+#print axioms AxiomatizedMilliken.Forest.taggedColour_taggedTuple
+#print axioms AxiomatizedMilliken.Forest.exists_tagged_at
+#print axioms AxiomatizedMilliken.Forest.tagged_child
+#print axioms AxiomatizedMilliken.System.oneStep_unprofiled
+#print axioms AxiomatizedMilliken.System.denseMatrix_unprofiled
+#print axioms AxiomatizedMilliken.denseMatrix_of_dimensionStep

@@ -8,3 +8,5 @@ import AxiomatizedMilliken.Density
 import AxiomatizedMilliken.CutSelection
 import AxiomatizedMilliken.CompressionGeometry
 import AxiomatizedMilliken.Compression
+import AxiomatizedMilliken.OrdinaryHL
+import AxiomatizedMilliken.InductionAssembly
