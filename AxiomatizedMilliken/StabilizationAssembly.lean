@@ -1,4 +1,5 @@
 import AxiomatizedMilliken.RefinementDensity
+import AxiomatizedMilliken.SectionMatrix
 import AxiomatizedMilliken.InductionAssembly
 
 /-!
