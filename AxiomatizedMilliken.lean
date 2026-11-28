@@ -50,3 +50,5 @@ import AxiomatizedMilliken.BoundaryColour
 import AxiomatizedMilliken.BoundaryInverse
 import AxiomatizedMilliken.Pigeonhole
 import AxiomatizedMilliken.PigeonholeMain
+import AxiomatizedMilliken.ReflectionGeometry
+import AxiomatizedMilliken.Reflection

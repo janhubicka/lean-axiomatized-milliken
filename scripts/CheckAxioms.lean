@@ -240,3 +240,11 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.SingleTree.empty_pigeonhole
 #print axioms AxiomatizedMilliken.SingleTree.relativePigeonhole_of_dense
 #print axioms AxiomatizedMilliken.SingleTree.relativePigeonhole
+#print axioms AxiomatizedMilliken.Refinement.exists_nodeValue
+#print axioms AxiomatizedMilliken.Refinement.child_cone_correspondence
+#print axioms AxiomatizedMilliken.Refinement.pullStrong
+#print axioms AxiomatizedMilliken.Refinement.pullStrong_prefix
+#print axioms AxiomatizedMilliken.Refinement.mapStrong_prefix
+#print axioms AxiomatizedMilliken.Refinement.pull
+#print axioms AxiomatizedMilliken.Refinement.compose_pull_carrier
+#print axioms AxiomatizedMilliken.Refinement.compose_pull_levels
