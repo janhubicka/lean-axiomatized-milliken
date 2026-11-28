@@ -100,3 +100,9 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Cone.boringStep_iff
 #print axioms AxiomatizedMilliken.Cone.boringInterval_iff
 #print axioms AxiomatizedMilliken.Cone.admissible_iff
+#print axioms AxiomatizedMilliken.Forest.ancestor_tupleSet
+#print axioms AxiomatizedMilliken.Section.prescribed_admissible
+#print axioms AxiomatizedMilliken.Section.eval_extends
+#print axioms AxiomatizedMilliken.Section.evaluatedLift
+#print axioms AxiomatizedMilliken.Section.evaluatedCompletedLift
+#print axioms AxiomatizedMilliken.Section.evaluatedCompletedLift_zero

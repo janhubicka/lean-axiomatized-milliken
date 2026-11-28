@@ -23,3 +23,4 @@ import AxiomatizedMilliken.SectionSystem
 import AxiomatizedMilliken.LiftCompletion
 import AxiomatizedMilliken.ConeGeometry
 import AxiomatizedMilliken.ConeSystem
+import AxiomatizedMilliken.SectionLift
