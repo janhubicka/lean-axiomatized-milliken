@@ -103,8 +103,8 @@ theorem tagged_child (hd : 0 < d) (i : Fin d) {n : ℕ}
     omega
   refine ⟨hlt, ?_⟩
   intro z haz hzb
-  have h₁ := U.level_lt haz
-  have h₂ := U.level_lt hzb
+  have h₁ : U.level a < U.level z := U.level_lt haz
+  have h₂ : U.level z < U.level b := U.level_lt hzb
   omega
 
 end Forest

@@ -36,11 +36,16 @@ theorem firstStep_ignored (n : ℕ) (x : (system R).forest.Node (n + 1))
   rcases hx with hi | ⟨y, hy⟩
   · exact Or.inl hi
   · have he : (forest R).zeroStep i y = x := Subtype.ext hy
-    subst x
-    change (⟨i, AtLevel.ancestor (S.forest.tree i) _
-      (decode R i ((forest R).zeroStep i y))⟩ : S.forest.Node (R.levels n + 1))
-      ∈ S.ignored (R.levels n)
-    rw [decode_zero_first]
+    have hh : AtLevel.ancestor (S.forest.tree i)
+        (Nat.succ_le_of_lt (R.strict (Nat.lt_succ_self n))) (decode R i x) =
+          S.forest.zeroStep i (decode R i y) :=
+      (congrArg (fun z => AtLevel.ancestor (S.forest.tree i)
+        (Nat.succ_le_of_lt (R.strict (Nat.lt_succ_self n))) (decode R i z)) he).symm.trans
+        (decode_zero_first R i y)
+    change (⟨i, AtLevel.ancestor (S.forest.tree i)
+      (Nat.succ_le_of_lt (R.strict (Nat.lt_succ_self n))) (decode R i x)⟩ :
+        S.forest.Node (R.levels n + 1)) ∈ S.ignored (R.levels n)
+    rw [hh]
     exact S.zeroStep_ignored i (decode R i y)
 
 theorem boringStep_iff (n : ℕ) (X : Set ((system R).forest.Node (n + 1))) :
@@ -86,9 +91,11 @@ theorem firstStep_ancestor_image {j h : ℕ} (hj : j < h)
     (X : Set ((forest R).Node h)) :
     firstStep R j '' ((forest R).ancestor (Nat.succ_le_of_lt hj) '' X) =
       S.forest.ancestor (Nat.succ_le_of_lt (R.strict hj)) '' (decodeNode R '' X) := by
-  change S.forest.ancestor (Nat.succ_le_of_lt (R.strict (Nat.lt_succ_self j))) ''
-    (decodeNode R '' ((forest R).ancestor (Nat.succ_le_of_lt hj) '' X)) = _
-  rw [decode_ancestor_image R, S.forest.ancestor_image_comp]
+  let k := Nat.succ_le_of_lt hj
+  let e := Nat.succ_le_of_lt (R.strict (Nat.lt_succ_self j))
+  change ((S.forest.ancestor e) ∘ decodeNode R) '' ((forest R).ancestor k '' X) = _
+  rw [← Set.image_image]
+  rw [decode_ancestor_image R k X, S.forest.ancestor_image_comp]
 
 /-- The main geometric transport: an intrinsic boring interval
 corresponds to an old boring interval. Skipped outer padding is
@@ -102,17 +109,23 @@ theorem boringInterval_iff {n h : ℕ} (X : Set ((system R).forest.Node h)) :
     by_cases he : t = R.levels j
     · subst t
       have hh := (boringStep_iff R j _).mp (hX j hjh hjn)
+      change S.BoringStep (R.levels j)
+        (firstStep R j '' ((forest R).ancestor (Nat.succ_le_of_lt hjh) '' X)) at hh
       rw [firstStep_ancestor_image R hjh X] at hh
       exact hh
     · have hstart : R.levels j + 1 ≤ t := by omega
       let Y := (forest R).ancestor (Nat.succ_le_of_lt hjh) '' X
       have hp := S.interval_mono (decode_subset_selected R Y) (R.gaps_boring j)
-      rw [decode_ancestor_image R] at hp
+      change S.BoringInterval (R.levels j + 1)
+        (decodeNode R '' ((forest R).ancestor (Nat.succ_le_of_lt hjh) '' X)) at hp
+      rw [decode_ancestor_image R (Nat.succ_le_of_lt hjh) X] at hp
       have hh := hp t hjr hstart
       rw [S.forest.ancestor_image_comp] at hh
       exact hh
   · intro hX j hjh hjn
     apply (boringStep_iff R j _).mpr
+    change S.BoringStep (R.levels j)
+      (firstStep R j '' ((forest R).ancestor (Nat.succ_le_of_lt hjh) '' X))
     rw [firstStep_ancestor_image R hjh X]
     exact hX (R.levels j) (R.strict hjh) (R.strict.monotone hjn)
 
@@ -120,15 +133,23 @@ theorem boringInterval_iff {n h : ℕ} (X : Set ((system R).forest.Node h)) :
 reflected by an intrinsic safe refinement. -/
 theorem admissible_iff {n : ℕ} (x : (system R).forest.Tuple n) :
     (system R).Admissible x ↔ S.Admissible (decodeTuple R x) := by
-  unfold System.Admissible
-  rw [boringInterval_iff R, ← decode_tupleSet R x]
+  change (system R).BoringInterval 0 ((forest R).tupleSet x) ↔
+    S.BoringInterval 0 (S.forest.tupleSet (decodeTuple R x))
+  have he := decode_tupleSet R x
   have hroot : S.BoringInterval 0
       (S.forest.ancestor (R.strict.monotone (Nat.zero_le n)) ''
         (decodeNode R '' (forest R).tupleSet x)) := by
-    rw [← decode_ancestor_image R]
+    rw [← decode_ancestor_image R (Nat.zero_le n) ((forest R).tupleSet x)]
     exact S.interval_mono (decode_subset_selected R _) R.root_boring
-  exact ((S.interval_split (Nat.zero_le _) (R.strict.monotone (Nat.zero_le n)) _).trans
-    (and_iff_right hroot)).symm
+  calc
+    (system R).BoringInterval 0 ((forest R).tupleSet x) ↔
+        S.BoringInterval (R.levels 0) (decodeNode R '' (forest R).tupleSet x) :=
+      boringInterval_iff R _
+    _ ↔ S.BoringInterval 0 (decodeNode R '' (forest R).tupleSet x) :=
+      ((S.interval_split (Nat.zero_le _) (R.strict.monotone (Nat.zero_le n)) _).trans
+        (and_iff_right hroot)).symm
+    _ ↔ S.BoringInterval 0 (S.forest.tupleSet (decodeTuple R x)) :=
+      Iff.of_eq (congrArg (S.BoringInterval 0) he)
 
 end Refinement
 end

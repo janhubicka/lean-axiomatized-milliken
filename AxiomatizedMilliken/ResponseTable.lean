@@ -309,7 +309,7 @@ theorem exists_prescribed_path {h : ℕ} (hnh : n ≤ h)
       let G := g.extendAt v x hgx.symm
       have hG : G.truncate (Nat.le_succ h) = g :=
         g.truncate_extendAt v x hgx.symm
-      have prefix {k : ℕ} (hk : k ≤ h) :
+      have hprefix {k : ℕ} (hk : k ≤ h) :
           G.truncate (hk.trans (Nat.le_succ h)) = g.truncate hk := by
         calc
           G.truncate (hk.trans (Nat.le_succ h)) =
@@ -317,7 +317,7 @@ theorem exists_prescribed_path {h : ℕ} (hnh : n ≤ h)
             (G.truncate_comp hk (Nat.le_succ h)).symm
           _ = g.truncate hk := congrArg (fun b : ResponseTable F controller row h =>
             b.truncate hk) hG
-      refine ⟨G, (prefix hnh).trans hg, g.extendAt_value v x hgx.symm, ?_⟩
+      refine ⟨G, (hprefix hnh).trans hg, g.extendAt_value v x hgx.symm, ?_⟩
       intro t hnt hth w hw
       by_cases ht : t < h
       · have hw' : w ≠ AtLevel.ancestor (F.tree controller)
@@ -326,8 +326,8 @@ theorem exists_prescribed_path {h : ℕ} (hnh : n ≤ h)
           apply hw
           dsimp [vp] at he
           simpa only [AtLevel.ancestor_comp] using he
-        have ha := prefix (Nat.succ_le_of_lt ht)
-        have hb := prefix ht.le
+        have ha := hprefix (Nat.succ_le_of_lt ht)
+        have hb := hprefix ht.le
         rw [ha, hb]
         exact hoff t hnt ht w hw'
       · have he : t = h := by omega
