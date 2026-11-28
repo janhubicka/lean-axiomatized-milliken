@@ -18,6 +18,9 @@ abbrev AtLevel (T : AmbientTree) (n : ℕ) :=
 
 namespace AtLevel
 
+instance finite (T : AmbientTree) (n : ℕ) : Finite (AtLevel T n) :=
+  (T.levelSet_finite n).to_subtype
+
 noncomputable def ancestor (T : AmbientTree) {m n : ℕ}
     (hmn : m ≤ n) (x : AtLevel T n) : AtLevel T m :=
   let S := identityStrongSubtree T
@@ -81,8 +84,18 @@ theorem ancestor_comp {l m n : ℕ}
       F.ancestor (hlm.trans hmn) x := by
   rcases x with ⟨i, x⟩
   change (⟨i, AtLevel.ancestor (F.tree i) hlm
-    (AtLevel.ancestor (F.tree i) hmn x)⟩ : F.Node l) = _
-  simp only [AtLevel.ancestor_comp]
+    (AtLevel.ancestor (F.tree i) hmn x)⟩ : F.Node l) =
+      ⟨i, AtLevel.ancestor (F.tree i) (hlm.trans hmn) x⟩
+  rw [AtLevel.ancestor_comp]
+
+theorem ancestor_image_comp {l m n : ℕ}
+    (hlm : l ≤ m) (hmn : m ≤ n) (X : Set (F.Node n)) :
+    F.ancestor hlm '' (F.ancestor hmn '' X) =
+      F.ancestor (hlm.trans hmn) '' X := by
+  rw [Set.image_image]
+  apply congrArg (fun f : F.Node n → F.Node l => f '' X)
+  funext x
+  exact F.ancestor_comp hlm hmn x
 
 def zeroStep (i : Fin d) {n : ℕ}
     (x : AtLevel (F.tree i) n) : AtLevel (F.tree i) (n + 1) :=

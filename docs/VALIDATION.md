@@ -36,3 +36,38 @@ Adapted exact-head dependency cache, source integrity and axiom-report checks fr
 ## Staged density foundations
 
 The density-foundations branch adds zero paths, safe zero lifts, safe lift restriction and composition, the identity safe strong family, downward closure of monochromatic density and persistence of failure. It isolates the arbitrarily-high-target strengthening. These are proof sources awaiting exact-head checking. Complete-level cut selection and transport through compressed systems remain open. The initial work was staged on a separate branch so the first main build could finish without cancellation; after its diagnostic, the corrected branch is ready for the follow-up main CI.
+
+## Joint work and independent tracks (28 November 2026)
+
+The authoritative obligation list is [validation-tracks.json](validation-tracks.json).
+Tracks A–F constitute the main-theorem denominator; G is the future Ellentuck
+extension. Aged/replay applications are deliberately outside both denominators.
+Each item has one unit of weight; percentages measure obligations, not
+estimated effort or source lines. An implemented item has proof source and
+named endpoints; a statement definition alone is open. A validated item
+requires an exact-head successful module build and a complete clean
+transitive-axiom report for its endpoints. Full release-grade replay is an
+additional gate. The CI artifact track-status.json gives the current counts
+even when a later module fails. Never promote a stale head's status to a
+new head without checking the evidence.
+
+Work jointly on main first, in coherent multi-file batches. When splitting
+work, use the module ownership boundaries in the ledger: A and B supply the
+stable primitives, C owns density/compression and the ordinary HL adapter,
+D owns strong-refinement/fusion and stabilization, E owns response maps and
+dimension elimination, F owns the finite theorem and monoid transfer,
+G owns the generic Ramsey-space interface and later amalgamation.
+Dependencies: A/B → C; A/B/C (interfaces) → D; A/B/D → E; D/E → F; F → G
+(except generic restriction/finitization, which can be developed earlier).
+Use isolated feature branches for independent work. Do not run CI on every
+minor edit: group related proof changes, use one exact-head main or PR build,
+and do not cancel an active useful run simply to update documentation.
+
+The second initial CI run (46166429791 at d4efda18) again compiled
+Boring and Ellentuck.Restriction; it failed at Tree.ancestor_comp because
+the right side retained the tagged ancestor definition. The next batch
+makes both tagged sides explicit. It also implements finite obstruction
+selection, full compressed geometry, preservation/reflection of boring
+intervals and the reduction from dense matrices to one-step density on
+full compressions. These new proofs await the next exact-head audit.
+No main dense-matrix or Milliken theorem is claimed yet.

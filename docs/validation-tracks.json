@@ -1,0 +1,441 @@
+{
+  "schema": 1,
+  "definition": "Each checklist item has unit weight; implemented means complete proof source, not mere target statement; validated means an exact-head successful module build plus a complete clean transitive-axiom report for its endpoints. This measures completed obligations, not estimated effort. Full release kernel replay remains a separate gate.",
+  "tracks": [
+    {
+      "id": "A",
+      "name": "Hereditary rules and zero completion",
+      "scope": "main",
+      "owner_modules": [
+        "Boring"
+      ],
+      "items": [
+        {
+          "id": "A01",
+          "title": "Hereditary and empty families",
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Boring",
+          "declarations": [
+            "AxiomatizedMilliken.BoringFamily.boring_mono"
+          ]
+        },
+        {
+          "id": "A02",
+          "title": "Zero completion",
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Boring",
+          "declarations": [
+            "AxiomatizedMilliken.BoringFamily.boring_union_ignored"
+          ]
+        },
+        {
+          "id": "A03",
+          "title": "Label repetition and pullback",
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Boring",
+          "declarations": [
+            "AxiomatizedMilliken.BoringFamily.boring_range_comp_iff"
+          ]
+        },
+        {
+          "id": "A04",
+          "title": "Finite section-rule evaluation",
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Boring",
+          "declarations": [
+            "AxiomatizedMilliken.BoringFamily.sections_boring_iff"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Tree geometry and full-frontier calculus",
+      "scope": "main",
+      "owner_modules": [
+        "Tree",
+        "Interval",
+        "ZeroPath"
+      ],
+      "items": [
+        {
+          "id": "B01",
+          "title": "Ranked ancestors and ancestor composition",
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Tree",
+          "declarations": [
+            "AxiomatizedMilliken.AtLevel.ancestor_comp",
+            "AxiomatizedMilliken.Forest.ancestor_image_comp"
+          ]
+        },
+        {
+          "id": "B02",
+          "title": "Finite levels and products",
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Tree",
+          "declarations": [
+            "AxiomatizedMilliken.AtLevel.finite"
+          ]
+        },
+        {
+          "id": "B03",
+          "title": "Boring interval splitting",
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Interval",
+          "declarations": [
+            "AxiomatizedMilliken.System.interval_split",
+            "AxiomatizedMilliken.System.interval_zero_completion"
+          ]
+        },
+        {
+          "id": "B04",
+          "title": "Zero paths and full-frontier zero lifts",
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.ZeroPath",
+          "declarations": [
+            "AxiomatizedMilliken.Forest.zeroTo_ancestor",
+            "AxiomatizedMilliken.System.zeroLift"
+          ]
+        },
+        {
+          "id": "B05",
+          "title": "Lift restriction and composition",
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.ZeroPath",
+          "declarations": [
+            "AxiomatizedMilliken.System.Lift.restrict",
+            "AxiomatizedMilliken.System.Lift.comp"
+          ]
+        },
+        {
+          "id": "B06",
+          "title": "Reflection of cell admissibility",
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Interval",
+          "declarations": [
+            "AxiomatizedMilliken.System.Lift.admissible_iff"
+          ]
+        },
+        {
+          "id": "B07",
+          "title": "Identity strong family",
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Density",
+          "declarations": [
+            "AxiomatizedMilliken.System.identitySafeStrong"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Density reduction and ordinary HL",
+      "scope": "main",
+      "owner_modules": [
+        "Density",
+        "CutSelection",
+        "CompressionGeometry",
+        "Compression",
+        "OrdinaryHL"
+      ],
+      "items": [
+        {
+          "id": "C01",
+          "title": "Downward density and arbitrarily high targets",
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Density",
+          "declarations": [
+            "AxiomatizedMilliken.System.denseAt_down",
+            "AxiomatizedMilliken.System.failure_persists",
+            "AxiomatizedMilliken.System.denseMatrixProperty_iff"
+          ]
+        },
+        {
+          "id": "C02",
+          "title": "Finite obstruction bounds and successive cuts",
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.CutSelection",
+          "declarations": [
+            "AxiomatizedMilliken.System.exists_next_cut",
+            "AxiomatizedMilliken.System.exists_obstructing_cuts"
+          ]
+        },
+        {
+          "id": "C03",
+          "title": "Full compressed level equivalence and order",
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.CompressionGeometry",
+          "declarations": [
+            "AxiomatizedMilliken.Compression.levelEquiv",
+            "AxiomatizedMilliken.Compression.decode_le_iff"
+          ]
+        },
+        {
+          "id": "C04",
+          "title": "Compressed zero child and ancestor transport",
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.CompressionGeometry",
+          "declarations": [
+            "AxiomatizedMilliken.Compression.zeroNode_child",
+            "AxiomatizedMilliken.Compression.decode_zeroStep",
+            "AxiomatizedMilliken.Compression.decode_ancestor"
+          ]
+        },
+        {
+          "id": "C05",
+          "title": "Exact compressed boring intervals and admissibility",
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Compression",
+          "declarations": [
+            "AxiomatizedMilliken.Compression.boringStep_iff",
+            "AxiomatizedMilliken.Compression.boringInterval_iff",
+            "AxiomatizedMilliken.Compression.admissible_iff"
+          ]
+        },
+        {
+          "id": "C06",
+          "title": "Dense-lift transport and reduction to one step",
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Compression",
+          "declarations": [
+            "AxiomatizedMilliken.Compression.denseAt_decode",
+            "AxiomatizedMilliken.Compression.denseMatrix_of_oneStep_compressions"
+          ]
+        },
+        {
+          "id": "C07",
+          "title": "Unrestricted heterogeneous HL bridge including dimension zero",
+          "status": "open",
+          "module": null,
+          "declarations": []
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "name": "Refinements, localization and stabilization",
+      "scope": "main",
+      "owner_modules": [
+        "Refinement",
+        "Localization",
+        "StrongFromDensity",
+        "Stabilization"
+      ],
+      "items": [
+        {
+          "id": "D01",
+          "title": "Intrinsic trees and transported boringness",
+          "status": "open",
+          "module": null,
+          "declarations": []
+        },
+        {
+          "id": "D02",
+          "title": "Composition and reflection for safe refinements",
+          "status": "open",
+          "module": null,
+          "declarations": []
+        },
+        {
+          "id": "D03",
+          "title": "Joint cone localization with zero completion",
+          "status": "open",
+          "module": null,
+          "declarations": []
+        },
+        {
+          "id": "D04",
+          "title": "Strong monochromatic refinement from high density",
+          "status": "open",
+          "module": null,
+          "declarations": []
+        },
+        {
+          "id": "D05",
+          "title": "Protected fusion and preservation of previous decisions",
+          "status": "open",
+          "module": null,
+          "declarations": []
+        },
+        {
+          "id": "D06",
+          "title": "Preliminary section stabilization",
+          "status": "open",
+          "module": null,
+          "declarations": []
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "name": "Section trees and coupled-dimension induction",
+      "scope": "main",
+      "owner_modules": [
+        "SectionTree",
+        "SectionSystem",
+        "SectionLift",
+        "Induction"
+      ],
+      "items": [
+        {
+          "id": "E01",
+          "title": "Pruned singleton-admissible spectator tree",
+          "status": "open",
+          "module": null,
+          "declarations": []
+        },
+        {
+          "id": "E02",
+          "title": "Finite response-map trees with zero successor",
+          "status": "open",
+          "module": null,
+          "declarations": []
+        },
+        {
+          "id": "E03",
+          "title": "Reduced system and full evaluation transport",
+          "status": "open",
+          "module": null,
+          "declarations": []
+        },
+        {
+          "id": "E04",
+          "title": "Admissibility and evaluation colouring",
+          "status": "open",
+          "module": null,
+          "declarations": []
+        },
+        {
+          "id": "E05",
+          "title": "Prescribed-path response and off-path legality",
+          "status": "open",
+          "module": null,
+          "declarations": []
+        },
+        {
+          "id": "E06",
+          "title": "Simultaneous full-family lift for one spectator",
+          "status": "open",
+          "module": null,
+          "declarations": []
+        },
+        {
+          "id": "E07",
+          "title": "Finite spectator synchronization and universal induction",
+          "status": "open",
+          "module": null,
+          "declarations": []
+        }
+      ]
+    },
+    {
+      "id": "F",
+      "name": "Main Milliken theorem and shape monoids",
+      "scope": "main",
+      "owner_modules": [
+        "FiniteCompletion",
+        "Pigeonhole",
+        "Milliken",
+        "Monoid"
+      ],
+      "items": [
+        {
+          "id": "F01",
+          "title": "All intrinsic finite subtrees realized by safe points",
+          "status": "open",
+          "module": null,
+          "declarations": []
+        },
+        {
+          "id": "F02",
+          "title": "Relative one-step pigeonhole",
+          "status": "open",
+          "module": null,
+          "declarations": []
+        },
+        {
+          "id": "F03",
+          "title": "Protected finite-colour height induction",
+          "status": "open",
+          "module": null,
+          "declarations": []
+        },
+        {
+          "id": "F04",
+          "title": "Absolute Milliken theorem",
+          "status": "open",
+          "module": null,
+          "declarations": []
+        },
+        {
+          "id": "F05",
+          "title": "Relative initial-segment theorem",
+          "status": "open",
+          "module": null,
+          "declarations": []
+        },
+        {
+          "id": "F06",
+          "title": "Shape-compatible monoid corollary",
+          "status": "open",
+          "module": null,
+          "declarations": []
+        }
+      ]
+    },
+    {
+      "id": "G",
+      "name": "Ellentuck extension",
+      "scope": "ellentuck",
+      "owner_modules": [
+        "Ellentuck"
+      ],
+      "items": [
+        {
+          "id": "G01",
+          "title": "Generic A.1 restriction of approximation systems",
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Ellentuck.Restriction",
+          "declarations": [
+            "AxiomatizedMilliken.Ellentuck.restrict"
+          ]
+        },
+        {
+          "id": "G02",
+          "title": "Boring subtree A.1 instantiation and A.2 finitization",
+          "status": "open",
+          "module": null,
+          "declarations": []
+        },
+        {
+          "id": "G03",
+          "title": "Closedness of the approximation-code image",
+          "status": "open",
+          "module": null,
+          "declarations": []
+        },
+        {
+          "id": "G04",
+          "title": "A.3(1) protected extension",
+          "status": "open",
+          "module": null,
+          "declarations": []
+        },
+        {
+          "id": "G05",
+          "title": "A.3(2) safe amalgamation inside a protected prefix",
+          "status": "open",
+          "module": null,
+          "declarations": []
+        },
+        {
+          "id": "G06",
+          "title": "A.4 and abstractEllentuck_textbook",
+          "status": "open",
+          "module": null,
+          "declarations": []
+        }
+      ]
+    }
+  ]
+}

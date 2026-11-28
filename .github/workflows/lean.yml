@@ -53,12 +53,20 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
       - name: Download Mathlib cache using committed pins
+        id: pinned-cache
         run: |
           lake exe cache get
           git diff --exit-code HEAD -- lean-toolchain lakefile.toml lake-manifest.json
 
       - name: Strict release-grade verification
         run: bash scripts/verify_release_candidate.sh
+
+      # Save exact pinned dependencies on trusted main even if a project
+      # proof fails, but only after rechecking dependency integrity.
+      - name: Verify pins for trusted main cache
+        id: verified-pins
+        if: ${{ always() && github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.pinned-cache.conclusion == 'success' }}
+        run: python3 scripts/check_source.py
 
       - name: Archive exact-head verification evidence
         if: ${{ always() }}
@@ -70,7 +78,7 @@ jobs:
           if-no-files-found: error
 
       - name: Save trusted main toolchain
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.toolchain-cache.outputs.cache-hit != 'true' }}
+        if: ${{ always() && github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.verified-pins.conclusion == 'success' && steps.toolchain-cache.outputs.cache-hit != 'true' }}
         uses: actions/cache/save@v5
         continue-on-error: true
         with:
@@ -78,7 +86,7 @@ jobs:
           key: ${{ steps.toolchain-cache.outputs.cache-primary-key }}
 
       - name: Save trusted main dependency workspace
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.dependency-cache.outputs.cache-hit != 'true' }}
+        if: ${{ always() && github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.verified-pins.conclusion == 'success' && steps.dependency-cache.outputs.cache-hit != 'true' }}
         uses: actions/cache/save@v5
         continue-on-error: true
         with:

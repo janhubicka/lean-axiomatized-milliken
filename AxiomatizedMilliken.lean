@@ -5,3 +5,6 @@ import AxiomatizedMilliken.Statements
 import AxiomatizedMilliken.Ellentuck.Restriction
 import AxiomatizedMilliken.ZeroPath
 import AxiomatizedMilliken.Density
+import AxiomatizedMilliken.CutSelection
+import AxiomatizedMilliken.CompressionGeometry
+import AxiomatizedMilliken.Compression

@@ -15,3 +15,11 @@ See [validation plan](docs/VALIDATION.md) for remaining proof obligations and de
 Build: `lake exe cache get`, then `bash scripts/verify_release_candidate.sh`. The exact-head CI is adapted from lean-BANANA. Build/axiom evidence must be checked before promoting any milestone to validated.
 
 The project-owned formalization and scripts are under Apache-2.0. Initial formalization produced with ChatGPT; see the proof boundary in the validation plan.
+
+## Track dashboard
+
+See [the stable checklist](docs/validation-tracks.json) and the
+[work plan](docs/VALIDATION.md). Exact-head CI publishes track-status.json
+with separate implementation and validation counts. The ordinary HL
+bridge, stabilization, response-map induction and final Milliken theorem
+remain open until their named proof endpoints are present and checked.

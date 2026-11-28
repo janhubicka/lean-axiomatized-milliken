@@ -16,4 +16,7 @@ for p in manifest["packages"]:
     sha = subprocess.check_output(["git", "-C", str(d), "rev-parse", "HEAD"], text=True).strip()
     if sha != p["rev"]:
         raise SystemExit(f"Pin mismatch: {d}: {sha} != {p['rev']}")
+    if subprocess.check_output(["git", "-C", str(d), "status", "--porcelain",
+                                "--untracked-files=no"], text=True).strip():
+        raise SystemExit(f"Modified tracked dependency source: {d}")
 print(f"Source check passed ({len(files)} project modules); dependency pins matched.")
