@@ -273,3 +273,11 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.SingleTree.decide_stems_stage
 #print axioms AxiomatizedMilliken.SingleTree.stageStem_of_limit
 #print axioms AxiomatizedMilliken.SingleTree.fuse_extension_decisions
+#print axioms AxiomatizedMilliken.SingleTree.singleton_in_refinement_of_dense
+#print axioms AxiomatizedMilliken.SingleTree.fixedStemMilliken_of_dense
+#print axioms AxiomatizedMilliken.SingleTree.milliken_of_fixedStem
+#print axioms AxiomatizedMilliken.SingleTree.fixesBefore_of_identity_prefix
+#print axioms AxiomatizedMilliken.SingleTree.relativeMilliken_of_fixedStem
+#print axioms AxiomatizedMilliken.SingleTree.fixedStemMilliken
+#print axioms AxiomatizedMilliken.SingleTree.milliken
+#print axioms AxiomatizedMilliken.SingleTree.relativeMilliken

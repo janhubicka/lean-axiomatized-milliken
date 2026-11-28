@@ -423,7 +423,12 @@
         "FinitePrefix",
         "BoundaryColour",
         "BoundaryInverse",
-        "PigeonholeMain"
+        "PigeonholeMain",
+        "FiniteTransport",
+        "RelativeRefinement",
+        "HeightFusion",
+        "HeightInduction",
+        "MillikenMain"
       ],
       "items": [
         {
@@ -451,23 +456,33 @@
         {
           "id": "F03",
           "title": "Protected finite-colour height induction",
-          "status": "open",
-          "module": null,
-          "declarations": []
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.HeightInduction",
+          "declarations": [
+            "AxiomatizedMilliken.SingleTree.decide_stems_stage",
+            "AxiomatizedMilliken.SingleTree.fuse_extension_decisions",
+            "AxiomatizedMilliken.SingleTree.fixedStemMilliken_of_dense"
+          ]
         },
         {
           "id": "F04",
           "title": "Absolute Milliken theorem",
-          "status": "open",
-          "module": null,
-          "declarations": []
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.MillikenMain",
+          "declarations": [
+            "AxiomatizedMilliken.SingleTree.milliken"
+          ]
         },
         {
           "id": "F05",
           "title": "Relative initial-segment theorem",
-          "status": "open",
-          "module": null,
-          "declarations": []
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.MillikenMain",
+          "declarations": [
+            "AxiomatizedMilliken.SingleTree.fixedStemMilliken",
+            "AxiomatizedMilliken.SingleTree.relativeMilliken",
+            "AxiomatizedMilliken.SingleTree.fixesBefore_of_identity_prefix"
+          ]
         },
         {
           "id": "F06",
