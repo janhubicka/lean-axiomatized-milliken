@@ -79,7 +79,8 @@ def schedule (a : Fin 2) : system.FullSchedule where
   levels k := k+1
   strict := by
     intro i j h
-    omega
+    change i + 1 < j + 1
+    exact Nat.add_lt_add_right h 1
   root := fun _ => one a
   root_boring := by
     intro t ht hn

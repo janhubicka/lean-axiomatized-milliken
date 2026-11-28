@@ -124,20 +124,29 @@ def certificate : Certificate (forest zero) (template zero).ignored where
     exact PassingPatterns.empty_labels zero _ _
   zero_complete := by
     intro K _ σ n f A hA hz
+    let θ : A → K := fun l => l.val
     let g := truncateFamily (forest zero) (Nat.le_succ n) f
-    change PassingPatterns.profile zero
-      (columns zero (σ := σ ∘ (fun l : A => l.val)) (fun l : A => f l.val)) =
-      PassingPatterns.profile zero
-        (columns zero (σ := σ ∘ (fun l : A => l.val))
-          (fun l : A => g l.val)) at hA
-    have ha := hA
-    rw [columns_succ zero (fun l : A => f l.val),
-      columns_pullback zero g (fun l : A => l.val)] at ha
-    change PassingPatterns.profile zero
-      (insert (fun l : A => lastColumn zero f l.val)
-        (PassingPatterns.pullColumns (fun l : A => l.val) (columns zero g))) =
-      PassingPatterns.profile zero
-        (PassingPatterns.pullColumns (fun l : A => l.val) (columns zero g)) at ha
+    let fA : SortedFamily (forest zero) (σ ∘ θ) (n+1) := fun l => f (θ l)
+    let gA := truncateFamily (forest zero) (Nat.le_succ n) fA
+    -- Restricting labels commutes definitionally with truncating words.
+    -- State the resulting column identity explicitly on the restricted
+    -- family, rather than ask rw to find it under two different lambdas.
+    have hold : columns zero gA =
+        PassingPatterns.pullColumns θ (columns zero g) :=
+      columns_pullback zero g θ
+    have hlast : lastColumn zero fA = (fun l : A => lastColumn zero f l.val) :=
+      rfl
+    have hnew : columns zero fA =
+        insert (fun l : A => lastColumn zero f l.val)
+          (PassingPatterns.pullColumns θ (columns zero g)) := by
+      calc
+        columns zero fA = insert (lastColumn zero fA) (columns zero gA) :=
+          columns_succ zero fA
+        _ = _ := by rw [hlast,hold]
+    change PassingPatterns.profile zero (columns zero fA) =
+      PassingPatterns.profile zero (columns zero gA) at hA
+    have ha := (congrArg (PassingPatterns.profile zero) hnew).symm.trans
+      (hA.trans (congrArg (PassingPatterns.profile zero) hold))
     change PassingPatterns.profile zero (columns zero f) =
       PassingPatterns.profile zero (columns zero g)
     rw [columns_succ zero f]

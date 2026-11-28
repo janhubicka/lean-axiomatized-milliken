@@ -88,8 +88,7 @@ theorem image_profile (R : (system zero).SafeStrong) {K : Type} [Finite K]
         apply ((tower zero).levelEquiv 0).injective
         funext j
         exact Fin.elim0 j
-      rw [hroot] at he
-      exact he
+      exact he.trans (congrArg ((certificate zero).value σ) hroot)
   | succ n ih =>
       let hgap : R.levels n + 1 ≤ R.levels (n+1) :=
         Nat.succ_le_of_lt (R.strict (Nat.lt_succ_self n))
@@ -107,9 +106,9 @@ theorem image_profile (R : (system zero).SafeStrong) {K : Type} [Finite K]
           (σ := σ) G = image zero R p := by
         change truncateFamily (forest zero) (Nat.le_succ (R.levels n))
           (σ := σ) (truncateFamily (forest zero) hgap (σ := σ) F) = image zero R p
-        rw [truncateFamily_comp]
-        exact ShapeProfile.image_truncate (template zero) (certificate zero)
-          (labelling zero) R (Nat.le_succ n) f
+        exact (truncateFamily_comp (forest zero) (Nat.le_succ (R.levels n)) hgap F).trans
+          (ShapeProfile.image_truncate (template zero) (certificate zero)
+            (labelling zero) R (Nat.le_succ n) f)
       have hc : lastColumn zero (σ := σ) G = lastColumn zero (σ := σ) f :=
         first_lastColumn zero R f
       have he := ih p
