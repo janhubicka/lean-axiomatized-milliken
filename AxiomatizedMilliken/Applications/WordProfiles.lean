@@ -1,4 +1,5 @@
 import AxiomatizedMilliken.Applications.PassingPatterns
+import AxiomatizedMilliken.Applications.ShapeProfile
 import AxiomatizedMilliken.LevelTower
 import Mathlib.Data.Fin.Tuple.Basic
 
@@ -48,12 +49,12 @@ def tower : LevelTower where
     change Fin.snoc w zero i.castSucc = w i
     exact Fin.snoc_castSucc _ _ _
 
-def forest : Forest 1 where
+abbrev forest : Forest 1 where
   tree := fun _ => (tower zero).ambient
   zero := fun _ => (tower zero).zeroNode
   zero_child := fun _ => (tower zero).zeroNode_child
 
-def template : System 1 where
+abbrev template : System 1 where
   forest := forest zero
   profiled := Finset.univ
   rule := fun _ => {
@@ -215,7 +216,9 @@ The four axioms are consequences of the independent column calculus. -/
 def certificate : Certificate (forest zero) (template zero).ignored where
   Value := fun {K} _ => Value zero K
   order := fun _ => inferInstance
-  value := fun _ f => PassingPatterns.profile zero (columns zero f)
+  value := by
+    intro K _ σ n f
+    exact PassingPatterns.profile zero (columns zero f)
   pull := fun _ θ P => PassingPatterns.pullProfile zero θ P
   pull_id := fun _ _ => PassingPatterns.pullProfile_id zero _
   pull_comp := fun _ θ ψ P => PassingPatterns.pullProfile_comp zero θ ψ P

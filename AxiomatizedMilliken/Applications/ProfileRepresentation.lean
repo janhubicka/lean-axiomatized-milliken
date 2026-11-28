@@ -78,13 +78,21 @@ theorem interval_iff_value {L : Type} [Finite L] {σ : L → Fin d}
         v (t+1) (Nat.succ_le_of_lt ht) = v t ht.le := by
     let g := truncateFamily S.forest (Nat.succ_le_of_lt ht) f
     have htag := tag_range_truncate S.forest (Nat.succ_le_of_lt ht) f
-    change (toSystem S P).BoringStep t
-      (S.forest.ancestor (Nat.succ_le_of_lt ht) ''
-        Set.range (tagFamily S.forest f)) ↔ _
-    rw [← htag]
     have hstep := step_of_family S P g
-    rw [truncateFamily_comp] at hstep
-    exact hstep
+    have htr : truncateFamily S.forest (Nat.le_succ t) g =
+        truncateFamily S.forest ht.le f :=
+      truncateFamily_comp S.forest (Nat.le_succ t) (Nat.succ_le_of_lt ht) f
+    have hv : P.value σ (truncateFamily S.forest (Nat.le_succ t) g) =
+        v t ht.le := congrArg (P.value σ) htr
+    have hrule : (toSystem S P).BoringStep t
+        (Set.range (tagFamily S.forest g)) =
+        (toSystem S P).BoringStep t
+          (S.forest.ancestor (Nat.succ_le_of_lt ht) ''
+            Set.range (tagFamily S.forest f)) :=
+      congrArg (fun X : Set (S.forest.Node (t+1)) =>
+        (toSystem S P).BoringStep t X) htag
+    exact (Iff.of_eq hrule.symm).trans (hstep.trans
+      ⟨fun he => he.trans hv,fun he => he.trans hv.symm⟩)
   constructor
   · intro hb
     have hadj : ∀ (t : ℕ) (ht : t < h), n ≤ t →
@@ -135,7 +143,9 @@ four profile axioms and all pullback laws. -/
 def certificate : Certificate S.forest S.ignored where
   Value := fun {L} _ => CountValue L
   order := fun _ => inferInstance
-  value := fun _ f => profile S (tagFamily S.forest f)
+  value := by
+    intro K _ σ h f
+    exact profile S (tagFamily S.forest f)
   pull := fun _ θ v => pullCounts θ v
   pull_id := by
     intro L σ v
@@ -154,6 +164,8 @@ def certificate : Certificate S.forest S.ignored where
   natural := by
     intro L L' _ _ σ θ h f
     funext A
+    change profile S (tagFamily S.forest f ∘ θ) A =
+      profile S (tagFamily S.forest f) (θ '' A)
     exact profile_pullback S (tagFamily S.forest f) θ A
   monotone := by
     intro L _ σ n h hn f
@@ -189,10 +201,14 @@ theorem recovered_step_iff (n : ℕ) (X : Set (S.forest.Node (n+1))) :
       exact ⟨⟨x,hx⟩,rfl⟩
   have hu : f '' Set.univ = X := by
     rw [Set.image_univ,hr]
-  have he := Certificate.system_step_iff S (certificate S) n f
-  rw [hr] at he
-  change (Certificate.toSystem S (certificate S)).BoringStep n X ↔
-    profile S f = profile S (truncate S (Nat.le_succ n) f) at he
+  have hstep := Certificate.system_step_iff S (certificate S) n f
+  change (Certificate.toSystem S (certificate S)).BoringStep n (Set.range f) ↔
+    profile S f = profile S (truncate S (Nat.le_succ n) f) at hstep
+  have hrule : (Certificate.toSystem S (certificate S)).BoringStep n
+      (Set.range f) = (Certificate.toSystem S (certificate S)).BoringStep n X :=
+    congrArg (fun Y : Set (S.forest.Node (n+1)) =>
+      (Certificate.toSystem S (certificate S)).BoringStep n Y) hr
+  have he := (Iff.of_eq hrule.symm).trans hstep
   have hp : profile S (truncate S (Nat.le_succ n) f) = profile S f ↔
       S.BoringStep n X := by
     rw [profile_eq_iff_interval S (Nat.le_succ n) f,hu]

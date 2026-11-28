@@ -1,4 +1,4 @@
-import AxiomatizedMilliken.Applications.ShapeProfile
+import AxiomatizedMilliken.Boring
 
 /-!
 # The column calculus for passing-pattern profiles
@@ -242,7 +242,7 @@ theorem empty_labels (C D : Set (Column (α := α) Empty)) :
   ext p
   have hp : p = ∅ := by
     apply Set.Subset.antisymm _ (Set.empty_subset _)
-    rintro ⟨k,a⟩
+    rintro ⟨k,a⟩ _
     exact k.elim
   exact ⟨fun _ => Or.inl hp,fun _ => Or.inl hp⟩
 

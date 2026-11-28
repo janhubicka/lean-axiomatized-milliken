@@ -121,7 +121,7 @@ theorem step_iff_rule {L : Type} [Finite L]
 /-- The exact system obtained from a certificate on the tagged
 forest and its neutral endpoints. The original rule is irrelevant;
 only the forest and profiled coordinates of the template are used. -/
-def toSystem (S : System d) (P' : Certificate S.forest S.ignored) : System d where
+abbrev toSystem (S : System d) (P' : Certificate S.forest S.ignored) : System d where
   forest := S.forest
   profiled := S.profiled
   rule n := (P'.labelledRule n).toBoringFamily
