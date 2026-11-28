@@ -1,5 +1,17 @@
 # Axiomatized Milliken — Lean formalization
 
-Formalization of the main theorem of [A Milliken theorem for trees with boring extensions](https://github.com/janhubicka/axiomatized-milliken).
+Formalization of [A Milliken theorem for trees with boring extensions](https://github.com/janhubicka/axiomatized-milliken).
 
-Initial development. The main theorem is the first target; applications are deferred. See `docs/VALIDATION.md` for the exact proof boundary.
+The first target is the main finite-colouring theorem, including unbounded finite branching. Applications to replay and ages are deferred.
+
+- `Boring.lean`: hereditary rules, zero completion, restriction and finite section-rule closure.
+- `Tree.lean`: rank-indexed nodes and ancestors, using mathlib's RootedTree through lean-milliken's thin AmbientTree wrapper.
+- `Interval.lean`: boring blocks, full-frontier lifts and admissibility reflection.
+- `Statements.lean`: dense-matrix and intrinsic finite Milliken target properties. These are **definitions, not proved theorems**.
+- `Ellentuck/Restriction.lean`: general A.1 restriction construction for the eventual topological theorem.
+
+See [validation plan](docs/VALIDATION.md) for remaining proof obligations and dependency choices.
+
+Build: `lake exe cache get`, then `bash scripts/verify_release_candidate.sh`. The exact-head CI is adapted from lean-BANANA. Build/axiom evidence must be checked before promoting any milestone to validated.
+
+The project-owned formalization and scripts are under Apache-2.0. Initial formalization produced with ChatGPT; see the proof boundary in the validation plan.

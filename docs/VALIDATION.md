@@ -1,0 +1,34 @@
+# Main-theorem-first validation plan
+
+## Current boundary
+
+This initial source batch has not been kernel-checked locally. Lean and Lake are absent in the authoring container and network access to install them is unavailable. CI is the verification route. The theorem statements are named proposition definitions; no result is assumed via an extra axiom, admitted proof or empty theorem wrapper. Do not count these definitions as proved theorems.
+
+## Reuse decisions
+
+* Mathlib (5bd58ac291422a21f412ae354c91e7d172255a2c): Order/SuccPred/Tree supplies RootedTree, predecessor order and root; standard Set, Finset, Finite, Set.Finite, dependent products and sigma types supply the finite families. Descriptive.tree is a useful list-prefix representation for future word-tree examples, but is not an appropriate sole interface for arbitrary irregular strong subtrees. Mathlib ModelTheory.Basic, Substructures, Fraisse and LanguageMap will be used in the later age application; they are not needed for the main theorem.
+* lean-milliken: import its thin mathlib-based AmbientTree wrapper and proved ancestor geometry, rather than fork a tree datatype. Reuse the proved universal heterogeneous HDHL theorem and the common-root WedgeNode/componentStrong construction for the ordinary HL base. Need a precise adapter for the level-indexed colour (including the zero-coordinate case). Reuse strong-subtree geometry, cone grafting, finite witnesses and protected fusion where applicable. No invocation of its unrestricted Milliken theorem can discharge the constrained theorem by itself.
+* lean-successors: available transitively at the pin used by lean-milliken. Its shape-preserving monoid, approximation and fusion interfaces are useful for the eventual monoid transfer. Do not import its successor-operation Ramsey theorem or Hales–Jewett into the core proof.
+* lean-ramsey-space-todorcevic: direct compatible pin for the eventual Ellentuck theorem. Reuse ApproximationSystem, Finitization, AbstractRamseySpace.ofPublishedAxioms, and abstractEllentuck_textbook. No new duplicate abstract Ramsey theory.
+
+## Main proof tracks
+
+| Track | Scope | Status |
+|---|---|---|
+| A | Hereditary boring rule, zero completion, finite section guard | Initial proof source |
+| B | Mathlib-rooted tree adapter, boring intervals, full-frontier lift | Initial proof source |
+| C | Level restriction / strong refinements, composition, localization, density reduction; exact ordinary HL bridge | Open |
+| D | Preliminary section stabilization with protected fusion | Open |
+| E | Response-map trees, dimension elimination, full-family evaluation and common-height synchronization | Finite guard lemma drafted; tree construction open |
+| F | Relative one-step pigeonhole and height induction for all intrinsic finite subtrees, including the relative version | Statement drafted; proof open |
+| G | Fixed-source shape-preserving monoids | Deferred until F |
+
+The induction must quantify universally over tree vectors, arbitrary finite branching, all hereditary rules, and the number of independent coordinates. The inductive measure is the number of profiled coordinates, not the total dimension. A table may have arbitrarily many responses. All alternatives, even those that occur in no admissible cell, must be included in a safe lift.
+
+## Ellentuck track (after main theorem)
+
+Define infinite points as safe strong subtrees. Use realized finite approximations in ApproximationSystem, prove equivalence with the manuscript's intrinsic finite subtrees. Restriction.lean supplies the generic A.1 restriction. Use the existing bookLeFin order (carrier inclusion and maximal frontier inclusion) on permitted approximations. A.2 lower finiteness and order recovery should restrict; check prefix clause. Closedness should follow from finite-gap tests. A.3(1) should use protected prefix extension; A.3(2) requires a **jointly safe** graft of the relevant cones inside a protected ambient prefix, with zero completion outside them. Verify this rather than assume it follows from closedness or A.4. The relative pigeonhole theorem should supply A.4. Once all four axioms and Tychonoff closedness are established, apply RamseySpace.abstractEllentuck_textbook. Until then no Ellentuck theorem is claimed.
+
+## CI
+
+Adapted exact-head dependency cache, source integrity and axiom-report checks from lean-BANANA. The initial audit checks explicit theorem endpoints and replays the project umbrella with leanchecker. Expand the declaration inventory as tracks are completed. Source claims are provisional until successful exact-head build and audit.
