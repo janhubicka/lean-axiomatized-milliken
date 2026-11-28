@@ -46,3 +46,4 @@ import AxiomatizedMilliken.StabilizationTransport
 import AxiomatizedMilliken.StabilizationFusion
 import AxiomatizedMilliken.FiniteCompletion
 import AxiomatizedMilliken.FinitePrefix
+import AxiomatizedMilliken.BoundaryColour

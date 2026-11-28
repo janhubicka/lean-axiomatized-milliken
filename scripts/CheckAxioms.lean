@@ -226,3 +226,9 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.SingleTree.finiteBoring_iff_prefix
 #print axioms AxiomatizedMilliken.SingleTree.safePrefix_succ_iff
 #print axioms AxiomatizedMilliken.SingleTree.finiteBoringApprox_ext
+#print axioms AxiomatizedMilliken.SingleTree.Boundary.roots_injective
+#print axioms AxiomatizedMilliken.SingleTree.Boundary.rawTuple_synchronized
+#print axioms AxiomatizedMilliken.SingleTree.Boundary.realization_frontier
+#print axioms AxiomatizedMilliken.SingleTree.Boundary.realization_boring_iff
+#print axioms AxiomatizedMilliken.SingleTree.Boundary.extension_carrier
+#print axioms AxiomatizedMilliken.SingleTree.Boundary.colour_admissible
