@@ -226,7 +226,12 @@
         "IntrinsicGeometry",
         "SafeFusion",
         "RefinementComposition",
-        "GraftAgreement"
+        "GraftAgreement",
+        "PaddingTransport",
+        "GraftPadding",
+        "StabilizationDecisions",
+        "StabilizationTransport",
+        "StabilizationFusion"
       ],
       "items": [
         {
@@ -285,9 +290,13 @@
         {
           "id": "D06",
           "title": "Preliminary section stabilization",
-          "status": "open",
-          "module": null,
-          "declarations": []
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.StabilizationFusion",
+          "declarations": [
+            "AxiomatizedMilliken.System.decide_stage",
+            "AxiomatizedMilliken.System.stabilized_limit",
+            "AxiomatizedMilliken.stabilizationStep"
+          ]
         }
       ]
     },
@@ -381,9 +390,14 @@
         {
           "id": "E07",
           "title": "Finite spectator synchronization and universal induction",
-          "status": "open",
-          "module": null,
-          "declarations": []
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.StabilizationFusion",
+          "declarations": [
+            "AxiomatizedMilliken.System.protect_finset",
+            "AxiomatizedMilliken.Section.dense_of_stabilized",
+            "AxiomatizedMilliken.Refinement.denseSome_transport",
+            "AxiomatizedMilliken.denseMatrix"
+          ]
         }
       ]
     },

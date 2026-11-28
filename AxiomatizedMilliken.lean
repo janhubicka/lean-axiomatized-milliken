@@ -43,3 +43,4 @@ import AxiomatizedMilliken.PaddingTransport
 import AxiomatizedMilliken.GraftPadding
 import AxiomatizedMilliken.StabilizationDecisions
 import AxiomatizedMilliken.StabilizationTransport
+import AxiomatizedMilliken.StabilizationFusion

@@ -207,3 +207,9 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Refinement.boundary_rep_ancestor
 #print axioms AxiomatizedMilliken.Refinement.decision_transport
 #print axioms AxiomatizedMilliken.Refinement.decide_boundary
+#print axioms AxiomatizedMilliken.System.decide_finset
+#print axioms AxiomatizedMilliken.System.decide_stage
+#print axioms AxiomatizedMilliken.System.stabilized_limit
+#print axioms AxiomatizedMilliken.System.exists_stabilized_refinement
+#print axioms AxiomatizedMilliken.stabilizationStep
+#print axioms AxiomatizedMilliken.denseMatrix
