@@ -14,3 +14,5 @@ import AxiomatizedMilliken.Applications.PassingRamsey
 
 import AxiomatizedMilliken.Applications.JointConstraints
 import AxiomatizedMilliken.Applications.ParityWitness
+
+import AxiomatizedMilliken.Applications.AlternatingPadding

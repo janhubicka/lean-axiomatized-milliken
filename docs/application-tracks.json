@@ -160,9 +160,18 @@
         {
           "id": "X03",
           "title": "Nonautomatic shape compatibility on the binary tree",
-          "module": null,
-          "status": "open",
-          "declarations": []
+          "module": "AxiomatizedMilliken.Applications.AlternatingPadding",
+          "status": "implemented",
+          "declarations": [
+            "AxiomatizedMilliken.Applications.AlternatingPadding.even_step",
+            "AxiomatizedMilliken.Applications.AlternatingPadding.odd_step_only_ignored",
+            "AxiomatizedMilliken.Applications.AlternatingPadding.prefixMap_root",
+            "AxiomatizedMilliken.Applications.AlternatingPadding.prefixMap_one",
+            "AxiomatizedMilliken.Applications.AlternatingPadding.composite_root",
+            "AxiomatizedMilliken.Applications.AlternatingPadding.no_safe_root",
+            "AxiomatizedMilliken.Applications.AlternatingPadding.not_compositionClosed",
+            "AxiomatizedMilliken.Applications.AlternatingPadding.not_preservesBoring"
+          ]
         }
       ]
     }

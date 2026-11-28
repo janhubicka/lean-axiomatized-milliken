@@ -408,3 +408,12 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Applications.JointConstraints.joint_not_transversal
 #print axioms AxiomatizedMilliken.Applications.ParityWitness.opposite_colours
 #print axioms AxiomatizedMilliken.Applications.ParityWitness.no_homogeneous_root
+
+#print axioms AxiomatizedMilliken.Applications.AlternatingPadding.even_step
+#print axioms AxiomatizedMilliken.Applications.AlternatingPadding.odd_step_only_ignored
+#print axioms AxiomatizedMilliken.Applications.AlternatingPadding.prefixMap_root
+#print axioms AxiomatizedMilliken.Applications.AlternatingPadding.prefixMap_one
+#print axioms AxiomatizedMilliken.Applications.AlternatingPadding.composite_root
+#print axioms AxiomatizedMilliken.Applications.AlternatingPadding.no_safe_root
+#print axioms AxiomatizedMilliken.Applications.AlternatingPadding.not_compositionClosed
+#print axioms AxiomatizedMilliken.Applications.AlternatingPadding.not_preservesBoring
