@@ -342,3 +342,5 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Shape.transferColour_ofSafe
 #print axioms AxiomatizedMilliken.Shape.shapeRamsey
 #print axioms AxiomatizedMilliken.Shape.safeMaps_relativelyClosed
+
+#print axioms AxiomatizedMilliken.Ellentuck.fixedStemMilliken_of_ellentuck

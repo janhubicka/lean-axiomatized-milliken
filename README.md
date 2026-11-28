@@ -25,3 +25,5 @@ bridge, stabilization, response-map induction and unconditional dense
 matrix theorem passed the partial exact-head audit at `651925df`.
 The final finite Milliken endpoints have proposed proof source but are
 not yet validated; the shape monoid and Ellentuck remain incomplete.
+
+The finite-height theorem has a direct height-fusion proof and a proposed independent route through the imported abstract Ellentuck/finite-approximation-colouring theorem. Both use the shared relative one-step interfaces; the topological proof does not depend on the direct height induction.

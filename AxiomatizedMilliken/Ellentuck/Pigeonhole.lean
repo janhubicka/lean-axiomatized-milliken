@@ -1,5 +1,5 @@
 import AxiomatizedMilliken.Ellentuck.Extension
-import AxiomatizedMilliken.HeightInduction
+import AxiomatizedMilliken.RelativeSingleton
 import AxiomatizedMilliken.StabilizationFusion
 
 /-!

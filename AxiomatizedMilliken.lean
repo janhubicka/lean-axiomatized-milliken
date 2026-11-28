@@ -55,6 +55,7 @@ import AxiomatizedMilliken.Reflection
 import AxiomatizedMilliken.FiniteReflection
 import AxiomatizedMilliken.FiniteTransport
 import AxiomatizedMilliken.RelativeRefinement
+import AxiomatizedMilliken.RelativeSingleton
 import AxiomatizedMilliken.HeightFusion
 import AxiomatizedMilliken.HeightInduction
 import AxiomatizedMilliken.MillikenMain
@@ -73,3 +74,5 @@ import AxiomatizedMilliken.ShapeComposition
 import AxiomatizedMilliken.ShapeSafety
 
 import AxiomatizedMilliken.ShapeMonoid
+
+import AxiomatizedMilliken.Ellentuck.FiniteColouring
