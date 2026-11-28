@@ -213,7 +213,9 @@ instance : PredOrder L.Node where
     have h0 : x.rank = 0 := by omega
     rw [L.eq_bot_of_rank_zero x h0]
     exact isMin_bot
-  le_pred_of_lt := fun _ _ => L.le_parent_of_lt
+  le_pred_of_lt := by
+    intro x y h
+    exact L.le_parent_of_lt h
 
 theorem exists_parent_iterate {x y : L.Node} (h : x ≤ y) :
     ∃ k : ℕ, L.parent^[k] y = x := by
@@ -238,7 +240,9 @@ theorem exists_parent_iterate {x y : L.Node} (h : x ≤ y) :
   exact aux y.rank y rfl x h
 
 instance : IsPredArchimedean L.Node where
-  exists_pred_iterate_of_le := fun _ _ h => L.exists_parent_iterate h
+  exists_pred_iterate_of_le := by
+    intro x y h
+    exact L.exists_parent_iterate h
 
 theorem covBy_iff (x y : L.Node) :
     x ⋖ y ↔ x ≤ y ∧ y.rank = x.rank + 1 := by
@@ -247,6 +251,7 @@ theorem covBy_iff (x y : L.Node) :
     have hr := L.rank_lt h.lt
     have hle := L.rank_mono (L.le_parent_of_lt h.lt)
     rw [L.parent_rank] at hle
+    refine ⟨h.le, ?_⟩
     by_contra hn
     have hy : y.rank ≠ 0 := by omega
     have hpy : L.parent y < y := by
@@ -353,7 +358,11 @@ theorem encode_truncate {m n : ℕ} (h : m ≤ n) (x : L.Level n) :
 
 theorem decode_ancestor {m n : ℕ} (h : m ≤ n) (x : AtLevel L.ambient n) :
     L.decode (AtLevel.ancestor L.ambient h x) = L.truncate h (L.decode x) := by
-  rw [← L.encode_decode x, L.encode_truncate, L.decode_encode]
+  have he := congrArg
+    (fun u : AtLevel L.ambient n => L.decode (AtLevel.ancestor L.ambient h u))
+    (L.encode_decode x).symm
+  rw [L.encode_truncate, L.decode_encode] at he
+  exact he
 
 end LevelTower
 end

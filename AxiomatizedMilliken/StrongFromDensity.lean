@@ -30,7 +30,7 @@ structure LiftSchedule {r : ℕ} (eta : S.forest.Tuple r) where
 
 namespace LiftSchedule
 
-variable {r : ℕ} {eta : S.forest.Tuple r} (A : LiftSchedule eta)
+variable {r : ℕ} {eta : S.forest.Tuple r} (A : LiftSchedule (S := S) eta)
 
 def levels : ℕ → ℕ
   | 0 => A.target r
@@ -44,7 +44,7 @@ theorem levels_strict : StrictMono A.levels := by
 theorem root_le_level (k : ℕ) : r ≤ A.levels k :=
   (A.later r).le.trans (A.levels_strict.monotone (Nat.zero_le k))
 
-def rootDemand (i : Fin d) : {x // x ∈ S.coneDemands eta r i} :=
+def rootDemand (_A : LiftSchedule (S := S) eta) (i : Fin d) : {x // x ∈ S.coneDemands eta r i} :=
   ⟨eta i, le_rfl⟩
 
 def rootTuple : S.forest.Tuple (A.levels 0) :=
@@ -107,22 +107,16 @@ theorem strong_levels (i : Fin d) : (A.strong i).levels = A.levels := rfl
 theorem root_frontier :
     S.selectedNodes A.strong (A.levels 0) = S.forest.tupleSet A.rootTuple := by
   ext z
-  rcases z with ⟨i, z⟩
   constructor
-  · intro hz
+  · rintro hz
+    rcases z with ⟨i, z⟩
     have hs : z.val ∈ (A.strong i).sourceLevel 0 := ⟨hz, z.property⟩
     rw [strong, StrongSubtree.LevelChoice.toStrongSubtree_sourceLevel,
       StrongSubtree.LevelChoice.level_zero] at hs
     have he : z = A.rootTuple i := Subtype.ext hs
     subst z
     exact ⟨i, rfl⟩
-  · rintro ⟨j, hj⟩
-    have he : j = i := congrArg Sigma.fst hj
-    subst j
-    have hh : A.rootTuple i = z := by
-      cases hj
-      rfl
-    subst z
+  · rintro ⟨i, rfl⟩
     exact (A.strong i).root_mem
 
 theorem selected_above (i : Fin d) (x : S.forest.tree i)
@@ -144,8 +138,9 @@ theorem next_frontier_rep (i : Fin d) (k : ℕ)
   let u := A.childAt i k x.val hx y
   have hx' : x.val ∈ (A.strong i).carrier :=
     Set.mem_iUnion.mpr ⟨k, x.property⟩
-  have hu : u ∈ S.coneDemands eta (A.levels k + 1) i :=
-    (A.selected_above i x.val hx').trans y.property.le
+  have hu : u ∈ S.coneDemands eta (A.levels k + 1) i := by
+    change (eta i).val ≤ y.val
+    exact (A.selected_above i x.val hx').trans y.property.le
   refine ⟨⟨u, hu⟩, ?_⟩
   apply Subtype.ext
   change z.val = (A.nextAt i k u).val at he
@@ -235,7 +230,7 @@ theorem strong_of_dense (hd : S.DenseMatrixProperty)
         S.zeroLift (Nat.le_succ n) (S.coneDemands eta n), ?_⟩
       exact fun h => (hn h).elim
   choose H hH L hL using hall
-  let A : LiftSchedule eta := ⟨H, hH, L⟩
+  let A : LiftSchedule (S := S) eta := ⟨H, hH, L⟩
   exact ⟨A.safeStrong he, c, A.homogeneous colour c he hL⟩
 
 end System

@@ -42,11 +42,10 @@ theorem decode_ignored (S : System d) (a : CompressedSourceSelection)
   rcases hx with hi | ⟨y, hy⟩
   · exact Or.inl hi
   · have he : (forest S.forest a).zeroStep i y = x := Subtype.ext hy
-    subst x
     change (⟨i, AtLevel.ancestor (S.forest.tree i) (Nat.succ_le_of_lt ht)
-      (decode (S.forest.tree i) a ((forest S.forest a).zeroStep i y))⟩ :
+      (decode (S.forest.tree i) a x)⟩ :
         S.forest.Node (t + 1)) ∈ S.ignored t
-    rw [decode_zeroStep]
+    rw [← he, decode_zeroStep]
     exact S.zeroTo_ancestor_ignored i
       (a.strictMono.monotone (Nat.le_succ n)) hn ht (decode (S.forest.tree i) a y)
 
@@ -104,12 +103,16 @@ theorem boringInterval_iff (S : System d) (a : CompressedSourceSelection)
   · intro hX t ht hn
     obtain ⟨j, hjn, hjh, hjl, hjr⟩ := exists_cut_block a hn ht
     have hb := (boringStep_iff S a j _).1 (hX j hjh hjn)
+    change S.BoringInterval (a.indices j)
+      (decodeNode S.forest a '' ((forest S.forest a).ancestor (Nat.succ_le_of_lt hjh) '' X)) at hb
     rw [decode_ancestor_image S.forest a (Nat.succ_le_of_lt hjh) X] at hb
     have hh := hb t hjr hjl
     rw [S.forest.ancestor_image_comp] at hh
     exact hh
   · intro hX j hjh hjn
     apply (boringStep_iff S a j _).2
+    change S.BoringInterval (a.indices j)
+      (decodeNode S.forest a '' ((forest S.forest a).ancestor (Nat.succ_le_of_lt hjh) '' X))
     rw [decode_ancestor_image S.forest a (Nat.succ_le_of_lt hjh) X]
     intro t ht hn
     rw [S.forest.ancestor_image_comp]
@@ -120,7 +123,11 @@ theorem admissible_iff (S : System d) (a : CompressedSourceSelection)
     {n : ℕ} (x : (system S a).forest.Tuple n) :
     (system S a).Admissible x ↔ S.Admissible (decodeTuple S.forest a x) := by
   unfold System.Admissible
-  rw [boringInterval_iff S a, a.zero, decode_tupleSet S.forest a]
+  rw [boringInterval_iff S a]
+  change S.BoringInterval (a.indices 0)
+      (decodeNode S.forest a '' (forest S.forest a).tupleSet x) ↔
+    S.BoringInterval 0 (S.forest.tupleSet (decodeTuple S.forest a x))
+  rw [decode_tupleSet S.forest a, a.zero]
 
 noncomputable def pullColour (S : System d) (a : CompressedSourceSelection)
     {q : ℕ} (colour : S.LevelTuple → Fin (q + 1)) :
@@ -134,7 +141,9 @@ noncomputable def encodeDemand (S : System d) (a : CompressedSourceSelection)
   ⟨encode (S.forest.tree i) a x.val, by
     change (eta i).val ≤ (encode (S.forest.tree i) a x.val).val
     apply (decode_le_iff (S.forest.tree i) a _ _).1
-    simpa only [decode_encode] using x.property⟩
+    have hp : (decode (S.forest.tree i) a (eta i)).val ≤ x.val.val :=
+      x.property
+    simpa only [decode_encode] using hp⟩
 
 /-- Transport the complete dense map, not only a product of legal
 cells. Every original demand at the cut is included. -/

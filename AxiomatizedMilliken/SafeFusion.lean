@@ -17,8 +17,12 @@ noncomputable section
 namespace System
 variable {d : ℕ} {S : System d}
 
+/-- Include the level sets explicitly, even when d = 0. In positive
+dimension the extra condition follows from the nonempty coordinate
+frontiers, but in dimension zero it is indispensable. -/
 def SafeStrong.Refines (R Q : S.SafeStrong) : Prop :=
-  ∀ i, (R.strong i).Refines (Q.strong i)
+  Set.range R.levels ⊆ Set.range Q.levels ∧
+    ∀ i, (R.strong i).Refines (Q.strong i)
 
 /-- Explicit synchronization of the protected level sequence is included
 even when the coordinate set is empty. -/
@@ -100,10 +104,23 @@ def limit : S.SafeStrong where
     rw [he]
     exact (P.seq (j + 2)).gaps_boring j
 
+theorem levelRanges_descend {m n : ℕ} (h : m ≤ n) :
+    Set.range (P.seq n).levels ⊆ Set.range (P.seq m).levels := by
+  induction n, h using Nat.le_induction with
+  | base => exact Set.Subset.rfl
+  | succ n hmn ih => exact (P.descending n).1.trans ih
+
 theorem limit_refines (k : ℕ) : P.limit.Refines (P.seq k) := by
-  intro i
-  exact generalFusionLimit_refines (fun n => (P.seq n).strong i)
-    (fun n => P.descending n i) (fun n => P.protected_approx n i) k
+  constructor
+  · rintro _ ⟨j, rfl⟩
+    change P.limitLevels j ∈ Set.range (P.seq k).levels
+    by_cases hk : k ≤ j + 1
+    · exact P.levelRanges_descend hk ⟨j, rfl⟩
+    · refine ⟨j, ?_⟩
+      exact P.levels_stable (Nat.le_succ j) (by omega)
+  · intro i
+    exact generalFusionLimit_refines (fun n => (P.seq n).strong i)
+      (fun n => (P.descending n).2 i) (fun n => P.protected_approx n i) k
 
 theorem limit_approx (i : Fin d) (n : ℕ) :
     r n (P.limit.strong i) = r n ((P.seq n).strong i) :=
