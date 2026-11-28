@@ -187,8 +187,7 @@ theorem empty_pigeonhole {q : ℕ} (colour : FiniteBoringApprox S 1 → Fin (q+1
     (show col ⟨R.levels k,x⟩ = colour (singletonApprox S x hlegal) from dif_pos hlegal).symm.trans hc
   have he : singletonApprox S x hlegal = ofSafe S B 1 := by
     apply finiteBoringApprox_ext S
-    rw [singletonApprox_carrier S x hlegal, ofSafe_carrier S B 1, initialPart_one S G]
-    rfl
+    rw [singletonApprox_carrier S x hlegal, ofSafe_carrier S B 1, initialPart_one S G] <;> rfl
   exact (congrArg colour he) ▸ hc'
 
 theorem relativePigeonhole_of_dense
