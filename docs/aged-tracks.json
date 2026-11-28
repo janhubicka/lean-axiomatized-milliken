@@ -105,9 +105,20 @@
         {
           "id": "A302",
           "title": "Zero extension and aged dense matrices on the actual cones",
-          "status": "open",
-          "module": null,
-          "declarations": []
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Aged.AgedDenseMatrix",
+          "declarations": [
+            "AxiomatizedMilliken.Aged.GoodPresentation.taggedAge_pullback",
+            "AxiomatizedMilliken.Aged.GoodPresentation.ExtensionAgeMap.injective",
+            "AxiomatizedMilliken.Aged.GoodPresentation.oldTagged_injective",
+            "AxiomatizedMilliken.Aged.GoodPresentation.newTagged_ancestor",
+            "AxiomatizedMilliken.Aged.GoodPresentation.lift_joint_age",
+            "AxiomatizedMilliken.Aged.GoodPresentation.ageMap_of_lift",
+            "AxiomatizedMilliken.Aged.GoodPresentation.ambientCell_admissible",
+            "AxiomatizedMilliken.Aged.GoodPresentation.agedDenseMatrix",
+            "AxiomatizedMilliken.Aged.GoodPresentation.zero_extension_age",
+            "AxiomatizedMilliken.Aged.GoodPresentation.cone_admissible_iff_age"
+          ]
         }
       ]
     },

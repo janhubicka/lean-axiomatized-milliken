@@ -477,3 +477,12 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Aged.GoodPresentation.extension_iff_age
 #print axioms AxiomatizedMilliken.Aged.GoodPresentation.zero_extension_age
 #print axioms AxiomatizedMilliken.Aged.GoodPresentation.cone_admissible_iff_age
+
+#print axioms AxiomatizedMilliken.Aged.GoodPresentation.taggedAge_pullback
+#print axioms AxiomatizedMilliken.Aged.GoodPresentation.ExtensionAgeMap.injective
+#print axioms AxiomatizedMilliken.Aged.GoodPresentation.oldTagged_injective
+#print axioms AxiomatizedMilliken.Aged.GoodPresentation.newTagged_ancestor
+#print axioms AxiomatizedMilliken.Aged.GoodPresentation.lift_joint_age
+#print axioms AxiomatizedMilliken.Aged.GoodPresentation.ageMap_of_lift
+#print axioms AxiomatizedMilliken.Aged.GoodPresentation.ambientCell_admissible
+#print axioms AxiomatizedMilliken.Aged.GoodPresentation.agedDenseMatrix

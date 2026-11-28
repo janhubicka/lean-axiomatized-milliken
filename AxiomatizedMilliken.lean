@@ -24,3 +24,5 @@ import AxiomatizedMilliken.Aged.FreeAmalgamation
 import AxiomatizedMilliken.Aged.ImmediateSuccessor
 
 import AxiomatizedMilliken.Aged.AgeCertificate
+
+import AxiomatizedMilliken.Aged.AgedDenseMatrix
