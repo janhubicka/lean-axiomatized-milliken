@@ -97,7 +97,13 @@ theorem firstStep_ancestor_image {j h : ℕ} (hj : j < h)
   calc
     ((S.forest.ancestor e) ∘ decodeNode R) '' ((forest R).ancestor k '' X) =
         S.forest.ancestor e '' (decodeNode R '' ((forest R).ancestor k '' X)) :=
-      (Set.image_image _ _ _).symm
+      by
+        ext z
+        constructor
+        · rintro ⟨x, hx, rfl⟩
+          exact ⟨decodeNode R x, ⟨x, hx, rfl⟩, rfl⟩
+        · rintro ⟨_, ⟨x, hx, rfl⟩, rfl⟩
+          exact ⟨x, hx, rfl⟩
     _ = S.forest.ancestor e '' (S.forest.ancestor (R.strict.monotone k) '' (decodeNode R '' X)) :=
       congrArg (fun Y => S.forest.ancestor e '' Y) (decode_ancestor_image R k X)
     _ = _ := S.forest.ancestor_image_comp e (R.strict.monotone k) _

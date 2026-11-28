@@ -94,7 +94,7 @@ theorem liftOfEndpoints_exact {n H : ℕ} (hn : n ≤ H) (Y : Set (S.forest.Node
 /-- Completed endpoint lifts keep every prescribed endpoint and use
 zero paths on all old nodes not represented in the endpoint family. -/
 def fullEndpointLift {n H : ℕ} (hn : n ≤ H) (Y : Set (S.forest.Node H))
-    (hb : S.BoringInterval n Y) : S.Lift (fun _ => Set.univ) H :=
+    (hb : S.BoringInterval n Y) : S.Lift (n := n) (fun _ => Set.univ) H :=
   (S.liftOfEndpoints hn Y hb).complete hn (fun _ => Set.univ)
 
 theorem fullEndpointLift_exact {n H : ℕ} (hn : n ≤ H) (Y : Set (S.forest.Node H))
@@ -142,10 +142,10 @@ theorem strongFrontier_ancestor_injective
     hal.trans (congrFun (R.synchronized i) k)
   have hap : a ≤ p.val := by
     rcases le_total_of_directed hax hpx with hh | hh
-    · exact hh
     · have hl := (S.forest.tree i).level_mono hh
       rw [p.property, ha'] at hl
       omega
+    · exact hh
   have hac : a ⋖ p.val := by
     have hlt : a < p.val := by
       apply lt_of_le_of_ne hap

@@ -34,19 +34,25 @@ namespace Section
 
 variable {d : ℕ} (S : System d) (star : Fin d)
 
-/-- The two actual factors needed for a response table. Use Fin.cases
-rather than elimination of a propositional enumeration into Type. -/
+/-- Bundle a tree with its zero child before taking the two-coordinate
+product. This avoids dependent elimination through coercions to Sort. -/
+structure PointedTree where
+  tree : AmbientTree
+  zero : tree → tree
+  zero_child : ∀ x, x ⋖ zero x
+
+def pairRow (i : Fin d) (j : Fin 2) : PointedTree :=
+  Fin.cases
+    ⟨S.spectatorTree star, (S.spectatorTower star).zeroNode,
+      (S.spectatorTower star).zeroNode_child⟩
+    (fun _ : Fin 1 => ⟨S.forest.tree i, S.forest.zero i, S.forest.zero_child i⟩) j
+
+/-- The two factors needed for response maps: the neutral controller
+and the original row tree, with their actual zero directions. -/
 def pair (i : Fin d) : Forest 2 where
-  tree := Fin.cases (S.spectatorTree star) (fun _ => S.forest.tree i)
-  zero := Fin.cases (motive := fun j =>
-      (Fin.cases (S.spectatorTree star) (fun _ : Fin 1 => S.forest.tree i) j : AmbientTree) →
-      (Fin.cases (S.spectatorTree star) (fun _ : Fin 1 => S.forest.tree i) j : AmbientTree))
-    (S.spectatorTower star).zeroNode (fun _ => S.forest.zero i)
-  zero_child := by
-    intro j
-    refine Fin.cases ?_ (fun k => ?_) j
-    · exact (S.spectatorTower star).zeroNode_child
-    · exact S.forest.zero_child i
+  tree j := (pairRow S star i j).tree
+  zero j := (pairRow S star i j).zero
+  zero_child j := (pairRow S star i j).zero_child
 
 abbrev Controller (n : ℕ) := AtLevel (S.spectatorTree star) n
 
