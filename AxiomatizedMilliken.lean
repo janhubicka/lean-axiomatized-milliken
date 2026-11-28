@@ -11,3 +11,6 @@ import AxiomatizedMilliken.Ellentuck.FiniteColouring
 import AxiomatizedMilliken.Applications.ShapeProfile
 
 import AxiomatizedMilliken.Applications.PassingRamsey
+
+import AxiomatizedMilliken.Applications.JointConstraints
+import AxiomatizedMilliken.Applications.ParityWitness

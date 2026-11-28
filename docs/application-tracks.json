@@ -142,9 +142,13 @@
         {
           "id": "X01",
           "title": "Joint versus transversal constraints",
-          "module": null,
-          "status": "open",
-          "declarations": []
+          "module": "AxiomatizedMilliken.Applications.JointConstraints",
+          "status": "implemented",
+          "declarations": [
+            "AxiomatizedMilliken.Applications.JointConstraints.step_iff",
+            "AxiomatizedMilliken.Applications.JointConstraints.singleton_interval",
+            "AxiomatizedMilliken.Applications.JointConstraints.joint_not_transversal"
+          ]
         },
         {
           "id": "X02",

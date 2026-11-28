@@ -21,36 +21,6 @@ noncomputable section
 
 variable {α : Type} [Finite α] (zero : α)
 
-def appendAt {n : ℕ} (x : AtLevel (tree zero) n) (a : α) :
-    AtLevel (tree zero) (n+1) :=
-  (tower zero).encode (Fin.snoc ((tower zero).decode x) a)
-
-theorem appendAt_val {n : ℕ} (x : AtLevel (tree zero) n) (a : α) :
-    (appendAt zero x a).val = (labelling zero).childValue x.val a := by
-  have he := congrArg Subtype.val ((tower zero).encode_decode x)
-  calc
-    (appendAt zero x a).val =
-        appendNode zero ((tower zero).encode ((tower zero).decode x)).val a := rfl
-    _ = appendNode zero x.val a := congrArg (fun y => appendNode zero y a) he
-    _ = (labelling zero).childValue x.val a := (labelling_childValue zero x.val a).symm
-
-theorem appendAt_last {n : ℕ} (x : AtLevel (tree zero) n) (a : α) :
-    (tower zero).decode (appendAt zero x a) (Fin.last n) = a := by
-  unfold appendAt
-  rw [(tower zero).decode_encode]
-  exact Fin.snoc_last _ _
-
-theorem appendAt_split {n : ℕ} (x : AtLevel (tree zero) (n+1)) :
-    appendAt zero (AtLevel.ancestor (tree zero) (Nat.le_succ n) x)
-      ((tower zero).decode x (Fin.last n)) = x := by
-  apply ((tower zero).levelEquiv (n+1)).injective
-  change (tower zero).decode (appendAt zero _ _) = (tower zero).decode x
-  unfold appendAt
-  rw [(tower zero).decode_encode,(tower zero).decode_ancestor]
-  change Fin.snoc (Fin.init ((tower zero).decode x))
-    ((tower zero).decode x (Fin.last n)) = (tower zero).decode x
-  exact Fin.snoc_init_self
-
 abbrev image (R : (system zero).SafeStrong) {K : Type} {h : ℕ}
     (f : K → AtLevel (tree zero) h) :
     K → AtLevel (tree zero) (R.levels h) :=

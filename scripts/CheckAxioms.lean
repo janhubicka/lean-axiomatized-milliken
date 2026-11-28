@@ -401,3 +401,10 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Applications.WordProfiles.passing_shape_compatibility
 #print axioms AxiomatizedMilliken.Applications.WordProfiles.passingMonoid
 #print axioms AxiomatizedMilliken.Applications.WordProfiles.passingRamsey
+
+#print axioms AxiomatizedMilliken.Applications.WordProfiles.appendAt_ancestor
+#print axioms AxiomatizedMilliken.Applications.JointConstraints.step_iff
+#print axioms AxiomatizedMilliken.Applications.JointConstraints.singleton_interval
+#print axioms AxiomatizedMilliken.Applications.JointConstraints.joint_not_transversal
+#print axioms AxiomatizedMilliken.Applications.ParityWitness.opposite_colours
+#print axioms AxiomatizedMilliken.Applications.ParityWitness.no_homogeneous_root
