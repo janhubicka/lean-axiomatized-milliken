@@ -232,3 +232,11 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.SingleTree.Boundary.realization_boring_iff
 #print axioms AxiomatizedMilliken.SingleTree.Boundary.extension_carrier
 #print axioms AxiomatizedMilliken.SingleTree.Boundary.colour_admissible
+#print axioms AxiomatizedMilliken.SingleTree.Boundary.refines_completed
+#print axioms AxiomatizedMilliken.SingleTree.Boundary.encodeExtension_prefix
+#print axioms AxiomatizedMilliken.SingleTree.Boundary.encodeExtension_admissible
+#print axioms AxiomatizedMilliken.SingleTree.Boundary.exists_retained_cell
+#print axioms AxiomatizedMilliken.SingleTree.positive_pigeonhole
+#print axioms AxiomatizedMilliken.SingleTree.empty_pigeonhole
+#print axioms AxiomatizedMilliken.SingleTree.relativePigeonhole_of_dense
+#print axioms AxiomatizedMilliken.SingleTree.relativePigeonhole

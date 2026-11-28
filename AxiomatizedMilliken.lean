@@ -47,3 +47,6 @@ import AxiomatizedMilliken.StabilizationFusion
 import AxiomatizedMilliken.FiniteCompletion
 import AxiomatizedMilliken.FinitePrefix
 import AxiomatizedMilliken.BoundaryColour
+import AxiomatizedMilliken.BoundaryInverse
+import AxiomatizedMilliken.Pigeonhole
+import AxiomatizedMilliken.PigeonholeMain

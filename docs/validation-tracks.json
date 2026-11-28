@@ -409,7 +409,11 @@
         "FiniteCompletion",
         "Pigeonhole",
         "Milliken",
-        "Monoid"
+        "Monoid",
+        "FinitePrefix",
+        "BoundaryColour",
+        "BoundaryInverse",
+        "PigeonholeMain"
       ],
       "items": [
         {
@@ -426,9 +430,13 @@
         {
           "id": "F02",
           "title": "Relative one-step pigeonhole",
-          "status": "open",
-          "module": null,
-          "declarations": []
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.PigeonholeMain",
+          "declarations": [
+            "AxiomatizedMilliken.SingleTree.Boundary.exists_retained_cell",
+            "AxiomatizedMilliken.SingleTree.relativePigeonhole_of_dense",
+            "AxiomatizedMilliken.SingleTree.relativePigeonhole"
+          ]
         },
         {
           "id": "F03",
