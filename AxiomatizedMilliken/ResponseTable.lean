@@ -276,6 +276,79 @@ theorem exists_extension_eval {h : ℕ} (hnh : n ≤ h)
           g.truncate_extendAt v x hgx.symm]
         _ = f := hg
 
+
+/-- A prescribed-path table, with the crucial off-path zero rule at
+EVERY intervening level. Merely obtaining the final evaluation is
+not enough to verify legality at other controller histories. -/
+theorem exists_prescribed_path {h : ℕ} (hnh : n ≤ h)
+    (v : AtLevel (F.tree controller) h) (x : AtLevel (F.tree row) h)
+    (hx : AtLevel.ancestor (F.tree row) hnh x =
+      f.value (AtLevel.ancestor (F.tree controller) hnh v)) :
+    ∃ g : ResponseTable F controller row h,
+      g.truncate hnh = f ∧ g.value v = x ∧
+      ∀ t (hnt : n ≤ t) (hth : t < h)
+        (w : AtLevel (F.tree controller) (t + 1)),
+        w ≠ AtLevel.ancestor (F.tree controller) (Nat.succ_le_of_lt hth) v →
+          (g.truncate (Nat.succ_le_of_lt hth)).value w =
+            F.zeroStep row ((g.truncate hth.le).value
+              (AtLevel.ancestor (F.tree controller) (Nat.le_succ t) w)) := by
+  induction h, hnh using Nat.le_induction with
+  | base =>
+      refine ⟨f, f.truncate_self, ?_, ?_⟩
+      · simpa only [AtLevel.ancestor_self] using hx.symm
+      · intro t hnt hth
+        omega
+  | succ h hnh ih =>
+      let vp := AtLevel.ancestor (F.tree controller) (Nat.le_succ h) v
+      let xp := AtLevel.ancestor (F.tree row) (Nat.le_succ h) x
+      have hp : AtLevel.ancestor (F.tree row) hnh xp =
+          f.value (AtLevel.ancestor (F.tree controller) hnh vp) := by
+        dsimp [xp, vp]
+        simpa only [AtLevel.ancestor_comp] using hx
+      obtain ⟨g, hg, hgx, hoff⟩ := ih vp xp hp
+      let G := g.extendAt v x hgx.symm
+      have hG : G.truncate (Nat.le_succ h) = g :=
+        g.truncate_extendAt v x hgx.symm
+      have prefix {k : ℕ} (hk : k ≤ h) :
+          G.truncate (hk.trans (Nat.le_succ h)) = g.truncate hk := by
+        calc
+          G.truncate (hk.trans (Nat.le_succ h)) =
+              (G.truncate (Nat.le_succ h)).truncate hk :=
+            (G.truncate_comp hk (Nat.le_succ h)).symm
+          _ = g.truncate hk := congrArg (fun b : ResponseTable F controller row h =>
+            b.truncate hk) hG
+      refine ⟨G, (prefix hnh).trans hg, g.extendAt_value v x hgx.symm, ?_⟩
+      intro t hnt hth w hw
+      by_cases ht : t < h
+      · have hw' : w ≠ AtLevel.ancestor (F.tree controller)
+            (Nat.succ_le_of_lt ht) vp := by
+          intro he
+          apply hw
+          dsimp [vp] at he
+          simpa only [AtLevel.ancestor_comp] using he
+        have ha := prefix (Nat.succ_le_of_lt ht)
+        have hb := prefix ht.le
+        rw [ha, hb]
+        exact hoff t hnt ht w hw'
+      · have he : t = h := by omega
+        subst t
+        have hw' : w ≠ v := by
+          simpa only [AtLevel.ancestor_self] using hw
+        rw [G.truncate_self, hG]
+        exact (g.extendAt_off_path v w x hgx.symm hw').trans
+          (g.zeroExtend_value w)
+
+/-- A prescribed-path witness also gives the intended response at
+every prefix of the chosen controller path, by table coherence. -/
+theorem prescribed_prefix {h m : ℕ}
+    (g : ResponseTable F controller row h) (hm : m ≤ h)
+    (v : AtLevel (F.tree controller) h) (x : AtLevel (F.tree row) h)
+    (hx : g.value v = x) :
+    (g.truncate hm).value (AtLevel.ancestor (F.tree controller) hm v) =
+      AtLevel.ancestor (F.tree row) hm x :=
+  (g.truncate_value_ancestor hm v).trans (congrArg
+    (AtLevel.ancestor (F.tree row) hm) hx)
+
 end ResponseTable
 end
 end AxiomatizedMilliken

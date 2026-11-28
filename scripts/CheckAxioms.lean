@@ -84,3 +84,5 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Section.admissible_iff
 #print axioms AxiomatizedMilliken.Section.protectedEvaluation_admissible
 #print axioms AxiomatizedMilliken.Section.evaluationColour
+#print axioms AxiomatizedMilliken.ResponseTable.exists_prescribed_path
+#print axioms AxiomatizedMilliken.ResponseTable.prescribed_prefix
