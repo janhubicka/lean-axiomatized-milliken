@@ -136,15 +136,18 @@ theorem compose_padded (Q : (system R).SafeStrong)
     have hdy : decode R star y =
         decode R star ((forest R).zeroTo star (Nat.zero_le (Q.levels 0)) u) :=
       congrArg (fun z : AtLevel ((forest R).tree star) (Q.levels 0) => decode R star z) hy'
-    calc
-      x = decode R star ((forest R).zeroTo star (Nat.zero_le (Q.levels 0)) u) :=
-        he.symm.trans hdy
-      _ = S.forest.zeroTo star (R.strict.monotone (Nat.zero_le (Q.levels 0)))
-          (decode R star u) := decode_zeroTo_padded R star hp _ _
-      _ = S.forest.zeroTo star (R.strict.monotone (Nat.zero_le (Q.levels 0)))
+    let h := Nat.zero_le (Q.levels 0)
+    let h' := R.strict.monotone h
+    have h1 : decode R star ((forest R).zeroTo star h u) =
+        S.forest.zeroTo star h' (decode R star u) :=
+      decode_zeroTo_padded R star hp h u
+    have h2 : S.forest.zeroTo star h' (decode R star u) =
+        S.forest.zeroTo star h'
           (S.forest.zeroTo star (Nat.zero_le (R.levels 0)) (S.rootAt star)) :=
-        congrArg (S.forest.zeroTo star (R.strict.monotone (Nat.zero_le (Q.levels 0)))) hu
-      _ = _ := S.forest.zeroTo_comp star _ _ _
+      congrArg (S.forest.zeroTo star h') hu
+    have h3 := S.forest.zeroTo_comp star (Nat.zero_le (R.levels 0)) h' (S.rootAt star)
+    change x = S.forest.zeroTo star (Nat.zero_le (R.levels (Q.levels 0))) (S.rootAt star)
+    exact he.symm.trans (hdy.trans (h1.trans (h2.trans h3)))
   · intro k x hx
     obtain ⟨y, hy, he⟩ := composed_node_exists R Q star (k + 1) x hx
     let n := Q.levels k
@@ -165,16 +168,19 @@ theorem compose_padded (Q : (system R).SafeStrong)
       rw [hdu, AtLevel.ancestor_comp, he]
     have hdy : decode R star y = decode R star ((forest R).zeroTo star h u) :=
       congrArg (fun z : AtLevel ((forest R).tree star) H => decode R star z) hy'
-    calc
-      x = decode R star ((forest R).zeroTo star h u) := he.symm.trans hdy
-      _ = S.forest.zeroTo star f (decode R star u) := decode_zeroTo_padded R star hp h u
-      _ = S.forest.zeroTo star f (S.forest.zeroTo star e
+    have h1 : decode R star ((forest R).zeroTo star h u) =
+        S.forest.zeroTo star f (decode R star u) :=
+      decode_zeroTo_padded R star hp h u
+    have h2 : S.forest.zeroTo star f (decode R star u) =
+        S.forest.zeroTo star f (S.forest.zeroTo star e
           (AtLevel.ancestor (S.forest.tree star) e (decode R star u))) :=
-        congrArg (S.forest.zeroTo star f) hd
-      _ = S.forest.zeroTo star (e.trans f)
-          (AtLevel.ancestor (S.forest.tree star) e (decode R star u)) :=
-        S.forest.zeroTo_comp star e f _
-      _ = _ := congrArg (S.forest.zeroTo star (e.trans f)) hanc
+      congrArg (S.forest.zeroTo star f) hd
+    have h3 := S.forest.zeroTo_comp star e f
+      (AtLevel.ancestor (S.forest.tree star) e (decode R star u))
+    have h4 := congrArg (S.forest.zeroTo star (e.trans f)) hanc
+    change x = S.forest.zeroTo star (e.trans f)
+      (AtLevel.ancestor (S.forest.tree star) (e.trans f) x)
+    exact he.symm.trans (hdy.trans (h1.trans (h2.trans (h3.trans h4))))
 
 end Refinement
 

@@ -179,6 +179,7 @@ def makeRepresentation {r n : ℕ} (hr : r ≤ n)
     exact (representRow_spec S star hr i hi (a i) v x.val (hmatch i x)).2.2 t hrt ht w hw
 
 namespace DemandRepresentation
+variable {S star}
 variable {r n : ℕ} {hr : r ≤ n}
     {a : (forest S star).Tuple r} {v : Controller S star n}
     {X : S.Demands n} (D : DemandRepresentation S star hr a v X)

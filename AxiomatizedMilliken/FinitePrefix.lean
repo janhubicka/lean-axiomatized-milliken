@@ -136,11 +136,15 @@ theorem safePrefix_of_safe (R : S.SafeStrong) (k : ℕ) :
   constructor
   · intro _
     have h := (congrArg (S.BoringInterval 0) (hfront (R.levels 0))).mp R.root_boring
-    simpa only [R.synchronized 0] using h
+    exact (congrArg (fun l : ℕ =>
+      S.BoringInterval 0 (levelCarrier S (R.strong 0).carrier l))
+      (congrFun (R.synchronized 0) 0)).mpr h
   · intro j hj
     have h := (congrArg (S.BoringInterval (R.levels j+1)) (hfront (R.levels (j+1)))).mp
       (R.gaps_boring j)
-    simpa only [R.synchronized 0] using h
+    exact (congrArg (fun a : ℕ → ℕ =>
+      S.BoringInterval (a j+1) (levelCarrier S (R.strong 0).carrier (a (j+1))))
+      (R.synchronized 0)).mpr h
 
 /-- Safety of the intrinsic finite approximation of an ordinary
 strong tree is characterized by the actual finite root and gaps. -/
