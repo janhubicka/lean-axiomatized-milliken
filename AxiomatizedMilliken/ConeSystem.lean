@@ -124,7 +124,7 @@ theorem admissible_iff {n : ℕ} (x : (forest S.forest roots).Tuple n) :
     (system S roots).Admissible x ↔
       S.BoringInterval m (decodeTupleSet S roots x) := by
   change (system S roots).BoringInterval 0 ((forest S.forest roots).tupleSet x) ↔ _
-  have he := (boringInterval_iff S roots ((forest S.forest roots).tupleSet x))
+  have he := boringInterval_iff S roots (n := 0) ((forest S.forest roots).tupleSet x)
   exact he.trans (Iff.of_eq (congrArg (S.BoringInterval m) (decode_tupleSet S roots x)))
 
 end Cone

@@ -94,8 +94,13 @@ theorem firstStep_ancestor_image {j h : ℕ} (hj : j < h)
   let k := Nat.succ_le_of_lt hj
   let e := Nat.succ_le_of_lt (R.strict (Nat.lt_succ_self j))
   change ((S.forest.ancestor e) ∘ decodeNode R) '' ((forest R).ancestor k '' X) = _
-  rw [← Set.image_image]
-  rw [decode_ancestor_image R k X, S.forest.ancestor_image_comp]
+  calc
+    ((S.forest.ancestor e) ∘ decodeNode R) '' ((forest R).ancestor k '' X) =
+        S.forest.ancestor e '' (decodeNode R '' ((forest R).ancestor k '' X)) :=
+      (Set.image_image _ _ _).symm
+    _ = S.forest.ancestor e '' (S.forest.ancestor (R.strict.monotone k) '' (decodeNode R '' X)) :=
+      congrArg (fun Y => S.forest.ancestor e '' Y) (decode_ancestor_image R k X)
+    _ = _ := S.forest.ancestor_image_comp e (R.strict.monotone k) _
 
 /-- The main geometric transport: an intrinsic boring interval
 corresponds to an old boring interval. Skipped outer padding is

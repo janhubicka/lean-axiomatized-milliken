@@ -34,17 +34,17 @@ namespace Section
 
 variable {d : ℕ} (S : System d) (star : Fin d)
 
-/-- The two actual factors needed for a response table, using the
-neutral controller rather than the whole original spectator tree. -/
+/-- The two actual factors needed for a response table. Use Fin.cases
+rather than elimination of a propositional enumeration into Type. -/
 def pair (i : Fin d) : Forest 2 where
-  tree j := if j = 0 then S.spectatorTree star else S.forest.tree i
-  zero j := by
-    fin_cases j
-    · exact (S.spectatorTower star).zeroNode
-    · exact S.forest.zero i
+  tree := Fin.cases (S.spectatorTree star) (fun _ => S.forest.tree i)
+  zero := Fin.cases (motive := fun j =>
+      (Fin.cases (S.spectatorTree star) (fun _ : Fin 1 => S.forest.tree i) j : AmbientTree) →
+      (Fin.cases (S.spectatorTree star) (fun _ : Fin 1 => S.forest.tree i) j : AmbientTree))
+    (S.spectatorTower star).zeroNode (fun _ => S.forest.zero i)
   zero_child := by
     intro j
-    fin_cases j
+    refine Fin.cases ?_ (fun k => ?_) j
     · exact (S.spectatorTower star).zeroNode_child
     · exact S.forest.zero_child i
 
@@ -128,9 +128,10 @@ def responseRow (i : Fin d) (hi : i ≠ star) : Row S star i where
         AtLevel (responseTower S star i).ambient (n + 1))).value v =
       S.forest.zeroStep i (((responseTower S star i).decode x).value
         (AtLevel.ancestor (S.spectatorTree star) (Nat.le_succ n) v))
-    exact (congrArg (fun f : ResponseTable (pair S star i) 0 1 (n + 1) => f.value v)
-      ((responseTower S star i).decode_zeroChild x)).trans
-      (((responseTower S star i).decode x).zeroExtend_value v)
+    have he := congrArg (fun f : ResponseTable (pair S star i) 0 1 (n + 1) => f.value v)
+      ((responseTower S star i).decode_zeroChild x)
+    refine he.trans ?_
+    exact ((responseTower S star i).decode x).zeroExtend_value v
   at_spectator := by
     intro n v x h
     exact (hi h).elim
@@ -193,7 +194,11 @@ theorem evalNode_zero {n : ℕ} (v : Controller S star (n + 1))
     evalNode S star v ⟨i, (forest S star).zeroStep i x⟩ ∈ S.ignored n := by
   change (⟨i, (row S star i).eval v
     ((forest S star).zeroStep i x)⟩ : S.forest.Node (n + 1)) ∈ S.ignored n
-  rw [(row S star i).zero_eval v x hi]
+  have he : (row S star i).eval v ((forest S star).zeroStep i x) =
+      S.forest.zeroStep i ((row S star i).eval
+        (AtLevel.ancestor (S.spectatorTree star) (Nat.le_succ n) v) x) :=
+    (row S star i).zero_eval v x hi
+  rw [he]
   exact S.zeroStep_ignored i _
 
 /-- The actual controller argument of a reduced tuple. -/
