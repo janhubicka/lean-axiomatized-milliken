@@ -67,7 +67,7 @@ theorem rawTuple_mem {h : ℕ} (x : (system S W).forest.Tuple h) (b : Base S W) 
     rawTuple S W x b ∈ (boundaryCones (completed S W) (n+1) b).sourceLevel h := by
   let i := (enumeration S W).symm b
   let y := Cone.decode S.forest (roots S W i) (x i)
-  have hb : ((roots S W i).2 : T S) = b.val := by
+  have hb : (roots S W i).2.val = b.val := by
     change ((enumeration S W) ((enumeration S W).symm b)).val = b.val
     exact congrArg Subtype.val ((enumeration S W).apply_symm_apply b)
   have hby : b.val ≤ y.val.val := by

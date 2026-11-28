@@ -1,4 +1,5 @@
 import AxiomatizedMilliken.RefinementComposition
+import Milliken.AmbientChild
 
 /-!
 # Inverse geometry of intrinsic refinements

@@ -115,8 +115,9 @@ theorem graft_padded_of_lifts (hm : 0 < m)
         change ((A.lift k).map star ⟨x, Set.mem_univ _⟩).val =
           S.forest.iterZero star x.val (A.levels (k + 1) - (A.levels k + 1))
         have he' : A.levels k + 1 = m := hbase
-        rw [hnext, he']
-        exact hmap.trans hz
+        have hlen : (m + R.levels 0 - m) =
+            A.levels (k + 1) - (A.levels k + 1) := by omega
+        exact hmap.trans (hz.trans (congrArg (S.forest.iterZero star x.val) hlen))
       · let j := k - m
         have he : k = m + j := by dsimp [j]; omega
         have aux : ∀ (l : ℕ) (hl : l = m + j)
@@ -135,8 +136,11 @@ theorem graft_padded_of_lifts (hm : 0 < m)
             S.forest.iterZero star z.val
               (graftLevels S roots R (m + (j + 1)) -
                 (graftLevels S roots R (m + j) + 1))
-          rw [graftLevels_after S roots R j, graftLevels_after S roots R (j + 1)]
-          exact hmap.trans hz
+          have hlen : m + R.levels (j+1) - (m+R.levels j+1) =
+              graftLevels S roots R (m + (j+1)) -
+                (graftLevels S roots R (m+j)+1) := by
+            rw [graftLevels_after S roots R j, graftLevels_after S roots R (j+1)]
+          exact hmap.trans (hz.trans (congrArg (S.forest.iterZero star z.val) hlen))
         exact aux k he x
 
 end Cone
@@ -163,19 +167,22 @@ theorem rootLift_padded (hp : (coneSystem S u).ZeroPadded star R)
     exact congrArg (fun q : Cone.Level S.forest (roots S u star) 0 => q.val.val)
       (Cone.root_unique S.forest (roots S u star) (Cone.decode S.forest (roots S u star) w))
   have hanc := Cone.cone_base_ancestor S (roots S u) star z
-  calc
-    y = (Cone.decode S.forest (roots S u star) z).val := hey.symm
-    _ = (Cone.decode S.forest (roots S u star)
-        ((coneSystem S u).forest.zeroTo star (Nat.zero_le _) w)).val :=
-      congrArg (fun a => (Cone.decode S.forest (roots S u star) a).val) hpz
-    _ = S.forest.zeroTo star (show m ≤ m + R.levels 0 by omega)
-        (Cone.decode S.forest (roots S u star) w).val :=
-      Cone.decode_zeroTo S.forest (roots S u) star _ w
-    _ = S.forest.zeroTo star (show m ≤ m + R.levels 0 by omega) (u star) :=
-      congrArg (S.forest.zeroTo star (show m ≤ m + R.levels 0 by omega)) hdecode
-    _ = _ := by
-      rw [← hey]
-      exact congrArg (S.forest.zeroTo star (show m ≤ m + R.levels 0 by omega)) hanc.symm
+  let h := Nat.zero_le (R.levels 0)
+  let h' : m ≤ m + R.levels 0 := by omega
+  have h1 : (Cone.decode S.forest (roots S u star) z).val =
+      (Cone.decode S.forest (roots S u star)
+        ((coneSystem S u).forest.zeroTo star h w)).val :=
+    congrArg (fun a : AtLevel ((coneSystem S u).forest.tree star) (R.levels 0) =>
+      (Cone.decode S.forest (roots S u star) a).val) hpz
+  have h2 : (Cone.decode S.forest (roots S u star)
+      ((coneSystem S u).forest.zeroTo star h w)).val =
+        S.forest.zeroTo star h' (Cone.decode S.forest (roots S u star) w).val :=
+    Cone.decode_zeroTo S.forest (roots S u) star h w
+  have h3 := congrArg (S.forest.zeroTo star h') hdecode
+  have h4 : u star = AtLevel.ancestor (S.forest.tree star) h' y :=
+    hanc.symm.trans (congrArg (AtLevel.ancestor (S.forest.tree star) h') hey)
+  exact hey.symm.trans (h1.trans (h2.trans (h3.trans
+    (congrArg (S.forest.zeroTo star h') h4))))
 
 theorem gapLift_padded (hp : (coneSystem S u).ZeroPadded star R)
     (k : ℕ) (x : AtLevel (S.forest.tree star) (m + R.levels k + 1)) :
@@ -193,17 +200,19 @@ theorem gapLift_padded (hp : (coneSystem S u).ZeroPadded star R)
   let w := AtLevel.ancestor ((coneSystem S u).forest.tree star) h z
   have hpz : z = (coneSystem S u).forest.zeroTo star h w := hp.2 k z hz
   have hanc := Cone.decode_ancestor S.forest (roots S u star) h z
-  calc
-    y = (Cone.decode S.forest (roots S u star) z).val := hey.symm
-    _ = (Cone.decode S.forest (roots S u star)
+  let h' := Nat.add_le_add_left h m
+  have h1 : (Cone.decode S.forest (roots S u star) z).val =
+      (Cone.decode S.forest (roots S u star)
         ((coneSystem S u).forest.zeroTo star h w)).val :=
-      congrArg (fun a => (Cone.decode S.forest (roots S u star) a).val) hpz
-    _ = S.forest.zeroTo star (Nat.add_le_add_left h m)
-        (Cone.decode S.forest (roots S u star) w).val :=
-      Cone.decode_zeroTo S.forest (roots S u) star h w
-    _ = _ := congrArg (S.forest.zeroTo star (Nat.add_le_add_left h m))
-      (hanc.trans (congrArg (AtLevel.ancestor (S.forest.tree star)
-        (Nat.add_le_add_left h m)) hey))
+    congrArg (fun a : AtLevel ((coneSystem S u).forest.tree star) (R.levels (k+1)) =>
+      (Cone.decode S.forest (roots S u star) a).val) hpz
+  have h2 : (Cone.decode S.forest (roots S u star)
+      ((coneSystem S u).forest.zeroTo star h w)).val =
+        S.forest.zeroTo star h' (Cone.decode S.forest (roots S u star) w).val :=
+    Cone.decode_zeroTo S.forest (roots S u) star h w
+  have h3 := congrArg (S.forest.zeroTo star h')
+    (hanc.trans (congrArg (AtLevel.ancestor (S.forest.tree star) h') hey))
+  exact hey.symm.trans (h1.trans (h2.trans h3))
 
 theorem graft_padded (hm : 0 < m) (hp : (coneSystem S u).ZeroPadded star R) :
     S.ZeroPadded star (Cone.graft S (roots S u) R hm) :=
