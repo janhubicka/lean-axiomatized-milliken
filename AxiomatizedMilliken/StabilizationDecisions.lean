@@ -61,10 +61,13 @@ theorem decides_illegal {q m : ℕ} (colour : S.LevelTuple → Fin (q + 1))
   apply False.elim
   apply hb
   have he : S.forest.ancestor hm '' S.forest.tupleSet x = S.forest.tupleSet b := by
-    rw [Forest.ancestor_tupleSet S.forest hm x]
-    apply congrArg S.forest.tupleSet
-    funext i
-    exact AtLevel.ancestor_eq_of_le _ hm _ _ (habove i)
+    ext z
+    constructor
+    · rintro ⟨_, ⟨i, rfl⟩, rfl⟩
+      exact ⟨i, (S.forest.tagged_ancestor_eq_of_le i hm (b i) (x i) (habove i)).symm⟩
+    · rintro ⟨i, rfl⟩
+      exact ⟨⟨i, x i⟩, ⟨i, rfl⟩,
+        S.forest.tagged_ancestor_eq_of_le i hm (b i) (x i) (habove i)⟩
   have hh := ((S.interval_split (Nat.zero_le m) hm _).mp ha).1
   exact (congrArg (S.BoringInterval 0) he).mp hh
 

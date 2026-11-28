@@ -202,3 +202,8 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.System.boundary_protected
 #print axioms AxiomatizedMilliken.LocalSection.graft_decides
 #print axioms AxiomatizedMilliken.LocalSection.local_decision
+#print axioms AxiomatizedMilliken.Refinement.compose_protects
+#print axioms AxiomatizedMilliken.Refinement.exists_boundary_rep
+#print axioms AxiomatizedMilliken.Refinement.boundary_rep_ancestor
+#print axioms AxiomatizedMilliken.Refinement.decision_transport
+#print axioms AxiomatizedMilliken.Refinement.decide_boundary
