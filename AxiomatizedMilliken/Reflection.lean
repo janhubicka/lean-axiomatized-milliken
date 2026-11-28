@@ -49,7 +49,9 @@ theorem pulledRows_frontier (k : ℕ) :
     change nodeValue R i x.val ∈ (Q.strong i).carrier at hx
     have hv : nodeValue R i x.val = z.val :=
       (nodeValue_decode R i x).trans (congrArg (fun u => u.val) hd)
-    exact hv ▸ hx
+    change z.val ∈ (Q.strong i).carrier
+    rw [← hv]
+    exact hx
   · intro hz
     let x := encode R i z (h.2 i hz)
     have hd : decode R i x = z := decode_encode R i z (h.2 i hz)
@@ -57,7 +59,8 @@ theorem pulledRows_frontier (k : ℕ) :
       (nodeValue_decode R i x).trans (congrArg (fun u => u.val) hd)
     refine ⟨⟨i,x⟩,?_,?_⟩
     · change nodeValue R i x.val ∈ (Q.strong i).carrier
-      exact hv.symm ▸ hz
+      rw [hv]
+      exact hz
     · exact congrArg (fun u : AtLevel (S.forest.tree i) _ => (⟨i,u⟩ : S.forest.Node _)) hd
 
 def pull : (system R).SafeStrong where
@@ -93,7 +96,10 @@ theorem compose_pull_carrier (i : Fin d) :
     exact hx
   · intro hz
     obtain ⟨x,hx⟩ := exists_nodeValue R i z (h.2 i hz)
-    exact ⟨x,hx.symm ▸ hz,hx⟩
+    refine ⟨x,?_,hx⟩
+    change nodeValue R i x ∈ (Q.strong i).carrier
+    rw [hx]
+    exact hz
 
 theorem compose_pull_levels :
     (compose R (pull R Q h)).levels = Q.levels :=

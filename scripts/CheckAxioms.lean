@@ -281,8 +281,12 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.SingleTree.fixedStemMilliken
 #print axioms AxiomatizedMilliken.SingleTree.milliken
 #print axioms AxiomatizedMilliken.SingleTree.relativeMilliken
-#print axioms AxiomatizedMilliken.Shape.next_bijective
-#print axioms AxiomatizedMilliken.Shape.levelEquiv_next
-#print axioms AxiomatizedMilliken.Shape.ambientParam_injective
-#print axioms AxiomatizedMilliken.Shape.ambientParam_range
-#print axioms AxiomatizedMilliken.Shape.ambientParam_prefix
+#print axioms AxiomatizedMilliken.Shape.Labelling.next_bijective
+#print axioms AxiomatizedMilliken.Shape.Labelling.levelEquiv_next
+#print axioms AxiomatizedMilliken.Shape.Labelling.ambientParam_injective
+#print axioms AxiomatizedMilliken.Shape.Labelling.ambientParam_range
+#print axioms AxiomatizedMilliken.Shape.Labelling.ambientParam_prefix
+
+#print axioms AxiomatizedMilliken.Shape.Labelling.levelEquiv_trans
+#print axioms AxiomatizedMilliken.Shape.Labelling.levelEquiv_self
+#print axioms AxiomatizedMilliken.Shape.Labelling.ambientParam_identity

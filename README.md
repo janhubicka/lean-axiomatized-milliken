@@ -21,5 +21,7 @@ The project-owned formalization and scripts are under Apache-2.0. Initial formal
 See [the stable checklist](docs/validation-tracks.json) and the
 [work plan](docs/VALIDATION.md). Exact-head CI publishes track-status.json
 with separate implementation and validation counts. The ordinary HL
-bridge, stabilization, response-map induction and final Milliken theorem
-remain open until their named proof endpoints are present and checked.
+bridge, stabilization, response-map induction and unconditional dense
+matrix theorem passed the partial exact-head audit at `651925df`.
+The final finite Milliken endpoints have proposed proof source but are
+not yet validated; the shape monoid and Ellentuck remain incomplete.

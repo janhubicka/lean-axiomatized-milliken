@@ -71,9 +71,8 @@ theorem rawTuple_mem {h : ℕ} (x : (system S W).forest.Tuple h) (b : Base S W) 
     change ((enumeration S W) ((enumeration S W).symm b)).val = b.val
     exact congrArg Subtype.val ((enumeration S W).apply_symm_apply b)
   have hby : b.val ≤ y.val.val := by
-    have hh := y.property
-    rw [hb] at hh
-    exact hh
+    have hh : (roots S W i).2.val ≤ y.val.val := y.property
+    exact (congrArg (fun a : T S => a ≤ y.val.val) hb).mp hh
   have hblev : (T S).level b.val = height S W :=
     b.property.2.trans (by simpa only [Nat.add_zero] using completed_height S W 0)
   have hbl : FiniteCompletion.last W ≤ (T S).level b.val := by

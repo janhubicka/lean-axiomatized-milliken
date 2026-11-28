@@ -25,6 +25,8 @@ namespace Shape
 structure Labelling (U : AmbientTree) (α : Type) where
   child : ∀ x : U, α ≃ ChildIndex U x
 
+namespace Labelling
+
 variable {U : AmbientTree} {α : Type} (L : Labelling U α)
 
 def childValue (x : U) (a : α) : U := (L.child x a).val
@@ -138,9 +140,36 @@ theorem levelEquiv_next (R Q : StrongSubtree U) (n : ℕ)
   rw [(L.nextEquiv R n).symm_apply_apply]
   rfl
 
+/-- The canonical identification depends only on the two endpoint
+frontiers, not on the intermediate parametrization. -/
+theorem levelEquiv_trans (R Q P : StrongSubtree U) (n : ℕ) :
+    ∀ x : Frontier R n,
+      L.levelEquiv Q P n (L.levelEquiv R Q n x) =
+        L.levelEquiv R P n x := by
+  induction n with
+  | zero =>
+      intro x
+      rfl
+  | succ n ih =>
+      intro x
+      obtain ⟨⟨y,a⟩,he⟩ := (L.next_bijective R n).2 x
+      change L.next R n y a = x at he
+      subst x
+      rw [L.levelEquiv_next R Q, L.levelEquiv_next Q P,
+        L.levelEquiv_next R P, ih y]
+
+theorem levelEquiv_self (R : StrongSubtree U) (n : ℕ) (x : Frontier R n) :
+    L.levelEquiv R R n x = x :=
+  (L.levelEquiv R R n).injective (L.levelEquiv_trans R R R n x)
+
 def ambientParam (R : StrongSubtree U) (x : U) : U :=
   (L.levelEquiv (identityStrongSubtree U) R (U.level x)
     ⟨x,Set.mem_univ _,rfl⟩).val
+
+theorem ambientParam_identity (x : U) :
+    L.ambientParam (identityStrongSubtree U) x = x := by
+  unfold ambientParam
+  rw [L.levelEquiv_self]
 
 theorem ambientParam_level (R : StrongSubtree U) (x : U) :
     U.level (L.ambientParam R x) = R.levels (U.level x) :=
@@ -202,6 +231,7 @@ theorem ambientParam_prefix (R : StrongSubtree U) (k : ℕ) :
       exact x.property.2.trans_lt hn
     · exact congrArg Subtype.val ((L.levelEquiv (identityStrongSubtree U) R n).apply_symm_apply w)
 
+end Labelling
 end Shape
 end
 end AxiomatizedMilliken

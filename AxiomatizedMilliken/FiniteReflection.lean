@@ -123,7 +123,9 @@ theorem preimage_levelCarrier (C : Set (SingleTree.T S))
   · rintro ⟨_,⟨x,hx,rfl⟩,rfl⟩
     refine ⟨decode R 0 x,?_,rfl⟩
     change nodeValue R 0 x.val ∈ C at hx
-    exact (nodeValue_decode R 0 x) ▸ hx
+    change (decode R 0 x).val ∈ C
+    rw [← nodeValue_decode R 0 x]
+    exact hx
   · rintro ⟨z,hz,rfl⟩
     let x := encode R 0 z (hc hz)
     have he : decode R 0 x = z := decode_encode R 0 z (hc hz)
@@ -131,7 +133,8 @@ theorem preimage_levelCarrier (C : Set (SingleTree.T S))
       (nodeValue_decode R 0 x).trans (congrArg (fun a : AtLevel (SingleTree.T S) (R.levels j) => a.val) he)
     refine ⟨⟨0,x⟩,⟨x,?_,rfl⟩,?_⟩
     · change nodeValue R 0 x.val ∈ C
-      exact hval.symm ▸ hz
+      rw [hval]
+      exact hz
     · exact congrArg (fun a : AtLevel (SingleTree.T S) (R.levels j) =>
         (⟨0,a⟩ : S.forest.Node (R.levels j))) he
 
@@ -240,7 +243,10 @@ theorem push_pullApprox {k : ℕ} (a : FiniteBoringApprox S k)
     exact hx
   · intro hz
     obtain ⟨x,hx⟩ := Refinement.exists_nodeValue R 0 z (ha hz)
-    exact ⟨x,hx.symm ▸ hz,hx⟩
+    refine ⟨x,?_,hx⟩
+    change Refinement.nodeValue R 0 x ∈ a.val.carrier
+    rw [hx]
+    exact hz
 
 theorem pull_pushApprox {k : ℕ} (b : FiniteBoringApprox (Refinement.system R) k) :
     pullApprox R (pushApprox R b) (pushApprox_contained R b) = b := by

@@ -169,7 +169,7 @@ theorem exists_retained_cell (R : (system S W).SafeStrong)
     ⟨hmem.1,n+1,Nat.lt_succ_self _,hmem.2⟩
   have hQ : (Cone.decode S.forest (roots S W i) x).val.val ∈ (Q.strong 0).carrier := by
     have hval := encodeExtension_decode S W G hs hh i
-    exact hval.symm ▸ hsub hmem'
+    exact (congrArg (fun v : T S => v ∈ (Q.strong 0).carrier) hval).mpr (hsub hmem')
   exact (Cone.graft_agrees S (roots S W) R (Nat.succ_pos _)
     (roots_injective S W) i k x).mp hQ
 
