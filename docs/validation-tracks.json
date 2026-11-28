@@ -298,7 +298,10 @@
         "ResponseTower",
         "Spectator",
         "SectionGeometry",
-        "SectionPath"
+        "SectionPath",
+        "Synchronization",
+        "SectionRepresentations",
+        "SectionMatrix"
       ],
       "items": [
         {
@@ -360,9 +363,13 @@
         {
           "id": "E06",
           "title": "Simultaneous full-family lift for one spectator",
-          "status": "open",
-          "module": null,
-          "declarations": []
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.SectionMatrix",
+          "declarations": [
+            "AxiomatizedMilliken.Section.makeRepresentation",
+            "AxiomatizedMilliken.Section.DemandRepresentation.cell_admissible",
+            "AxiomatizedMilliken.Section.protectedSections_of_reducedDense"
+          ]
         },
         {
           "id": "E07",

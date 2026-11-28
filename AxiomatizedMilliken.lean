@@ -30,3 +30,5 @@ import AxiomatizedMilliken.FullSchedule
 import AxiomatizedMilliken.ConeGraft
 import AxiomatizedMilliken.SectionPath
 import AxiomatizedMilliken.Synchronization
+import AxiomatizedMilliken.SectionRepresentations
+import AxiomatizedMilliken.SectionMatrix

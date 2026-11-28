@@ -131,3 +131,10 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.System.protected_zeroStep
 #print axioms AxiomatizedMilliken.System.protect_finset
 #print axioms AxiomatizedMilliken.System.denseSome_of_protectedSections
+#print axioms AxiomatizedMilliken.Section.active_star_eq
+#print axioms AxiomatizedMilliken.Section.spectatorValue_injective
+#print axioms AxiomatizedMilliken.Section.controller_above
+#print axioms AxiomatizedMilliken.Section.makeRepresentation
+#print axioms AxiomatizedMilliken.Section.DemandRepresentation.cell_admissible
+#print axioms AxiomatizedMilliken.Section.protectedSections_of_reducedDense
+#print axioms AxiomatizedMilliken.Section.dense_of_stabilized
