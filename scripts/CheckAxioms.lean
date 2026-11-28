@@ -195,3 +195,10 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.LocalSection.rootLift_padded
 #print axioms AxiomatizedMilliken.LocalSection.gapLift_padded
 #print axioms AxiomatizedMilliken.LocalSection.graft_padded
+#print axioms AxiomatizedMilliken.System.decides_refines
+#print axioms AxiomatizedMilliken.System.decides_illegal
+#print axioms AxiomatizedMilliken.System.protects_trans
+#print axioms AxiomatizedMilliken.System.protects_sourceLevel
+#print axioms AxiomatizedMilliken.System.boundary_protected
+#print axioms AxiomatizedMilliken.LocalSection.graft_decides
+#print axioms AxiomatizedMilliken.LocalSection.local_decision
