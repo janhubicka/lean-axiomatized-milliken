@@ -297,7 +297,8 @@
         "ResponseTable",
         "ResponseTower",
         "Spectator",
-        "SectionGeometry"
+        "SectionGeometry",
+        "SectionPath"
       ],
       "items": [
         {
@@ -348,9 +349,13 @@
         {
           "id": "E05",
           "title": "Prescribed-path response and off-path legality",
-          "status": "open",
-          "module": null,
-          "declarations": []
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.SectionPath",
+          "declarations": [
+            "AxiomatizedMilliken.Section.row_hasPaths",
+            "AxiomatizedMilliken.Section.representRow_spec",
+            "AxiomatizedMilliken.Section.exists_admissible_representation"
+          ]
         },
         {
           "id": "E06",

@@ -201,13 +201,33 @@ theorem evalNode_zero {n : ℕ} (v : Controller S star (n + 1))
   rw [he]
   exact S.zeroStep_ignored i _
 
+/-- Package the spectator identification with its ancestor law,
+rather than repeatedly rewrite dependent coordinate types. -/
+structure ControllerIso (Q : Row S star star) where
+  equiv : ∀ n, AtLevel Q.tree n ≃ Controller S star n
+  ancestor : ∀ {m n : ℕ} (h : m ≤ n) (x : AtLevel Q.tree n),
+    equiv m (AtLevel.ancestor Q.tree h x) =
+      AtLevel.ancestor (S.spectatorTree star) h (equiv n x)
+
+def controllerIso : ControllerIso S star (row S star star) := by
+  rw [row_star]
+  exact { equiv := fun n => Equiv.refl _
+          ancestor := by intros; rfl }
+
+def controllerEquiv (n : ℕ) :
+    AtLevel ((forest S star).tree star) n ≃ Controller S star n :=
+  (controllerIso S star).equiv n
+
+theorem controllerEquiv_ancestor {m n : ℕ} (h : m ≤ n)
+    (x : AtLevel ((forest S star).tree star) n) :
+    controllerEquiv S star m (AtLevel.ancestor ((forest S star).tree star) h x) =
+      AtLevel.ancestor (S.spectatorTree star) h (controllerEquiv S star n x) :=
+  (controllerIso S star).ancestor h x
+
 /-- The actual controller argument of a reduced tuple. -/
 def chosenController {n : ℕ} (x : (forest S star).Tuple n) :
-    Controller S star n := by
-  have y := x star
-  change AtLevel (row S star star).tree n at y
-  rw [row_star] at y
-  exact y
+    Controller S star n :=
+  controllerEquiv S star n (x star)
 
 theorem eval_tupleSet {n : ℕ} (v : Controller S star n)
     (x : (forest S star).Tuple n) :

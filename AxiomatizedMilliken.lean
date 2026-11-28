@@ -28,3 +28,4 @@ import AxiomatizedMilliken.EndpointLift
 import AxiomatizedMilliken.ConeFrontier
 import AxiomatizedMilliken.FullSchedule
 import AxiomatizedMilliken.ConeGraft
+import AxiomatizedMilliken.SectionPath

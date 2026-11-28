@@ -122,3 +122,7 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Cone.graftLift
 #print axioms AxiomatizedMilliken.Cone.graft
 #print axioms AxiomatizedMilliken.Cone.graft_protected
+#print axioms AxiomatizedMilliken.Section.controllerEquiv_ancestor
+#print axioms AxiomatizedMilliken.Section.row_hasPaths
+#print axioms AxiomatizedMilliken.Section.representRow_spec
+#print axioms AxiomatizedMilliken.Section.exists_admissible_representation
