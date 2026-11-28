@@ -15,7 +15,7 @@ open Milliken Milliken.GeneralTree
 namespace System
 variable {d : ℕ} (S : System d)
 
-def identitySafeStrong : S.SafeStrong where
+noncomputable def identitySafeStrong : S.SafeStrong where
   levels := fun n => n
   strict := strictMono_id
   strong := fun i => identityStrongSubtree (S.forest.tree i)
@@ -40,7 +40,8 @@ theorem denseAt_down {q r n n' H : ℕ}
   let Z := S.zeroLift hnn' (S.coneDemands eta n)
   have hmem : ∀ i x, Z.map i x ∈ S.coneDemands eta n' i := by
     intro i x
-    exact x.property.trans (Z.extends_node i x)
+    change (eta i).val ≤ (Z.map i x).val
+    exact (show (eta i).val ≤ x.val.val from x.property).trans (Z.extends_node i x)
   let C := Z.comp L hnn' hn'H hmem
   refine ⟨C, ?_⟩
   intro x hx
