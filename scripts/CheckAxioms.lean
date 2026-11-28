@@ -213,3 +213,9 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.System.exists_stabilized_refinement
 #print axioms AxiomatizedMilliken.stabilizationStep
 #print axioms AxiomatizedMilliken.denseMatrix
+#print axioms AxiomatizedMilliken.FiniteCompletion.extend
+#print axioms AxiomatizedMilliken.FiniteCompletion.extend_initialPart
+#print axioms AxiomatizedMilliken.FiniteCompletion.extend_at_old_level
+#print axioms AxiomatizedMilliken.SingleTree.ofSafe
+#print axioms AxiomatizedMilliken.SingleTree.ofSafe_carrier
+#print axioms AxiomatizedMilliken.SingleTree.exists_safe_realization

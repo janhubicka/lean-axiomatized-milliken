@@ -415,9 +415,13 @@
         {
           "id": "F01",
           "title": "All intrinsic finite subtrees realized by safe points",
-          "status": "open",
-          "module": null,
-          "declarations": []
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.FiniteCompletion",
+          "declarations": [
+            "AxiomatizedMilliken.FiniteCompletion.extend_initialPart",
+            "AxiomatizedMilliken.SingleTree.ofSafe_carrier",
+            "AxiomatizedMilliken.SingleTree.exists_safe_realization"
+          ]
         },
         {
           "id": "F02",

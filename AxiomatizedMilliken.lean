@@ -44,3 +44,4 @@ import AxiomatizedMilliken.GraftPadding
 import AxiomatizedMilliken.StabilizationDecisions
 import AxiomatizedMilliken.StabilizationTransport
 import AxiomatizedMilliken.StabilizationFusion
+import AxiomatizedMilliken.FiniteCompletion
