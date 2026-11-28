@@ -8,7 +8,7 @@ The first target is the main finite-colouring theorem, including unbounded finit
 - `Tree.lean`: rank-indexed nodes and ancestors, using mathlib's RootedTree through lean-milliken's thin AmbientTree wrapper.
 - `Interval.lean`: boring blocks, full-frontier lifts and admissibility reflection.
 - `Statements.lean`: dense-matrix and intrinsic finite Milliken target properties. These are **definitions, not proved theorems**.
-- `Ellentuck/Restriction.lean`: general A.1 restriction construction for the eventual topological theorem.
+- `Ellentuck/Restriction.lean` and `Ellentuck/Space.lean`: restriction, finitization and closedness of the boring space.
 
 See [validation plan](docs/VALIDATION.md) for remaining proof obligations and dependency choices.
 
@@ -20,10 +20,6 @@ The project-owned formalization and scripts are under Apache-2.0. Initial formal
 
 See [the stable checklist](docs/validation-tracks.json) and the
 [work plan](docs/VALIDATION.md). Exact-head CI publishes track-status.json
-with separate implementation and validation counts. The ordinary HL
-bridge, stabilization, response-map induction and unconditional dense
-matrix theorem passed the partial exact-head audit at `651925df`.
-The final finite Milliken endpoints have proposed proof source but are
-not yet validated; the shape monoid and Ellentuck remain incomplete.
+with separate implementation and validation counts. The latest completed audit recorded here, [46186262273](https://github.com/janhubicka/lean-axiomatized-milliken/actions/runs/46186262273) at `339373b`, validates 36/37 main and 40/43 total obligations (93.0%), including direct absolute and relative Milliken and boring-space A.3(1). The remaining F06, G05 and G06 await successful exact-head checks. All have proposed proof source. Full release verification has not yet passed. Aged/replay applications and individual example certificates are outside the 43-item denominator.
 
 The finite-height theorem has a direct height-fusion proof and a proposed independent route through the imported abstract Ellentuck/finite-approximation-colouring theorem. Both use the shared relative one-step interfaces; the topological proof does not depend on the direct height induction.

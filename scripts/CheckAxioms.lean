@@ -344,3 +344,10 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Shape.safeMaps_relativelyClosed
 
 #print axioms AxiomatizedMilliken.Ellentuck.fixedStemMilliken_of_ellentuck
+
+#print axioms AxiomatizedMilliken.Shape.compositionClosed_of_preserves
+#print axioms AxiomatizedMilliken.Shape.compositionClosed_of_twoSided
+#print axioms AxiomatizedMilliken.Shape.closedShapeMonoid
+#print axioms AxiomatizedMilliken.Shape.composeApprox_of_closed_eq
+#print axioms AxiomatizedMilliken.Shape.shapeRamsey_of_compClosed
+#print axioms AxiomatizedMilliken.Shape.shapeRamsey_of_twoSided

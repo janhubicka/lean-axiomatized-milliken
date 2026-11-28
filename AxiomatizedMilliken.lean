@@ -76,3 +76,5 @@ import AxiomatizedMilliken.ShapeSafety
 import AxiomatizedMilliken.ShapeMonoid
 
 import AxiomatizedMilliken.Ellentuck.FiniteColouring
+
+import AxiomatizedMilliken.ShapeClosure
