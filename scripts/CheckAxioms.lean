@@ -300,3 +300,15 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Ellentuck.boringClosed
 #print axioms AxiomatizedMilliken.Ellentuck.boringTychonoffClosed
 #print axioms AxiomatizedMilliken.Ellentuck.boringEllentuck_of_instance
+
+#print axioms AxiomatizedMilliken.Ellentuck.toFiniteBoring_approx
+#print axioms AxiomatizedMilliken.Ellentuck.fromFiniteBoring_ofSafe
+#print axioms AxiomatizedMilliken.Ellentuck.extension_of_containment
+#print axioms AxiomatizedMilliken.Ellentuck.ordinaryDepth
+#print axioms AxiomatizedMilliken.Ellentuck.depth_containment
+#print axioms AxiomatizedMilliken.Ellentuck.boringAmalgamation_nonempty
+#print axioms AxiomatizedMilliken.Ellentuck.boringDepth_zero
+#print axioms AxiomatizedMilliken.Ellentuck.boringDepth_succ
+#print axioms AxiomatizedMilliken.Ellentuck.binaryColour_homogeneous
+#print axioms AxiomatizedMilliken.Ellentuck.boringPigeonhole
+#print axioms AxiomatizedMilliken.Ellentuck.boringEllentuck_of_amalgamation

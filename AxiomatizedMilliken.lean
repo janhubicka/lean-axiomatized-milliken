@@ -61,3 +61,6 @@ import AxiomatizedMilliken.MillikenMain
 import AxiomatizedMilliken.ShapeGeometry
 
 import AxiomatizedMilliken.Ellentuck.Space
+
+import AxiomatizedMilliken.Ellentuck.Extension
+import AxiomatizedMilliken.Ellentuck.Pigeonhole

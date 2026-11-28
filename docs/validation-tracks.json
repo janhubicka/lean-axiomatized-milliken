@@ -535,9 +535,13 @@
         {
           "id": "G04",
           "title": "A.3(1) protected extension",
-          "status": "open",
-          "module": null,
-          "declarations": []
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Ellentuck.Extension",
+          "declarations": [
+            "AxiomatizedMilliken.Ellentuck.extension_of_containment",
+            "AxiomatizedMilliken.Ellentuck.boringAmalgamation_nonempty",
+            "AxiomatizedMilliken.Ellentuck.boringDepth_succ"
+          ]
         },
         {
           "id": "G05",
