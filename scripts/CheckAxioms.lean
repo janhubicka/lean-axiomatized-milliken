@@ -189,3 +189,9 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Refinement.composed_node_exists
 #print axioms AxiomatizedMilliken.Refinement.compose_padded
 #print axioms AxiomatizedMilliken.System.ProtectedSequence.limit_padded
+#print axioms AxiomatizedMilliken.System.fullEndpointLift_padded
+#print axioms AxiomatizedMilliken.System.fullSchedule_padded
+#print axioms AxiomatizedMilliken.Cone.graft_padded_of_lifts
+#print axioms AxiomatizedMilliken.LocalSection.rootLift_padded
+#print axioms AxiomatizedMilliken.LocalSection.gapLift_padded
+#print axioms AxiomatizedMilliken.LocalSection.graft_padded

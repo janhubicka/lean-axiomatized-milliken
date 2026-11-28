@@ -185,3 +185,5 @@ Run 46174948626 at 8b1bf5e compiled FullSchedule, ConeFrontier, ConeGraft, Endpo
 ## Padding through composition and fusion
 
 PaddingTransport.lean proves the geometric transport of literal zero paths through cone decoding and through zero-padded intrinsic refinements. It gives composition of padded safe families and preservation of padding by the protected fusion limit, using the actual selected frontier at a finite stage for each gap. This is distinct from mere boringness: the spectator must follow the specified literal zero path, not just an allowed skipped interval. The new endpoints await CI; D02 and D06 are still open as complete obligations.
+
+GraftPadding.lean establishes literal spectator padding of the full graft. If all selected endpoints in a row are zero extensions of their mandatory ancestors, the completed endpoint lift is zero throughout that row, including on unused demands. Cone.decode_zeroTo transfers local padding to the old row. The full-schedule criterion and base/tail map equalities then give LocalSection.graft_padded. This closes the intended padding-preservation interface for the local Ramsey step, with all sources awaiting CI.
