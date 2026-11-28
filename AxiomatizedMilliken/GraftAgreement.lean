@@ -63,9 +63,27 @@ theorem graftLift_tail_val (k : ℕ) (i : Fin d)
           (graftLevels_after S roots R k)) x, Set.mem_univ _⟩).val := by
   have hn : ¬ m + k + 1 < m := by omega
   have hn' : ¬ m + k < m := by omega
-  unfold graftLift
-  simp only [dif_neg hn, dif_neg hn', Nat.add_sub_cancel_left]
-  apply castFullLift_map_val
+  have he : m + k - m = k := by omega
+  have hcast : graftLevels S roots R (m + k) + 1 =
+      m + R.levels (m+k-m) + 1 := by
+    rw [graftLevels_after S roots R k, he]
+  have hcompare : ∀ (j : ℕ) (hj : j = k)
+      (e : graftLevels S roots R (m+k)+1 = m+R.levels j+1),
+      ((gapLift S roots R j).map i
+        ⟨AtLevel.castHeight e x, Set.mem_univ _⟩).val =
+      ((gapLift S roots R k).map i
+        ⟨AtLevel.castHeight (congrArg (fun n : ℕ => n+1)
+          (graftLevels_after S roots R k)) x, Set.mem_univ _⟩).val := by
+    intro j hj e
+    subst j
+    rfl
+  calc
+    _ = ((gapLift S roots R (m+k-m)).map i
+          ⟨AtLevel.castHeight hcast x, Set.mem_univ _⟩).val := by
+      unfold graftLift
+      simp only [dif_neg hn, dif_neg hn']
+      apply castFullLift_map_val
+    _ = _ := hcompare _ he hcast
 
 /-- At the first cone height membership in the graft is precisely
 the value chosen by the root lift at the old base ancestor.
@@ -92,12 +110,13 @@ theorem graft_base_mem_iff (hm : 0 < m) (i : Fin d)
     (Nat.succ_le_of_lt (A.strict (Nat.lt_succ_self k))) z'
   have hp : p.val ∈ (A.strong i).carrier :=
     A.full_prefix m (fun j hj => graftLevels_before S roots R hj)
-      k hk p.val (p.property.trans hlev)
+      k hk i p.val (p.property.trans hlev)
   have hu : AtLevel.castHeight hbase u =
       AtLevel.ancestor (S.forest.tree i) (show m ≤ m + R.levels 0 by omega) z := by
     symm
     apply AtLevel.ancestor_eq_of_le
-    exact AtLevel.ancestor_le _ _ z'
+    exact AtLevel.ancestor_le (S.forest.tree i)
+      (Nat.succ_le_of_lt (A.strict (Nat.lt_succ_self k))) z'
   have hmap : ((A.lift k).map i ⟨u, Set.mem_univ _⟩).val =
       ((rootLift S roots R).map i ⟨AtLevel.ancestor (S.forest.tree i)
         (show m ≤ m + R.levels 0 by omega) z, Set.mem_univ _⟩).val := by
@@ -143,11 +162,12 @@ theorem graft_tail_mem_iff (hm : 0 < m) (i : Fin d) (k : ℕ)
   have heP : AtLevel.castHeight hp p = p' := by
     symm
     apply AtLevel.ancestor_eq_of_le
-    exact AtLevel.ancestor_le _ _ z'
+    exact AtLevel.ancestor_le (S.forest.tree i) (A.strict.monotone (Nat.le_succ j)) z'
   have heU : AtLevel.castHeight (congrArg (fun n : ℕ => n + 1) hp) u = u' := by
     symm
     apply AtLevel.ancestor_eq_of_le
-    exact AtLevel.ancestor_le _ _ z'
+    exact AtLevel.ancestor_le (S.forest.tree i)
+      (Nat.succ_le_of_lt (A.strict (Nat.lt_succ_self j))) z'
   have hmap : ((A.lift j).map i ⟨u, Set.mem_univ _⟩).val =
       ((gapLift S roots R k).map i ⟨u', Set.mem_univ _⟩).val := by
     calc

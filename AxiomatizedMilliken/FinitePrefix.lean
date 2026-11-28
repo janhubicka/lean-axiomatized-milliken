@@ -122,37 +122,24 @@ theorem safePrefix_congr {R Q : StrongSubtree (T S)} {k : ℕ}
 
 theorem safePrefix_of_safe (R : S.SafeStrong) (k : ℕ) :
     SafePrefix S (R.strong 0) k := by
+  have hfront (h : ℕ) : S.selectedNodes R.strong h =
+      levelCarrier S (R.strong 0).carrier h := by
+    ext z
+    rcases z with ⟨i,x⟩
+    have hi : i = 0 := Subsingleton.elim _ _
+    subst i
+    constructor
+    · intro hx
+      exact ⟨x, hx, rfl⟩
+    · rintro ⟨y, hy, he⟩
+      exact (eq_of_heq (Sigma.mk.inj he).2 : y = x) ▸ hy
   constructor
   · intro _
-    have h := R.root_boring
-    change S.BoringInterval 0 (S.selectedNodes R.strong (R.levels 0)) at h
-    have he : S.selectedNodes R.strong (R.levels 0) =
-        levelCarrier S (R.strong 0).carrier (R.levels 0) := by
-      ext z
-      rcases z with ⟨i,x⟩
-      have hi : i = 0 := Subsingleton.elim _ _
-      subst i
-      constructor
-      · intro hx
-        exact ⟨x, hx, rfl⟩
-      · rintro ⟨y, hy, he⟩
-        exact (eq_of_heq (Sigma.mk.inj he).2 : y = x) ▸ hy
-    rw [he] at h
+    have h := (congrArg (S.BoringInterval 0) (hfront (R.levels 0))).mp R.root_boring
     simpa only [R.synchronized 0] using h
   · intro j hj
-    have h := R.gaps_boring j
-    have he : S.selectedNodes R.strong (R.levels (j+1)) =
-        levelCarrier S (R.strong 0).carrier (R.levels (j+1)) := by
-      ext z
-      rcases z with ⟨i,x⟩
-      have hi : i = 0 := Subsingleton.elim _ _
-      subst i
-      constructor
-      · intro hx
-        exact ⟨x, hx, rfl⟩
-      · rintro ⟨y, hy, he⟩
-        exact (eq_of_heq (Sigma.mk.inj he).2 : y = x) ▸ hy
-    rw [he] at h
+    have h := (congrArg (S.BoringInterval (R.levels j+1)) (hfront (R.levels (j+1)))).mp
+      (R.gaps_boring j)
     simpa only [R.synchronized 0] using h
 
 /-- Safety of the intrinsic finite approximation of an ordinary

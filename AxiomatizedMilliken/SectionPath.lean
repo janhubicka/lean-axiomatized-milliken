@@ -19,6 +19,7 @@ variable {d : ℕ} (S : System d) (star : Fin d)
 
 namespace Row
 
+variable {S star}
 variable {i : Fin d} (Q : Row S star i)
 
 def Prescribed {r n : ℕ} (hr : r ≤ n) (a : AtLevel Q.tree r)

@@ -64,7 +64,8 @@ theorem sectionTuple_other {n : ℕ} (x : (coneSystem S u).forest.Tuple n)
     (i : Fin d) (hi : i ≠ star) :
     sectionTuple S star u x i =
       (Cone.decode S.forest (roots S u i) (x i)).val := by
-  simp [sectionTuple, hi]
+  unfold sectionTuple
+  exact if_neg hi
 
 theorem sectionTuple_congr {n : ℕ} (x y : (coneSystem S u).forest.Tuple n)
     (he : ∀ i, i ≠ star → x i = y i) :
@@ -189,6 +190,7 @@ theorem homogeneous_local {q : ℕ} (colour : S.LevelTuple → Fin (q + 1))
   have hys : y star = ws := by
     dsimp [y]
     simp only [dif_pos rfl]
+    rfl
   have hyo (i : Fin d) (hi : i ≠ star) : y i = x i := by
     dsimp [y]
     exact dif_neg hi
