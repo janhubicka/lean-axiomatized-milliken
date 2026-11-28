@@ -22,3 +22,5 @@ import AxiomatizedMilliken.Aged.ZeroRays
 import AxiomatizedMilliken.Aged.FreeAmalgamation
 
 import AxiomatizedMilliken.Aged.ImmediateSuccessor
+
+import AxiomatizedMilliken.Aged.AgeCertificate

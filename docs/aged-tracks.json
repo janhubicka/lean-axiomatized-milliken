@@ -86,10 +86,21 @@
       "items": [
         {
           "id": "A301",
-          "title": "P1–P4 for labelled ages, including irreducible witness zero completion",
-          "status": "open",
-          "module": null,
-          "declarations": []
+          "title": "P1–P4 for labelled ages on the actual word tree, with free-amalgamation zero completion",
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Aged.AgeCertificate",
+          "declarations": [
+            "AxiomatizedMilliken.Aged.Model.prefixEmbedding",
+            "AxiomatizedMilliken.Aged.GoodPresentation.profile_natural",
+            "AxiomatizedMilliken.Aged.GoodPresentation.profile_mono",
+            "AxiomatizedMilliken.Aged.GoodPresentation.profile_empty_constant",
+            "AxiomatizedMilliken.Aged.GoodPresentation.profile_zero_complete",
+            "AxiomatizedMilliken.Aged.GoodPresentation.certificate",
+            "AxiomatizedMilliken.Aged.GoodPresentation.interval_iff_age",
+            "AxiomatizedMilliken.Aged.GoodPresentation.extension_iff_age",
+            "AxiomatizedMilliken.Aged.age_eq_iff",
+            "AxiomatizedMilliken.Aged.age_zero_completion"
+          ]
         },
         {
           "id": "A302",

@@ -466,3 +466,14 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Aged.move_vertex_good_iff
 #print axioms AxiomatizedMilliken.Aged.successorMap_injective
 #print axioms AxiomatizedMilliken.Aged.successor_age
+
+#print axioms AxiomatizedMilliken.Aged.Model.prefixEmbedding
+#print axioms AxiomatizedMilliken.Aged.GoodPresentation.profile_natural
+#print axioms AxiomatizedMilliken.Aged.GoodPresentation.profile_mono
+#print axioms AxiomatizedMilliken.Aged.GoodPresentation.profile_empty_constant
+#print axioms AxiomatizedMilliken.Aged.GoodPresentation.profile_zero_complete
+#print axioms AxiomatizedMilliken.Aged.GoodPresentation.certificate
+#print axioms AxiomatizedMilliken.Aged.GoodPresentation.interval_iff_age
+#print axioms AxiomatizedMilliken.Aged.GoodPresentation.extension_iff_age
+#print axioms AxiomatizedMilliken.Aged.GoodPresentation.zero_extension_age
+#print axioms AxiomatizedMilliken.Aged.GoodPresentation.cone_admissible_iff_age
