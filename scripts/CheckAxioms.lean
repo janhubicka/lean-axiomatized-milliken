@@ -159,3 +159,11 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Refinement.compose
 #print axioms AxiomatizedMilliken.Refinement.compose_refines
 #print axioms AxiomatizedMilliken.Refinement.compose_frontier
+#print axioms AxiomatizedMilliken.Cone.castFullLift_map_val
+#print axioms AxiomatizedMilliken.Cone.graftLift_base_val
+#print axioms AxiomatizedMilliken.Cone.graftLift_tail_val
+#print axioms AxiomatizedMilliken.Cone.graft_base_mem_iff
+#print axioms AxiomatizedMilliken.Cone.graft_tail_mem_iff
+#print axioms AxiomatizedMilliken.Cone.graft_agrees
+#print axioms AxiomatizedMilliken.Cone.gapLift_unused_zero
+#print axioms AxiomatizedMilliken.Cone.rootLift_unused_zero

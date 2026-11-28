@@ -224,7 +224,9 @@
         "StrongFromDensity",
         "Stabilization",
         "IntrinsicGeometry",
-        "SafeFusion"
+        "SafeFusion",
+        "RefinementComposition",
+        "GraftAgreement"
       ],
       "items": [
         {
@@ -248,9 +250,14 @@
         {
           "id": "D03",
           "title": "Joint cone localization with zero completion",
-          "status": "open",
-          "module": null,
-          "declarations": []
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.GraftAgreement",
+          "declarations": [
+            "AxiomatizedMilliken.Cone.graft_protected",
+            "AxiomatizedMilliken.Cone.graft_agrees",
+            "AxiomatizedMilliken.Cone.gapLift_unused_zero",
+            "AxiomatizedMilliken.Cone.rootLift_unused_zero"
+          ]
         },
         {
           "id": "D04",
