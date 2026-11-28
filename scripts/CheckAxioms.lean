@@ -427,3 +427,14 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Applications.ConstantColumns.root_obstruction
 #print axioms AxiomatizedMilliken.Applications.ConstantColumns.blocks_iff_local
 #print axioms AxiomatizedMilliken.Applications.ConstantColumns.closed
+
+#print axioms AxiomatizedMilliken.Aged.Synchronization.unbounded_colour
+#print axioms AxiomatizedMilliken.Aged.Synchronization.stages_nested
+#print axioms AxiomatizedMilliken.Aged.Synchronization.countable_agreement
+#print axioms AxiomatizedMilliken.Aged.Synchronization.keyed_agreement
+#print axioms AxiomatizedMilliken.Aged.Synchronization.totalize_of_valid
+#print axioms AxiomatizedMilliken.Aged.ZeroRays.ray_pad
+#print axioms AxiomatizedMilliken.Aged.ZeroRays.tupleRays_extend
+#print axioms AxiomatizedMilliken.Aged.ZeroRays.countable_tupleRays
+#print axioms AxiomatizedMilliken.Aged.ZeroRays.countable_admissible
+#print axioms AxiomatizedMilliken.Aged.ZeroRays.colour_extend

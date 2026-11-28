@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "definition": "Aged-embedding appendix only. Equal-weight theorem milestones, independent of the 43 core and 12 Section 5 obligations. Partial exact-head module builds plus transitive axiom checks certify implemented milestones; full release replay is a separate gate. A supplied left-dense structure is not a proof of existence.",
+  "tracks": [
+    {
+      "id": "A1",
+      "name": "Finite binary structures and free amalgamation",
+      "scope": "appendix",
+      "items": [
+        {
+          "id": "A101",
+          "title": "Normalized palettes, restrictions, embeddings and gluing",
+          "status": "open",
+          "module": null,
+          "declarations": []
+        },
+        {
+          "id": "A102",
+          "title": "Free-amalgamation / forbidden-irreducible equivalence",
+          "status": "open",
+          "module": null,
+          "declarations": []
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "name": "Left-dense coding presentations and age maps",
+      "scope": "appendix",
+      "items": [
+        {
+          "id": "A201",
+          "title": "Existence of left-dense enumerated Fraïssé limit",
+          "status": "open",
+          "module": null,
+          "declarations": []
+        },
+        {
+          "id": "A202",
+          "title": "Labelled age, aged embeddings and one-level extension criterion",
+          "status": "open",
+          "module": null,
+          "declarations": []
+        },
+        {
+          "id": "A203",
+          "title": "Immediate-successor age map (move one base vertex into test)",
+          "status": "open",
+          "module": null,
+          "declarations": []
+        },
+        {
+          "id": "A204",
+          "title": "Composition and pointwise fusion of aged embeddings",
+          "status": "open",
+          "module": null,
+          "declarations": []
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "name": "Age certificate and dense matrices",
+      "scope": "appendix",
+      "items": [
+        {
+          "id": "A301",
+          "title": "P1–P4 for labelled ages, including irreducible witness zero completion",
+          "status": "open",
+          "module": null,
+          "declarations": []
+        },
+        {
+          "id": "A302",
+          "title": "Zero extension and aged dense matrices on the actual cones",
+          "status": "open",
+          "module": null,
+          "declarations": []
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "name": "Coding synchronization",
+      "scope": "appendix",
+      "items": [
+        {
+          "id": "A401",
+          "title": "Countable keyed simultaneous colour stabilization",
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Aged.Synchronization",
+          "declarations": [
+            "AxiomatizedMilliken.Aged.Synchronization.unbounded_colour",
+            "AxiomatizedMilliken.Aged.Synchronization.stages_nested",
+            "AxiomatizedMilliken.Aged.Synchronization.countable_agreement",
+            "AxiomatizedMilliken.Aged.Synchronization.keyed_agreement",
+            "AxiomatizedMilliken.Aged.Synchronization.totalize_of_valid"
+          ]
+        },
+        {
+          "id": "A402",
+          "title": "Countable zero-ray tuple indices and invariance under padding",
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Aged.ZeroRays",
+          "declarations": [
+            "AxiomatizedMilliken.Aged.ZeroRays.ray_pad",
+            "AxiomatizedMilliken.Aged.ZeroRays.tupleRays_extend",
+            "AxiomatizedMilliken.Aged.ZeroRays.countable_tupleRays",
+            "AxiomatizedMilliken.Aged.ZeroRays.countable_admissible",
+            "AxiomatizedMilliken.Aged.ZeroRays.colour_extend"
+          ]
+        },
+        {
+          "id": "A403",
+          "title": "Coding-time unboundedness and synchronization for actual age-admissible tuples",
+          "status": "open",
+          "module": null,
+          "declarations": []
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "name": "Aged Ramsey theorems",
+      "scope": "appendix",
+      "items": [
+        {
+          "id": "A501",
+          "title": "Relative aged pigeonhole on one-level extensions",
+          "status": "open",
+          "module": null,
+          "declarations": []
+        },
+        {
+          "id": "A502",
+          "title": "Finite-height aged Milliken by fusion",
+          "status": "open",
+          "module": null,
+          "declarations": []
+        }
+      ]
+    }
+  ]
+}
