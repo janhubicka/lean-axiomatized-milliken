@@ -178,7 +178,7 @@ theorem push_empty_iff {K K' : Type} (θ : K' → K) (p : Pattern zero K') :
     exact hm
   · intro h
     rw [h]
-    exact Set.image_empty
+    exact Set.image_empty _
 
 theorem fits_pull_iff {K K' : Type} (θ : K' → K)
     (p : Pattern zero K') (c : Column (α := α) K) :

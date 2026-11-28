@@ -21,7 +21,7 @@ variable {α : Type} [Finite α] (zero : α)
 
 abbrev Word (n : ℕ) := Fin n → α
 
-def tower : LevelTower where
+abbrev tower : LevelTower where
   Level := Word (α := α)
   finite := fun _ => inferInstance
   root := Fin.elim0

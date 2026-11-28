@@ -78,7 +78,7 @@ theorem image_profile (R : (system zero).SafeStrong) {K : Type} [Finite K]
       have hsub : Set.range (tagFamily (forest zero) (σ := σ) F) ⊆
           (system zero).selectedNodes R.strong (R.levels 0) := by
         rw [ShapeProfile.tag_image (template zero) (certificate zero) (labelling zero) R f]
-        exact Shape.paramNode_selected (labelling zero) R _
+        exact Shape.paramNode_selected (S := system zero) (labelling zero) R _
       have hb := (system zero).interval_mono hsub R.root_boring
       have he := (Certificate.interval_iff_value (template zero) (certificate zero)
         (Nat.zero_le (R.levels 0)) (σ := σ) F).mp hb
@@ -99,7 +99,7 @@ theorem image_profile (R : (system zero).SafeStrong) {K : Type} [Finite K]
       have hsub : Set.range (tagFamily (forest zero) (σ := σ) F) ⊆
           (system zero).selectedNodes R.strong (R.levels (n+1)) := by
         rw [ShapeProfile.tag_image (template zero) (certificate zero) (labelling zero) R f]
-        exact Shape.paramNode_selected (labelling zero) R _
+        exact Shape.paramNode_selected (S := system zero) (labelling zero) R _
       have hb := (system zero).interval_mono hsub (R.gaps_boring n)
       have hpad := (Certificate.interval_iff_value (template zero) (certificate zero)
         hgap (σ := σ) F).mp hb
@@ -137,17 +137,17 @@ theorem passing_shape_compatibility :
 boringness rule, with the fixed-prefix finite Ramsey conclusion. -/
 def passingMonoid : Submonoid (Function.End (tree zero)) :=
   Shape.shapeMonoid (S := system zero) (labelling zero)
-    (Shape.preserves_of_twoSided (labelling zero) (passing_shape_compatibility zero))
+    (Shape.preserves_of_twoSided (S := system zero) (labelling zero) (passing_shape_compatibility zero))
 
 theorem passingRamsey (n k q : ℕ)
     (colour : Shape.Approx (S := system zero) (labelling zero) n k → Fin (q+1)) :
     ∃ (R : (system zero).SafeStrong)
-      (hR : Shape.Fixed (labelling zero) R n) (c : Fin (q+1)),
-      ∀ a : Shape.Approx (labelling zero) n k,
-        colour (Shape.composeApprox (labelling zero)
-          (Shape.preserves_of_twoSided (labelling zero) (passing_shape_compatibility zero))
+      (hR : Shape.Fixed (S := system zero) (labelling zero) R n) (c : Fin (q+1)),
+      ∀ a : Shape.Approx (S := system zero) (labelling zero) n k,
+        colour (Shape.composeApprox (S := system zero) (labelling zero)
+          (Shape.preserves_of_twoSided (S := system zero) (labelling zero) (passing_shape_compatibility zero))
           n k R hR a) = c :=
-  Shape.shapeRamsey_of_twoSided (labelling zero) (passing_shape_compatibility zero)
+  Shape.shapeRamsey_of_twoSided (S := system zero) (labelling zero) (passing_shape_compatibility zero)
     n k q colour
 
 end

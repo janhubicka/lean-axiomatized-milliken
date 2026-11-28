@@ -29,8 +29,8 @@ variable {α : Type} (L : Shape.Labelling (T (U S P)) α)
 def imageFamily (R : (U S P).SafeStrong) {K : Type} {h : ℕ}
     (f : K → AtLevel (T S) h) :
     K → AtLevel (T S) (R.levels h) :=
-  fun x => ⟨Shape.param L R (f x).val,
-    (Shape.param_level L R (f x).val).trans (congrArg R.levels (f x).property)⟩
+  fun x => ⟨Shape.param (S := U S P) L R (f x).val,
+    (Shape.param_level (S := U S P) L R (f x).val).trans (congrArg R.levels (f x).property)⟩
 
 /-- The source-facing hypothesis of the manuscript's profile
 certificate criterion, on literal full level sets. -/
@@ -68,20 +68,29 @@ theorem image_truncate (R : (U S P).SafeStrong)
       (truncateFamily S.forest hn (σ := fun _ : K => (0 : Fin 1)) f) := by
   funext x
   apply AtLevel.ancestor_eq_of_le
+  change L.ambientParam (R.strong 0) (AtLevel.ancestor (T S) hn (f x)).val ≤
+    L.ambientParam (R.strong 0) (f x).val
   exact L.ambientParam_mono (R.strong 0) (AtLevel.ancestor_le (T S) hn (f x))
 
 theorem tag_image (R : (U S P).SafeStrong)
     {K : Type} {h : ℕ} (f : K → AtLevel (T S) h) :
     Set.range (tagFamily S.forest (σ := fun _ : K => (0 : Fin 1))
       (imageFamily S P L R f)) =
-    Shape.paramNode L R ''
+    Shape.paramNode (S := U S P) L R ''
       Set.range (tagFamily S.forest (σ := fun _ : K => (0 : Fin 1)) f) := by
+  have he (k : K) :
+      Shape.paramNode (S := U S P) L R
+        (⟨0,f k⟩ : S.forest.Node h) =
+      tagFamily S.forest (σ := fun _ : K => (0 : Fin 1))
+        (imageFamily S P L R f) k := by
+    rw [Shape.paramNode_zero]
+    rfl
   ext x
   constructor
   · rintro ⟨k,rfl⟩
-    exact ⟨⟨0,f k⟩,⟨k,rfl⟩,rfl⟩
+    exact ⟨⟨0,f k⟩,⟨k,rfl⟩,he k⟩
   · rintro ⟨_,⟨k,rfl⟩,rfl⟩
-    exact ⟨k,rfl⟩
+    exact ⟨k,(he k).symm⟩
 
 /-- Full-level equality implies preservation and reflection of all
 intervals on all finite families. -/
@@ -89,7 +98,7 @@ theorem interval_of_full (hp : PreservesFull S P L)
     (R : (U S P).SafeStrong) {n h : ℕ} (hn : n ≤ h)
     (X : Set (S.forest.Node h)) :
     (U S P).BoringInterval n X ↔
-      (U S P).BoringInterval (R.levels n) (Shape.paramNode L R '' X) := by
+      (U S P).BoringInterval (R.levels n) (Shape.paramNode (S := U S P) L R '' X) := by
   let A : Set (AtLevel (T S) h) := {x | (⟨0,x⟩ : S.forest.Node h) ∈ X}
   let f : A → AtLevel (T S) h := fun x => x.val
   let σ : A → Fin 1 := fun _ => 0
@@ -104,7 +113,7 @@ theorem interval_of_full (hp : PreservesFull S P L)
       subst i
       exact ⟨⟨x,hz⟩,rfl⟩
   have hY : Set.range (tagFamily S.forest (σ := σ)
-      (imageFamily S P L R f)) = Shape.paramNode L R '' X := by
+      (imageFamily S P L R f)) = Shape.paramNode (S := U S P) L R '' X := by
     rw [tag_image S P L R f,hX]
   have hs := Certificate.interval_iff_value S P hn (σ := σ) f
   have ht := Certificate.interval_iff_value S P (R.strict.monotone hn)
@@ -118,17 +127,17 @@ theorem interval_of_full (hp : PreservesFull S P L)
 /-- The precise two-sided retained-step hypothesis, not an
 identification of the first edge with the far end of its padding. -/
 theorem shape_compatibility (hp : PreservesFull S P L) :
-    Shape.ReflectsAndPreserves L := by
+    Shape.ReflectsAndPreserves (S := U S P) L := by
   intro R n X
   let V := U S P
   let h : R.levels n+1 ≤ R.levels (n+1) :=
     Nat.succ_le_of_lt (R.strict (Nat.lt_succ_self n))
-  let Y := Shape.paramNode L R '' X
+  let Y := Shape.paramNode (S := U S P) L R '' X
   have hpad : V.BoringInterval (R.levels n+1) Y :=
-    V.interval_mono (Shape.paramNode_selected L R X) (R.gaps_boring n)
+    V.interval_mono (Shape.paramNode_selected (S := U S P) L R X) (R.gaps_boring n)
   have hsplit := V.interval_split (Nat.le_succ (R.levels n)) h Y
   have hfirst : V.BoringInterval (R.levels n) Y ↔
-      V.BoringStep (R.levels n) (Shape.firstImage L R n X) := by
+      V.BoringStep (R.levels n) (Shape.firstImage (S := U S P) L R n X) := by
     constructor
     · intro hb
       exact (ProfileCount.interval_succ_iff V _).mp ((hsplit.mp hb).1)
@@ -140,13 +149,13 @@ theorem shape_compatibility (hp : PreservesFull S P L) :
 /-- The profile-certified finite-map Ramsey theorem, with its
 actual finite restriction type and the fixed initial prefix. -/
 theorem profileRamsey (hp : PreservesFull S P L)
-    (n k q : ℕ) (colour : Shape.Approx L n k → Fin (q+1)) :
-    ∃ (R : (U S P).SafeStrong) (hR : Shape.Fixed L R n) (c : Fin (q+1)),
-      ∀ a : Shape.Approx L n k,
-        colour (Shape.composeApprox L
-          (Shape.preserves_of_twoSided L (shape_compatibility S P L hp))
+    (n k q : ℕ) (colour : Shape.Approx (S := U S P) L n k → Fin (q+1)) :
+    ∃ (R : (U S P).SafeStrong) (hR : Shape.Fixed (S := U S P) L R n) (c : Fin (q+1)),
+      ∀ a : Shape.Approx (S := U S P) L n k,
+        colour (Shape.composeApprox (S := U S P) L
+          (Shape.preserves_of_twoSided (S := U S P) L (shape_compatibility S P L hp))
           n k R hR a) = c :=
-  Shape.shapeRamsey_of_twoSided L (shape_compatibility S P L hp) n k q colour
+  Shape.shapeRamsey_of_twoSided (S := U S P) L (shape_compatibility S P L hp) n k q colour
 
 end
 end AxiomatizedMilliken.Applications.ShapeProfile

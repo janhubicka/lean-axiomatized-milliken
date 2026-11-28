@@ -60,8 +60,8 @@ theorem singleton_step {n : ℕ} (x : (forest z).Node (n+1)) :
     system.BoringStep n {x} := by
   apply (step_iff {x}).mpr
   rintro ⟨⟨y,hy,h1⟩,⟨w,hw,h2⟩⟩
-  have hy' : y = x := hy
-  have hw' : w = x := hw
+  have hy' : y = x := Set.mem_singleton_iff.mp hy
+  have hw' : w = x := Set.mem_singleton_iff.mp hw
   subst y
   subst w
   exact (show (1 : Fin 3) ≠ 2 by decide) (h1.symm.trans h2)
@@ -79,7 +79,8 @@ def child12 : (forest z).Node 2 := ⟨0,appendAt z parent1 2⟩
 
 theorem parents_ne : parent0 ≠ parent1 := by
   intro he
-  have hw := congrArg ((tower z).decode) he
+  have hw := congrArg ((tower z).decode (n := 1)) he
+  rw [parent0,parent1,(tower z).decode_encode,(tower z).decode_encode] at hw
   have hh := congrFun hw (0 : Fin 1)
   change (0 : Fin 3) = 1 at hh
   exact (show (0 : Fin 3) ≠ 1 by decide) hh

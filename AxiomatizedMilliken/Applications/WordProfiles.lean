@@ -100,8 +100,12 @@ def certificate : Certificate (forest zero) (template zero).ignored where
     intro K _ σ n f
     exact PassingPatterns.profile zero (columns zero f)
   pull := fun _ θ P => PassingPatterns.pullProfile zero θ P
-  pull_id := fun _ _ => PassingPatterns.pullProfile_id zero _
-  pull_comp := fun _ θ ψ P => PassingPatterns.pullProfile_comp zero θ ψ P
+  pull_id := by
+    intro K σ P
+    exact PassingPatterns.pullProfile_id zero P
+  pull_comp := by
+    intro K K' K'' σ θ ψ P
+    exact PassingPatterns.pullProfile_comp zero θ ψ P
   pull_mono := by
     intro K K' σ θ
     intro P Q h
