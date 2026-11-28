@@ -144,3 +144,8 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Refinement.mandatoryLift
 #print axioms AxiomatizedMilliken.Refinement.transportOneStepLift
 #print axioms AxiomatizedMilliken.Refinement.denseSome_transport
+#print axioms AxiomatizedMilliken.System.FullSchedule.child_image_mem
+#print axioms AxiomatizedMilliken.System.FullSchedule.next_mem_iff
+#print axioms AxiomatizedMilliken.Cone.child_coverage
+#print axioms AxiomatizedMilliken.Cone.gapLift_on_child
+#print axioms AxiomatizedMilliken.Cone.outside_cones_not_demand

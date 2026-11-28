@@ -76,6 +76,83 @@ theorem next_frontier_rep (i : Fin d) (k : ℕ)
   exact ⟨A.childAt i k x.val ((A.choice i).level_subset_sourceLevel k x.property) y,
     Subtype.ext he.symm⟩
 
+/-- An actual mandatory child above a selected parent has its
+scheduled representative in the next selected frontier. -/
+theorem child_image_mem (i : Fin d) (k : ℕ)
+    (p : AtLevel (S.forest.tree i) (A.levels k))
+    (hp : p.val ∈ (A.strong i).carrier)
+    (x : AtLevel (S.forest.tree i) (A.levels k + 1))
+    (hpx : p.val ≤ x.val) :
+    ((A.lift k).map i ⟨x, Set.mem_univ _⟩).val ∈ (A.strong i).carrier := by
+  have hp' : p.val ∈ (A.choice i).level k := by
+    have hh : p.val ∈ (A.strong i).sourceLevel k := ⟨hp, p.property⟩
+    rw [strong, StrongSubtree.LevelChoice.toStrongSubtree_sourceLevel] at hh
+    exact hh
+  have hlt : p.val < x.val := by
+    apply lt_of_le_of_ne hpx
+    intro he
+    have hh := p.property
+    rw [he, x.property] at hh
+    omega
+  have hcov : p.val ⋖ x.val := by
+    refine ⟨hlt, ?_⟩
+    intro y hpy hyx
+    have h1 : (S.forest.tree i).level p.val < (S.forest.tree i).level y :=
+      (S.forest.tree i).level_lt hpy
+    have h2 : (S.forest.tree i).level y < (S.forest.tree i).level x.val :=
+      (S.forest.tree i).level_lt hyx
+    rw [p.property] at h1
+    rw [x.property] at h2
+    omega
+  apply Set.mem_iUnion.mpr
+  refine ⟨k + 1, ((A.choice i).level_succ_iff k _).mpr ?_⟩
+  refine ⟨⟨p.val, hp'⟩, ⟨x.val, hcov⟩, ?_⟩
+  rfl
+
+/-- Exact recurrence for the selected frontier. Its membership is
+equivalent to membership of the preceding selected ancestor and
+agreement with the scheduled lift at the mandatory child.
+This criterion is independent of the construction of the lifts. -/
+theorem next_mem_iff (i : Fin d) (k : ℕ)
+    (z : AtLevel (S.forest.tree i) (A.levels (k + 1))) :
+    z.val ∈ (A.strong i).carrier ↔
+      (AtLevel.ancestor (S.forest.tree i)
+        (A.strict.monotone (Nat.le_succ k)) z).val ∈ (A.strong i).carrier ∧
+      (A.lift k).map i ⟨AtLevel.ancestor (S.forest.tree i)
+        (Nat.succ_le_of_lt (A.strict (Nat.lt_succ_self k))) z, Set.mem_univ _⟩ = z := by
+  let h := A.strict.monotone (Nat.le_succ k)
+  let h' := Nat.succ_le_of_lt (A.strict (Nat.lt_succ_self k))
+  let p := AtLevel.ancestor (S.forest.tree i) h z
+  let x := AtLevel.ancestor (S.forest.tree i) h' z
+  change z.val ∈ (A.strong i).carrier ↔ p.val ∈ (A.strong i).carrier ∧
+    (A.lift k).map i ⟨x, Set.mem_univ _⟩ = z
+  constructor
+  · intro hz
+    obtain ⟨u, hu, hul, huz⟩ :=
+      (A.strong i).predecessor_exists k z.val hz z.property
+    have hp : p = (⟨u, hul⟩ : AtLevel (S.forest.tree i) (A.levels k)) :=
+      AtLevel.ancestor_eq_of_le _ h _ z huz
+    have hp' : p.val ∈ (A.strong i).carrier :=
+      (congrArg Subtype.val hp).symm ▸ hu
+    obtain ⟨v, hv⟩ := A.next_frontier_rep i k z hz
+    have he : x = v := AtLevel.ancestor_eq_of_le _ h' v z (by
+      have hh := (A.lift k).extends_node i ⟨v, Set.mem_univ _⟩
+      rw [hv] at hh
+      exact hh)
+    refine ⟨hp', ?_⟩
+    rw [he]
+    exact hv
+  · rintro ⟨hp, hx⟩
+    have he : AtLevel.ancestor (S.forest.tree i) (Nat.le_succ (A.levels k)) x = p :=
+      AtLevel.ancestor_comp (S.forest.tree i) (Nat.le_succ (A.levels k)) h' z
+    have hpx : p.val ≤ x.val := by
+      have hh := AtLevel.ancestor_le (S.forest.tree i) (Nat.le_succ (A.levels k)) x
+      rw [he] at hh
+      exact hh
+    have hh := A.child_image_mem i k p hp x hpx
+    rw [hx] at hh
+    exact hh
+
 def safeStrong : S.SafeStrong where
   levels := A.levels
   strict := A.strict

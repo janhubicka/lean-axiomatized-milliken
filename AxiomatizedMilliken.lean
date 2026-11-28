@@ -33,3 +33,4 @@ import AxiomatizedMilliken.Synchronization
 import AxiomatizedMilliken.SectionRepresentations
 import AxiomatizedMilliken.SectionMatrix
 import AxiomatizedMilliken.RefinementDensity
+import AxiomatizedMilliken.ConeChildCoverage
