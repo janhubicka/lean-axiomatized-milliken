@@ -214,8 +214,9 @@ theorem prefixClosure_closed : IsClosed (prefixClosure L) := by
   obtain ⟨k,hk⟩ := hbad
   let I := ((identityStrongSubtree (T S)).initialPart_finite k).toFinset
   have hI (x : T S) (hx : (T S).level x < k) : x ∈ I := by
-    apply Set.Finite.mem_toFinset.mpr
-    exact ⟨Set.mem_univ _,(T S).level x,hx,rfl⟩
+    change x ∈ ((identityStrongSubtree (T S)).initialPart_finite k).toFinset
+    exact ((identityStrongSubtree (T S)).initialPart_finite k).mem_toFinset.mpr
+      ⟨Set.mem_univ _,(T S).level x,hx,rfl⟩
   refine ⟨I,fun x => {f x},?_,?_⟩
   · intro x hx
     exact ⟨isOpen_discrete _,by simp⟩
