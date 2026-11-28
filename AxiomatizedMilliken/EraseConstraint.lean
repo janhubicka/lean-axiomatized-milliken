@@ -79,8 +79,9 @@ theorem erase_interval_iff {n h : ℕ} (X : Set (S.forest.Node h)) :
     exact (S.erase_step_iff star t _).mp (hb t ht hn)
   · intro hb t ht hn
     apply (S.erase_step_iff star t _).mpr
-    rw [← S.ancestor_withoutRow star (Nat.succ_le_of_lt ht) X]
-    exact hb t ht hn
+    change S.BoringStep t (S.withoutRow star (S.forest.ancestor (Nat.succ_le_of_lt ht) '' X))
+    exact (congrArg (S.BoringStep t)
+      (S.ancestor_withoutRow star (Nat.succ_le_of_lt ht) X)).mp (hb t ht hn)
 
 /-- If all spectator paths in the interval take ignored endpoints,
 erasing the spectator does not weaken the interval condition. -/
@@ -188,7 +189,8 @@ theorem restoredRows_star :
 
 theorem restoredRows_other (i : Fin d) (hi : i ≠ star) :
     S.restoredRows star R i = R.strong i := by
-  simp [restoredRows, hi]
+  unfold restoredRows
+  exact if_neg hi
 
 theorem restoredRows_levels (i : Fin d) :
     (S.restoredRows star R i).levels = R.levels := by
@@ -209,6 +211,7 @@ theorem restored_frontier_withoutRow (k : ℕ) :
   by_cases hi : i = star
   · simp [hi]
   · rw [S.restoredRows_other star R i hi]
+    rfl
 
 /-- Restore the erased constraint without changing the selected
 levels or any non-spectator component. -/

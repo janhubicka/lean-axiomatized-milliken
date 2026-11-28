@@ -207,8 +207,11 @@ def compose (Q : (system R).SafeStrong) : S.SafeStrong where
     apply (S.interval_split (Nat.zero_le (R.levels 0))
       (R.strict.monotone (Nat.zero_le (Q.levels 0))) _).mpr
     refine ⟨?_, h⟩
-    rw [← decode_ancestor_image R (Nat.zero_le (Q.levels 0))]
-    exact S.interval_mono (decode_subset_selected R _) R.root_boring
+    let X : Set ((forest R).Node (Q.levels 0)) :=
+      (system R).selectedNodes Q.strong (Q.levels 0)
+    have he := decode_ancestor_image R (Nat.zero_le (Q.levels 0)) X
+    exact (congrArg (S.BoringInterval 0) he).mp
+      (S.interval_mono (decode_subset_selected R _) R.root_boring)
   gaps_boring k := by
     change S.BoringInterval (R.levels (Q.levels k) + 1)
       (S.selectedNodes (fun i => mapStrong R i (Q.strong i)) (R.levels (Q.levels (k + 1))))
@@ -217,8 +220,11 @@ def compose (Q : (system R).SafeStrong) : S.SafeStrong where
     let e := Nat.succ_le_of_lt (R.strict (Nat.lt_succ_self (Q.levels k)))
     apply (S.interval_split e (R.strict.monotone h) _).mpr
     constructor
-    · rw [← decode_ancestor_image R h]
-      exact S.interval_mono (decode_subset_selected R _) (R.gaps_boring (Q.levels k))
+    · let X : Set ((forest R).Node (Q.levels (k + 1))) :=
+        (system R).selectedNodes Q.strong (Q.levels (k + 1))
+      have he := decode_ancestor_image R h X
+      exact (congrArg (S.BoringInterval (R.levels (Q.levels k) + 1)) he).mp
+        (S.interval_mono (decode_subset_selected R _) (R.gaps_boring (Q.levels k)))
     · exact (boringInterval_iff R (n := Q.levels k + 1) _).mp (Q.gaps_boring k)
 
 theorem compose_refines (Q : (system R).SafeStrong) :

@@ -27,16 +27,17 @@ theorem decode_encode (i : Fin d) {n : ℕ}
     (hx : x.val ∈ (R.strong i).carrier) :
     decode R i (encode R i x hx) = x := by
   apply Subtype.ext
-  exact congrArg Subtype.val ((tower R i).decode_encode
-    (⟨x.val, hx, x.property.trans (congrFun (R.synchronized i) n).symm⟩ :
-      Intrinsic.Level (R.strong i) n))
+  exact congrArg (fun y : Intrinsic.Level (R.strong i) n => y.val)
+    ((tower R i).decode_encode
+      (⟨x.val, hx, x.property.trans (congrFun (R.synchronized i) n).symm⟩ :
+        Intrinsic.Level (R.strong i) n))
 
 theorem decode_injective (i : Fin d) (n : ℕ) :
     Function.Injective (decode R i (n := n)) := by
   intro x y he
   apply ((tower R i).levelEquiv n).injective
   apply Subtype.ext
-  exact congrArg Subtype.val he
+  exact congrArg (fun z : AtLevel (S.forest.tree i) (R.levels n) => z.val) he
 
 theorem decode_le_iff (i : Fin d) {m n : ℕ}
     (x : AtLevel ((forest R).tree i) m) (y : AtLevel ((forest R).tree i) n) :

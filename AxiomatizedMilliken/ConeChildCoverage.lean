@@ -39,16 +39,17 @@ theorem child_coverage (j : Fin e) (k : ℕ)
   have hlt : x.val < z.val := by
     apply lt_of_le_of_ne hle
     intro he
-    have hh := x.property
-    rw [he, z.property] at hh
+    have hh : U.level x.val = R.levels k := x.property
+    have hzlev : U.level z.val = R.levels k + 1 := z.property
+    rw [he] at hh
     omega
   have hcov : x.val ⋖ z.val := by
     refine ⟨hlt, ?_⟩
     intro a hxa haz
     have h1 : U.level x.val < U.level a := U.level_lt hxa
     have h2 : U.level a < U.level z.val := U.level_lt haz
-    rw [x.property] at h1
-    rw [z.property] at h2
+    have hxl : U.level x.val = R.levels k := x.property
+    have hzl : U.level z.val = R.levels k + 1 := z.property
     omega
   have hlev : U.level x.val = (R.strong j).levels k :=
     x.property.trans (congrFun (R.synchronized j) k).symm
