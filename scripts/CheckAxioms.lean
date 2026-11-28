@@ -374,3 +374,13 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Applications.ShapeProfile.interval_of_full
 #print axioms AxiomatizedMilliken.Applications.ShapeProfile.shape_compatibility
 #print axioms AxiomatizedMilliken.Applications.ShapeProfile.profileRamsey
+
+#print axioms AxiomatizedMilliken.Applications.PassingPatterns.realized_functional
+#print axioms AxiomatizedMilliken.Applications.PassingPatterns.boring_column_iff
+#print axioms AxiomatizedMilliken.Applications.PassingPatterns.profile_pullback
+#print axioms AxiomatizedMilliken.Applications.PassingPatterns.pullProfile_id
+#print axioms AxiomatizedMilliken.Applications.PassingPatterns.pullProfile_comp
+#print axioms AxiomatizedMilliken.Applications.PassingPatterns.pullProfile_mono
+#print axioms AxiomatizedMilliken.Applications.PassingPatterns.empty_labels
+#print axioms AxiomatizedMilliken.Applications.PassingPatterns.zero_completion
+#print axioms AxiomatizedMilliken.Applications.PassingPatterns.append_preserves
