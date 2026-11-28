@@ -116,3 +116,9 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Cone.gap_injective
 #print axioms AxiomatizedMilliken.Cone.rootLift_exact
 #print axioms AxiomatizedMilliken.Cone.gapLift_exact
+#print axioms AxiomatizedMilliken.System.FullSchedule.safeStrong
+#print axioms AxiomatizedMilliken.System.FullSchedule.full_prefix
+#print axioms AxiomatizedMilliken.Cone.graftLevels_strict
+#print axioms AxiomatizedMilliken.Cone.graftLift
+#print axioms AxiomatizedMilliken.Cone.graft
+#print axioms AxiomatizedMilliken.Cone.graft_protected

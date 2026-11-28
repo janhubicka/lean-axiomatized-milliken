@@ -26,3 +26,5 @@ import AxiomatizedMilliken.ConeSystem
 import AxiomatizedMilliken.SectionLift
 import AxiomatizedMilliken.EndpointLift
 import AxiomatizedMilliken.ConeFrontier
+import AxiomatizedMilliken.FullSchedule
+import AxiomatizedMilliken.ConeGraft
