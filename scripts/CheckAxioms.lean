@@ -393,3 +393,11 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Applications.WordProfiles.ignored_last_zero
 #print axioms AxiomatizedMilliken.Applications.WordProfiles.certificate
 #print axioms AxiomatizedMilliken.Applications.WordProfiles.step_iff_masked_replay
+
+#print axioms AxiomatizedMilliken.Applications.WordProfiles.appendAt_split
+#print axioms AxiomatizedMilliken.Applications.WordProfiles.first_edge
+#print axioms AxiomatizedMilliken.Applications.WordProfiles.image_profile
+#print axioms AxiomatizedMilliken.Applications.WordProfiles.preservesFull
+#print axioms AxiomatizedMilliken.Applications.WordProfiles.passing_shape_compatibility
+#print axioms AxiomatizedMilliken.Applications.WordProfiles.passingMonoid
+#print axioms AxiomatizedMilliken.Applications.WordProfiles.passingRamsey

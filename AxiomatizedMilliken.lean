@@ -10,4 +10,4 @@ import AxiomatizedMilliken.ShapeMonoid
 import AxiomatizedMilliken.Ellentuck.FiniteColouring
 import AxiomatizedMilliken.Applications.ShapeProfile
 
-import AxiomatizedMilliken.Applications.WordProfiles
+import AxiomatizedMilliken.Applications.PassingRamsey
