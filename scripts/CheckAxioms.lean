@@ -219,3 +219,10 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.SingleTree.ofSafe
 #print axioms AxiomatizedMilliken.SingleTree.ofSafe_carrier
 #print axioms AxiomatizedMilliken.SingleTree.exists_safe_realization
+#print axioms AxiomatizedMilliken.SingleTree.prefix_sourceLevel_eq
+#print axioms AxiomatizedMilliken.SingleTree.prefix_height_eq
+#print axioms AxiomatizedMilliken.SingleTree.safePrefix_congr
+#print axioms AxiomatizedMilliken.SingleTree.safePrefix_of_safe
+#print axioms AxiomatizedMilliken.SingleTree.finiteBoring_iff_prefix
+#print axioms AxiomatizedMilliken.SingleTree.safePrefix_succ_iff
+#print axioms AxiomatizedMilliken.SingleTree.finiteBoringApprox_ext
