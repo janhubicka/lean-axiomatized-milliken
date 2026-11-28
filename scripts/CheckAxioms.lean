@@ -312,3 +312,12 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Ellentuck.binaryColour_homogeneous
 #print axioms AxiomatizedMilliken.Ellentuck.boringPigeonhole
 #print axioms AxiomatizedMilliken.Ellentuck.boringEllentuck_of_amalgamation
+
+#print axioms AxiomatizedMilliken.SingleTree.ProtectedTail.endpoints_boring
+#print axioms AxiomatizedMilliken.SingleTree.ProtectedTail.endpoints_injective
+#print axioms AxiomatizedMilliken.SingleTree.ProtectedTail.fixes_prefix
+#print axioms AxiomatizedMilliken.SingleTree.ProtectedTail.tail_confined
+#print axioms AxiomatizedMilliken.Ellentuck.safeRefines_of_carrier
+#print axioms AxiomatizedMilliken.Ellentuck.boringAmalgamation_refine
+#print axioms AxiomatizedMilliken.Ellentuck.boringRamseySpace
+#print axioms AxiomatizedMilliken.Ellentuck.boringEllentuck

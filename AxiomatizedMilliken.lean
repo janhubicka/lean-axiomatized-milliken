@@ -64,3 +64,6 @@ import AxiomatizedMilliken.Ellentuck.Space
 
 import AxiomatizedMilliken.Ellentuck.Extension
 import AxiomatizedMilliken.Ellentuck.Pigeonhole
+
+import AxiomatizedMilliken.Ellentuck.ProtectedTail
+import AxiomatizedMilliken.Ellentuck.Amalgamation

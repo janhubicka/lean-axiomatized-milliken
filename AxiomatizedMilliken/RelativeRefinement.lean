@@ -32,7 +32,7 @@ theorem compose_fixed_prefix (P : (Refinement.system R).SafeStrong)
   · apply FiniteApprox.ext_carrier
     change (Refinement.mapStrong R 0 (P.strong 0)).initialPart (n+1) =
       (R.strong 0).initialPart (n+1)
-    rw [Refinement.mapStrong_prefix R 0]
+    refine (Refinement.mapStrong_prefix R 0 (P.strong 0) (n+1)).trans ?_
     ext z
     constructor
     · rintro ⟨x,⟨hx,j,hj,hlev⟩,rfl⟩

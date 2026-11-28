@@ -546,16 +546,23 @@
         {
           "id": "G05",
           "title": "A.3(2) safe amalgamation inside a protected prefix",
-          "status": "open",
-          "module": null,
-          "declarations": []
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Ellentuck.Amalgamation",
+          "declarations": [
+            "AxiomatizedMilliken.SingleTree.ProtectedTail.tail_confined",
+            "AxiomatizedMilliken.Ellentuck.boringAmalgamation_refine"
+          ]
         },
         {
           "id": "G06",
           "title": "A.4 and abstractEllentuck_textbook",
-          "status": "open",
-          "module": null,
-          "declarations": []
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Ellentuck.Amalgamation",
+          "declarations": [
+            "AxiomatizedMilliken.Ellentuck.boringPigeonhole",
+            "AxiomatizedMilliken.Ellentuck.boringRamseySpace",
+            "AxiomatizedMilliken.Ellentuck.boringEllentuck"
+          ]
         }
       ]
     }
