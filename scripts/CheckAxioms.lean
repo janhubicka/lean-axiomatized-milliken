@@ -138,3 +138,9 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Section.DemandRepresentation.cell_admissible
 #print axioms AxiomatizedMilliken.Section.protectedSections_of_reducedDense
 #print axioms AxiomatizedMilliken.Section.dense_of_stabilized
+#print axioms AxiomatizedMilliken.Refinement.decode_encode
+#print axioms AxiomatizedMilliken.Refinement.decode_le_iff
+#print axioms AxiomatizedMilliken.Refinement.exists_child_rep
+#print axioms AxiomatizedMilliken.Refinement.mandatoryLift
+#print axioms AxiomatizedMilliken.Refinement.transportOneStepLift
+#print axioms AxiomatizedMilliken.Refinement.denseSome_transport
