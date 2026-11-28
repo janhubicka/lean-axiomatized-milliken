@@ -58,3 +58,4 @@ import AxiomatizedMilliken.RelativeRefinement
 import AxiomatizedMilliken.HeightFusion
 import AxiomatizedMilliken.HeightInduction
 import AxiomatizedMilliken.MillikenMain
+import AxiomatizedMilliken.ShapeGeometry
