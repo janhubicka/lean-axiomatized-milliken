@@ -578,3 +578,10 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Aged.coneWord_encode
 #print axioms AxiomatizedMilliken.Aged.coneWord_le
 #print axioms AxiomatizedMilliken.Aged.wordDenseMatrix
+
+#print axioms AxiomatizedMilliken.Aged.RelativeStage.exists_matrix
+#print axioms AxiomatizedMilliken.Aged.RelativeStage.FullMap.codedRow
+#print axioms AxiomatizedMilliken.Aged.RelativeStage.FullMap.codedRow_cut
+#print axioms AxiomatizedMilliken.Aged.RelativeStage.FullMap.extend
+#print axioms AxiomatizedMilliken.Aged.RelativeStage.rowInvariant_of_cut
+#print axioms AxiomatizedMilliken.Aged.RelativeStage.decide_row
