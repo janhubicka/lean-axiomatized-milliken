@@ -23,8 +23,8 @@ The verified core and Section 5 baseline is [496dbabd](https://github.com/janhub
 passed the full build, all 55 milestones, the complete transitive-axiom audit and fresh kernel replay.
 
 The aged appendix is tracked independently in [PR #3](https://github.com/janhubicka/lean-axiomatized-milliken/pull/3).
-The most recent completed partial audit recorded here is [run 46290912149](https://github.com/janhubicka/lean-axiomatized-milliken/actions/runs/46290912149)
-at 63117fa52b6fadcc38c8930a7186be80e0ed7d80:
+The most recent completed partial audit recorded here is [run 46291662090](https://github.com/janhubicka/lean-axiomatized-milliken/actions/runs/46291662090)
+at 3ba57c236f8a0a46f639e3d922858bc23bd495d7:
 
 | Scope | Implemented | Validated |
 |---|---:|---:|
@@ -37,7 +37,7 @@ These are equal-weight checklist counts, not effort estimates. Partial
 compilation and axiom evidence is not a full release replay. See
 [core architecture](docs/VALIDATION.md), [applications](docs/APPLICATION-VALIDATION.md)
 and [appendix validation](docs/AGED-VALIDATION.md) for exact revisions and the
-remaining scope. The remaining milestone is the arbitrary finite-source transport; the full appendix replay is pending.
+remaining scope. The remaining milestone is the arbitrary finite-source transport; the latest run reports only a round-trip row equality error. Full appendix replay is pending.
 
 The AxiomatizedMilliken/Aged/ directory implements the normalized binary
 structure model, labelled-age certificates, coding synchronization,

@@ -226,7 +226,9 @@ theorem to_from (hD : A.model.initialModel k = D) (g : AgedPrefix A B k) :
     toPrefix hD (fromPrefix hD g) = g := by
   apply AgedPrefix.ext_rows
   intro n hn
-  cases g.row n hn
+  -- The two transports preserve the height and word map definitionally;
+  -- all other fields are proof-irrelevant. Do not eliminate an
+  -- individual projection while leaving g in the other side.
   rfl
 
 def equivPrefix (hD : A.model.initialModel k = D) : FiniteSourceEmb D B ≃ AgedPrefix A B k where
