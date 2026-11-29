@@ -135,10 +135,14 @@ theorem coded_pigeonhole (hh : Hereditary K) (hf : FreeClosed K)
       row n = AgedRow.identity B n := by
     dsimp only [row]
     rw [dif_neg (Nat.not_le_of_lt hn)]
+  have transport (a b : ℕ) (e : a = b) (he : ell+a = ell+b) :
+      (he ▸ (seq a).val : AgedRow B B (ell+b)) = (seq b).val := by
+    subst b
+    rfl
   have row_tail (n : ℕ) : row (ell+n) = (seq n).val := by
     dsimp only [row]
     rw [dif_pos (Nat.le_add_right ell n)]
-    simp
+    exact transport (ell+n-ell) n (by omega) _
   have h0 : row ell = r0 := by
     exact row_tail 0
   have hroot : ∀ w, cut (hfheight.trans hfr) (r0.map w) = w := by
@@ -170,7 +174,9 @@ theorem coded_pigeonhole (hh : Hereditary K) (hf : FreeClosed K)
           exact hseq j }
   refine ⟨h,c,fun n hn => row_before n hn,?_⟩
   intro n x hx
-  obtain ⟨hn,_⟩ := hx.1.1
+  have hn : ell ≤ n := by
+    obtain ⟨hbound,_⟩ := hx.1.1
+    exact hbound
   obtain ⟨j,hj⟩ : ∃ j : ℕ, n = ell+j := ⟨n-ell,by omega⟩
   subst n
   change χ ⟨(row (ell+j)).height,(row (ell+j)).map ∘ x⟩ = c
