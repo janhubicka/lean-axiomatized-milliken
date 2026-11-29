@@ -568,3 +568,13 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Aged.actual_allowed
 #print axioms AxiomatizedMilliken.Aged.fullMap_allowed
 #print axioms AxiomatizedMilliken.Aged.realize_fullMap
+
+#print axioms AxiomatizedMilliken.Aged.decodeWord_tag
+#print axioms AxiomatizedMilliken.Aged.tagWord_decode
+#print axioms AxiomatizedMilliken.Aged.decodeWord_ancestor
+#print axioms AxiomatizedMilliken.Aged.taggedAge_tag
+#print axioms AxiomatizedMilliken.Aged.word_le_of_cut
+#print axioms AxiomatizedMilliken.Aged.coneWord_root
+#print axioms AxiomatizedMilliken.Aged.coneWord_encode
+#print axioms AxiomatizedMilliken.Aged.coneWord_le
+#print axioms AxiomatizedMilliken.Aged.wordDenseMatrix
