@@ -34,3 +34,5 @@ import AxiomatizedMilliken.Aged.ProtectedFusion
 import AxiomatizedMilliken.Aged.LeftDenseConstruction
 
 import AxiomatizedMilliken.Aged.LeftDenseLimit
+
+import AxiomatizedMilliken.Aged.CodingSynchronization

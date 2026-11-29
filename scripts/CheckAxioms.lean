@@ -536,3 +536,11 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Aged.embed_fin
 #print axioms AxiomatizedMilliken.Aged.age_eq_class
 #print axioms AxiomatizedMilliken.Aged.exists_leftDense
+
+#print axioms AxiomatizedMilliken.Aged.age_pad
+#print axioms AxiomatizedMilliken.Aged.CodingSynchronization.eligible_allowed
+#print axioms AxiomatizedMilliken.Aged.CodingSynchronization.eligible_pad
+#print axioms AxiomatizedMilliken.Aged.CodingSynchronization.rayPrefix_index
+#print axioms AxiomatizedMilliken.Aged.CodingSynchronization.times_unbounded
+#print axioms AxiomatizedMilliken.Aged.CodingSynchronization.eventually_coded
+#print axioms AxiomatizedMilliken.Aged.CodingSynchronization.synchronize

@@ -64,39 +64,53 @@ theorem padded_new {m n : ℕ} (w : Words P m) (i : Fin n) (hi : m ≤ i.val) :
   unfold padded
   rw [dif_neg (Nat.not_lt_of_ge hi)]
 
-/-- An allowed request over an earlier finite prefix can be
-realized over the current entire base by filling all additional
-relations with zero. This is the free-amalgamation step. -/
+/-- Adding new base vertices with only zero relations to the
+future test preserves its entire labelled age. The new glue is
+the free amalgam of the old glue and the enlarged base. -/
+theorem age_pad (hh : Hereditary K) (hf : FreeClosed K)
+    {L : Type} {m n : ℕ} (B : Model P (Fin n)) (h : m ≤ n) (hB : K B)
+    (f : L → Words P m) :
+    age K B (fun l => padded (n := n) (f l)) =
+      age K (B.finitePrefix h) f := by
+  apply Set.Subset.antisymm
+  · exact age_subset_of_base_embedding K hh (B.finitePrefixEmb h) _ _
+      (fun l i => padded_old h (f l) i)
+  · intro t ht
+    let A := t.model.glue B (fun v => padded (n := n) (f (t.label v)))
+    let C := t.model.glue (B.finitePrefix h) (fun v => f (t.label v))
+    let e : Emb C A := Model.glueEmbedding (Model.Emb.id _) (B.finitePrefixEmb h)
+      (fun v i => padded_old h (f (t.label v)) i)
+    let g : Emb B A := Model.glueRight t.model B _
+    have hCover : A.FreeCover (Set.range e.toFun) (Set.range g.toFun) := by
+      constructor
+      · intro x
+        cases x with
+        | inl v => exact Or.inl ⟨Sum.inl v,rfl⟩
+        | inr i => exact Or.inr ⟨i,rfl⟩
+      · intro x hx y hy
+        cases x with
+        | inr i => exact (hx.2 ⟨i,rfl⟩).elim
+        | inl v =>
+          cases y with
+          | inl t => exact (hy.2 ⟨Sum.inl t,rfl⟩).elim
+          | inr i =>
+            have hi : m ≤ i.val := by
+              by_contra hn
+              have hlt : i.val < m := Nat.lt_of_not_ge hn
+              exact hy.2 ⟨Sum.inr (⟨i.val,hlt⟩ : Fin m),
+                congrArg Sum.inr (Fin.ext rfl)⟩
+            exact padded_new (f (t.label v)) i hi
+    exact free_of_embedding_cover K hh hf e g hCover ht hB
+
+/-- The one-point request case of age_pad. -/
 theorem allowed_pad (hh : Hereditary K) (hf : FreeClosed K)
     {m n : ℕ} (B : Model P (Fin n)) (h : m ≤ n) (hB : K B)
     (u : P.Unary) (w : Words P m)
     (hw : Allowed (K := K) (B.finitePrefix h) u w) :
     Allowed (K := K) B u (padded w) := by
-  let A := (singleton u).glue B (fun _ => padded (n := n) w)
-  let C := (singleton u).glue (B.finitePrefix h) (fun _ => w)
-  let e : Emb C A := Model.glueEmbedding (Model.Emb.id _) (B.finitePrefixEmb h)
-    (fun _ i => padded_old h w i)
-  let g : Emb B A := Model.glueRight (singleton u) B _
-  have hCover : A.FreeCover (Set.range e.toFun) (Set.range g.toFun) := by
-    constructor
-    · intro x
-      cases x with
-      | inl v => exact Or.inl ⟨Sum.inl v,rfl⟩
-      | inr i => exact Or.inr ⟨i,rfl⟩
-    · intro x hx y hy
-      cases x with
-      | inr i => exact (hx.2 ⟨i,rfl⟩).elim
-      | inl v =>
-        cases y with
-        | inl t => exact (hy.2 ⟨Sum.inl t,rfl⟩).elim
-        | inr i =>
-          have hi : m ≤ i.val := by
-            by_contra hn
-            have hlt : i.val < m := Nat.lt_of_not_ge hn
-            exact hy.2 ⟨Sum.inr (⟨i.val,hlt⟩ : Fin m),
-              congrArg Sum.inr (Fin.ext rfl)⟩
-          exact padded_new w i hi
-  exact free_of_embedding_cover K hh hf e g hCover hw hB
+  have ha := age_pad hh hf B h hB (fun _ : Unit => w)
+  exact ((age_eq_iff K hh B (B.finitePrefix h) _ _).mp ha
+    (singleton u) (id : Unit → Unit)).mpr hw
 
 /-- Reindex the one-point glue with the new vertex last. -/
 def addVertex (n : ℕ) : Fin (n+1) ≃ Unit ⊕ Fin n where

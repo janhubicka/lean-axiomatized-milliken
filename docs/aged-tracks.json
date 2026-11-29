@@ -199,9 +199,17 @@
         {
           "id": "A403",
           "title": "Coding-time unboundedness and synchronization for actual age-admissible tuples",
-          "status": "open",
-          "module": null,
-          "declarations": []
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Aged.CodingSynchronization",
+          "declarations": [
+            "AxiomatizedMilliken.Aged.age_pad",
+            "AxiomatizedMilliken.Aged.CodingSynchronization.eligible_allowed",
+            "AxiomatizedMilliken.Aged.CodingSynchronization.eligible_pad",
+            "AxiomatizedMilliken.Aged.CodingSynchronization.rayPrefix_index",
+            "AxiomatizedMilliken.Aged.CodingSynchronization.times_unbounded",
+            "AxiomatizedMilliken.Aged.CodingSynchronization.eventually_coded",
+            "AxiomatizedMilliken.Aged.CodingSynchronization.synchronize"
+          ]
         }
       ]
     },
