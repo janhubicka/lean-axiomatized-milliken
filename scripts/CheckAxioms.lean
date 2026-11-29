@@ -611,3 +611,12 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Aged.FiniteSourceEmb.equivPrefix
 #print axioms AxiomatizedMilliken.Aged.FiniteSourceEmb.toPrefix_post
 #print axioms AxiomatizedMilliken.Aged.agedMilliken_finite_source
+
+#print axioms AxiomatizedMilliken.Aged.padded_comp
+#print axioms AxiomatizedMilliken.Aged.leftDense_iff_ordinary
+#print axioms AxiomatizedMilliken.Aged.exists_aged_extension
+#print axioms AxiomatizedMilliken.Aged.nonempty_agedPrefix
+#print axioms AxiomatizedMilliken.Aged.FiniteSourceEmb.restrictOld
+#print axioms AxiomatizedMilliken.Aged.FiniteSourceEmb.toPrefix_restrictOld
+#print axioms AxiomatizedMilliken.Aged.relativeAged_finite_source
+#print axioms AxiomatizedMilliken.Aged.nonempty_finiteSourceEmb
