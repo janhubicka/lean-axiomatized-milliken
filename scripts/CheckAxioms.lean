@@ -558,3 +558,13 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Aged.decide_stage
 #print axioms AxiomatizedMilliken.Aged.decide_all
 #print axioms AxiomatizedMilliken.Aged.finiteHeight_of_relative
+
+#print axioms AxiomatizedMilliken.Aged.age_family_pullback
+#print axioms AxiomatizedMilliken.Aged.age_complete_gap
+#print axioms AxiomatizedMilliken.Aged.completeWords_mem
+#print axioms AxiomatizedMilliken.Aged.completeWords_not_mem
+#print axioms AxiomatizedMilliken.Aged.completeWords_cut
+#print axioms AxiomatizedMilliken.Aged.completeWords_age
+#print axioms AxiomatizedMilliken.Aged.actual_allowed
+#print axioms AxiomatizedMilliken.Aged.fullMap_allowed
+#print axioms AxiomatizedMilliken.Aged.realize_fullMap

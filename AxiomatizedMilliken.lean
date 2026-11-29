@@ -38,3 +38,5 @@ import AxiomatizedMilliken.Aged.LeftDenseLimit
 import AxiomatizedMilliken.Aged.CodingSynchronization
 
 import AxiomatizedMilliken.Aged.MillikenAssembly
+
+import AxiomatizedMilliken.Aged.WordAgeMaps
