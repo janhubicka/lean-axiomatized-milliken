@@ -57,6 +57,7 @@ def padded {m n : ℕ} (w : Words P m) : Words P n :=
 theorem padded_old {m n : ℕ} (h : m ≤ n) (w : Words P m) (i : Fin m) :
     padded (n := n) w (Fin.castLE h i) = w i := by
   unfold padded
+  change (if hi : i.val < m then w ⟨i.val,hi⟩ else P.zero) = w i
   rw [dif_pos i.isLt] <;> rfl
 
 theorem padded_new {m n : ℕ} (w : Words P m) (i : Fin n) (hi : m ≤ i.val) :

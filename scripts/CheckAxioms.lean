@@ -601,3 +601,13 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Aged.lastTuple_coded
 #print axioms AxiomatizedMilliken.Aged.relativeAged
 #print axioms AxiomatizedMilliken.Aged.agedMilliken
+
+#print axioms AxiomatizedMilliken.Aged.neutral_good
+#print axioms AxiomatizedMilliken.Aged.completeModel_initial
+#print axioms AxiomatizedMilliken.Aged.completeModel_good
+#print axioms AxiomatizedMilliken.Aged.finite_source_completion
+#print axioms AxiomatizedMilliken.Aged.FiniteSourceEmb.initial_eq
+#print axioms AxiomatizedMilliken.Aged.FiniteSourceEmb.coding_eq
+#print axioms AxiomatizedMilliken.Aged.FiniteSourceEmb.equivPrefix
+#print axioms AxiomatizedMilliken.Aged.FiniteSourceEmb.toPrefix_post
+#print axioms AxiomatizedMilliken.Aged.agedMilliken_finite_source

@@ -241,9 +241,23 @@
         {
           "id": "A502",
           "title": "Finite-height aged Milliken by fusion",
-          "status": "open",
-          "module": null,
-          "declarations": []
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Aged.FiniteSource",
+          "declarations": [
+            "AxiomatizedMilliken.Aged.neutral_good",
+            "AxiomatizedMilliken.Aged.completeModel_initial",
+            "AxiomatizedMilliken.Aged.completeModel_good",
+            "AxiomatizedMilliken.Aged.finite_source_completion",
+            "AxiomatizedMilliken.Aged.FiniteSourceEmb.initial_eq",
+            "AxiomatizedMilliken.Aged.FiniteSourceEmb.coding_eq",
+            "AxiomatizedMilliken.Aged.FiniteSourceEmb.equivPrefix",
+            "AxiomatizedMilliken.Aged.FiniteSourceEmb.toPrefix_post",
+            "AxiomatizedMilliken.Aged.agedMilliken_finite_source",
+            "AxiomatizedMilliken.Aged.agedMilliken",
+            "AxiomatizedMilliken.Aged.finiteHeight_of_relative",
+            "AxiomatizedMilliken.Aged.decide_all",
+            "AxiomatizedMilliken.Aged.AgedPrefix.bounded_finite"
+          ]
         }
       ]
     }

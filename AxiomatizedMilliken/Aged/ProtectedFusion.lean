@@ -185,7 +185,9 @@ theorem fusion_factor (N : ℕ) :
     _ = ((products h 0 N).comp (products h (0+N) (n+1))).row n :=
       congrArg (fun f : AgedEmbedding A A => f.row n)
         (products_split h 0 N (n+1))
-    _ = ((products h 0 N).comp (tailLimit h hp N)).row n := rfl
+    _ = ((products h 0 N).comp (tailLimit h hp N)).row n := by
+      rw [Nat.zero_add]
+      rfl
 
 theorem fusion_tail (N : ℕ) :
     ∃ U : AgedEmbedding A A,
