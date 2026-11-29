@@ -108,13 +108,15 @@ theorem completeModel_good (hh : Hereditary K) (hf : FreeClosed K)
       exact congrArg (fun z : Fin k => z.val) h
     map_unary := by
       intro x
-      change (if h : x.val.val < k then D.unary ⟨x.val.val,h⟩ else u) = _
+      change D.unary ⟨x.val.val,x.property⟩ =
+        (if h : x.val.val < k then D.unary ⟨x.val.val,h⟩ else u)
       rw [dif_pos x.property]
     map_rel := by
       intro x y
-      change (if hx : x.val.val < k then
-        if hy : y.val.val < k then D.rel ⟨x.val.val,hx⟩ ⟨y.val.val,hy⟩ else P.zero
-        else P.zero) = _
+      change D.rel ⟨x.val.val,x.property⟩ ⟨y.val.val,y.property⟩ =
+        (if hx : x.val.val < k then
+          if hy : y.val.val < k then D.rel ⟨x.val.val,hx⟩ ⟨y.val.val,hy⟩ else P.zero
+          else P.zero)
       rw [dif_pos x.property,dif_pos y.property] }
   let g : Emb (C.restrict T) (neutralModel u (Fin n)) := {
     toFun := Subtype.val
