@@ -30,19 +30,8 @@ theorem padded_comp {m l n : ℕ} (hml : m ≤ l) (w : Words P m) :
   funext i
   by_cases hi : i.val < m
   · have hj : i.val < l := hi.trans_le hml
-    unfold padded
-    rw [dif_pos hj]
-    change (if h : i.val < m then w ⟨i.val,h⟩ else P.zero) =
-      (if h : i.val < m then w ⟨i.val,h⟩ else P.zero)
-    rfl
-  · by_cases hj : i.val < l
-    · unfold padded
-      rw [dif_pos hj]
-      change (if h : i.val < m then w ⟨i.val,h⟩ else P.zero) =
-        (if h : i.val < m then w ⟨i.val,h⟩ else P.zero)
-      rfl
-    · unfold padded
-      rw [dif_neg hj,dif_neg hi]
+    simp [padded, hi, hj]
+  · by_cases hj : i.val < l <;> simp [padded, hi, hj]
 
 theorem leftDense_iff_ordinary (hh : Hereditary K) (hf : FreeClosed K)
     (B : GoodPresentation K) : LeftDense B ↔ OrdinaryLeftDense B := by

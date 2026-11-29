@@ -101,15 +101,19 @@ theorem boundedCode_injective (N : ℕ) :
   apply Subtype.ext
   apply ext_rows
   intro i hi
-  exact row_eq_of_code (f.val.row i hi) (g.val.row i hi) _ _
+  exact row_eq_of_code (f.val.row i hi) (g.val.row i hi)
+    ((f.val.height_le_max hi).trans f.property)
+    ((g.val.height_le_max hi).trans g.property)
     (congrFun he ⟨i,hi⟩)
 
 theorem bounded_finite (N : ℕ) :
     Set.Finite {f : AgedPrefix A B k | f.maxHeight ≤ N} := by
-  letI : Finite {f : AgedPrefix A B k // f.maxHeight ≤ N} :=
+  let S : Set (AgedPrefix A B k) := {f | f.maxHeight ≤ N}
+  change S.Finite
+  letI : Finite S :=
     Finite.of_injective (boundedCode (A := A) (B := B) (k := k) N)
       (boundedCode_injective (A := A) (B := B) (k := k) N)
-  exact Set.toFinite _
+  exact Set.toFinite S
 
 theorem exactHeight_finite (N : ℕ) :
     Set.Finite {f : AgedPrefix A B k | f.maxHeight = N} :=

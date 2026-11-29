@@ -166,10 +166,10 @@ theorem bounded_embedding {V : Type} [Finite V] {D : Model P V}
     map_unary := e.map_unary
     map_rel := e.map_rel },fun _ => rfl⟩
 
+include hh hf in
 /-- A good request over any finite embedded model can be extended
 freely over the entire finite prefix. The function on the image
 of e is well defined by injectivity; elsewhere it is zero. -/
-include hh hf in
 theorem allowed_over_embedding
     {V : Type} [Finite V] {n : ℕ} {D : Model P V}
     (B : Model P (Fin n)) (hB : K B) (e : Emb D B)
@@ -185,7 +185,9 @@ theorem allowed_over_embedding
     let hx : ∃ y, e.toFun y = e.toFun x := ⟨x,rfl⟩
     rw [dif_pos hx]
     exact congrArg w (e.injective (Classical.choose_spec hx))
-  let E := Model.glueEmbedding (Model.Emb.id (singleton u)) e (fun _ x => hv x)
+  let E : Emb ((singleton u).glue D (fun _ => w))
+      ((singleton u).glue B (fun _ => v)) :=
+    Model.glueEmbedding (Model.Emb.id (singleton u)) e (fun _ x => hv x)
   let G := Model.glueRight (singleton u) B (fun _ => v)
   have cover : ((singleton u).glue B (fun _ => v)).FreeCover
       (Set.range E.toFun) (Set.range G.toFun) := by
@@ -238,8 +240,8 @@ theorem leftDense_onePoint (A : GoodPresentation K) (hA : LeftDense A) :
     exact (congrArg (A.model.rel n) (hg x)).symm.trans
       (hc.trans ((padded_old hmn v (g.toFun x)).trans (hcompat x)))
 
-/-- Extend an embedding of the old finite base by its final vertex. -/
 include hh in
+/-- Extend an embedding of the old finite base by its final vertex. -/
 theorem embed_fin (A : GoodPresentation K) (hA : OnePointProperty A)
     (n : ℕ) (D : Model P (Fin n)) (hD : K D) :
     Nonempty (Emb D A.model) := by
@@ -306,8 +308,8 @@ theorem embed_fin (A : GoodPresentation K) (hA : OnePointProperty A)
             | inr j => exact hr j
           | inr i =>
             cases y with
-            | inl y => exact (A.model.reverse a (e.toFun i)).trans
-                (congrArg P.flip (hr i))
+            | inl y =>
+                exact (A.model.reverse a (e.toFun i)).trans (congrArg P.flip (hr i))
             | inr j => exact e.map_rel i j }
       exact ⟨g.comp (q.inverse (addVertex n).symm.surjective)⟩
 
@@ -328,10 +330,10 @@ theorem age_eq_class (A : GoodPresentation K) (hA : OnePointProperty A)
     obtain ⟨n,g,hg⟩ := bounded_embedding A e
     exact hh (A.good n) ⟨g⟩
 
+include hh hf he in
 /-- Left-dense enumerated Fraïssé limit existence. We use exactly
 the manuscript's equivalent one-point-extension characterization
 of a countably infinite ultrahomogeneous model of the class. -/
-include hh hf he in
 theorem exists_leftDense
     (hNonempty : ∃ (V : Type) (_ : Finite V) (D : Model P V) (v : V), K D) :
     ∃ A : GoodPresentation K, LeftDense A ∧ OnePointProperty A ∧
@@ -348,7 +350,7 @@ theorem exists_leftDense
   let A := constructedPresentation hh hf he u0 hu0 schedule
   have hd : LeftDense A := constructed_leftDense hh hf he u0 hu0 schedule
     (request_cofinally e hinj fallback)
-  have hOne := leftDense_onePoint hh hf A hd
+  have hOne : OnePointProperty A := leftDense_onePoint hh hf A hd
   refine ⟨A,hd,hOne,?_⟩
   intro V _ D
   exact age_eq_class hh A hOne D
