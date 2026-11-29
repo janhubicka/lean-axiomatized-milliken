@@ -500,3 +500,16 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Aged.AgedEmbedding.comp
 #print axioms AxiomatizedMilliken.Aged.AgedEmbedding.wordMap_injective
 #print axioms AxiomatizedMilliken.Aged.AgedEmbedding.wordMap_comp
+
+#print axioms AxiomatizedMilliken.Aged.AgedEmbedding.comp_assoc
+#print axioms AxiomatizedMilliken.Aged.AgedEmbedding.comp_id_source
+#print axioms AxiomatizedMilliken.Aged.AgedEmbedding.comp_id_target
+#print axioms AxiomatizedMilliken.Aged.AgedEmbedding.fixed_wordMap
+#print axioms AxiomatizedMilliken.Aged.AgedEmbedding.fixed_comp
+#print axioms AxiomatizedMilliken.Aged.AgedEmbedding.products_split
+#print axioms AxiomatizedMilliken.Aged.AgedEmbedding.products_row_stable
+#print axioms AxiomatizedMilliken.Aged.AgedEmbedding.tailLimit_fixed
+#print axioms AxiomatizedMilliken.Aged.AgedEmbedding.fusionLimit_eventually
+#print axioms AxiomatizedMilliken.Aged.AgedEmbedding.fusion_factor
+#print axioms AxiomatizedMilliken.Aged.AgedEmbedding.fusion_tail
+#print axioms AxiomatizedMilliken.Aged.AgedEmbedding.fusion_wordMap_eventually

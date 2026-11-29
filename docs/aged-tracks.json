@@ -85,9 +85,25 @@
         {
           "id": "A204",
           "title": "Composition and pointwise fusion of aged embeddings",
-          "status": "open",
-          "module": null,
-          "declarations": []
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Aged.ProtectedFusion",
+          "declarations": [
+            "AxiomatizedMilliken.Aged.AgedRow.comp",
+            "AxiomatizedMilliken.Aged.AgedEmbedding.comp",
+            "AxiomatizedMilliken.Aged.AgedEmbedding.wordMap_comp",
+            "AxiomatizedMilliken.Aged.AgedEmbedding.comp_assoc",
+            "AxiomatizedMilliken.Aged.AgedEmbedding.comp_id_source",
+            "AxiomatizedMilliken.Aged.AgedEmbedding.comp_id_target",
+            "AxiomatizedMilliken.Aged.AgedEmbedding.fixed_wordMap",
+            "AxiomatizedMilliken.Aged.AgedEmbedding.fixed_comp",
+            "AxiomatizedMilliken.Aged.AgedEmbedding.products_split",
+            "AxiomatizedMilliken.Aged.AgedEmbedding.products_row_stable",
+            "AxiomatizedMilliken.Aged.AgedEmbedding.tailLimit_fixed",
+            "AxiomatizedMilliken.Aged.AgedEmbedding.fusionLimit_eventually",
+            "AxiomatizedMilliken.Aged.AgedEmbedding.fusion_factor",
+            "AxiomatizedMilliken.Aged.AgedEmbedding.fusion_tail",
+            "AxiomatizedMilliken.Aged.AgedEmbedding.fusion_wordMap_eventually"
+          ]
         }
       ]
     },
