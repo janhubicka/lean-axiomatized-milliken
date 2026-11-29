@@ -620,3 +620,5 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Aged.FiniteSourceEmb.toPrefix_restrictOld
 #print axioms AxiomatizedMilliken.Aged.relativeAged_finite_source
 #print axioms AxiomatizedMilliken.Aged.nonempty_finiteSourceEmb
+#print axioms AxiomatizedMilliken.Aged.extend_agedPrefix
+#print axioms AxiomatizedMilliken.Aged.nonempty_agedEmbedding

@@ -82,6 +82,55 @@ theorem nonempty_agedPrefix (hh : Hereditary K) (hf : FreeClosed K)
       obtain ⟨g,_,_⟩ := exists_aged_extension hh hf hD f 0
       exact ⟨g⟩
 
+/-- Any given finite aged stem extends to a full aged embedding
+of an arbitrary good countable source. Use only the one-row
+extension lemma and coherence of the selected finite prefixes. -/
+theorem extend_agedPrefix (hh : Hereditary K) (hf : FreeClosed K)
+    (hD : LeftDense B) {k : ℕ} (f : AgedPrefix A B k) :
+    ∃ H : AgedEmbedding A B, H.restrict k = f := by
+  classical
+  have hex (n : ℕ) (g : AgedPrefix A B n) :
+      ∃ g' : AgedPrefix A B (n+1), g'.restrict (Nat.le_succ n) = g := by
+    obtain ⟨g',he,_⟩ := exists_aged_extension hh hf hD g 0
+    exact ⟨g',he⟩
+  choose next hnext using hex
+  let G : (n : ℕ) → AgedPrefix A B (k+n) :=
+    Nat.rec f (fun n g => next (k+n) g)
+  have hstep (n : ℕ) : (G (n+1)).restrict (Nat.le_succ (k+n)) = G n :=
+    hnext (k+n) (G n)
+  have hbase (m : ℕ) : (G m).restrict (Nat.le_add_right k m) = f := by
+    induction m with
+    | zero =>
+        apply AgedPrefix.ext_rows
+        intro j hj
+        rfl
+    | succ m ih =>
+        apply AgedPrefix.ext_rows
+        intro j hj
+        have e := congrArg (fun a : AgedPrefix A B (k+m) =>
+          a.row j (hj.trans_le (Nat.le_add_right k m))) (hstep m)
+        have e' := congrArg (fun a : AgedPrefix A B k => a.row j hj) ih
+        exact e.trans e'
+  let H : AgedEmbedding A B := {
+    row := fun n => (G (n+1)).row n (by omega)
+    adjacent := by
+      intro n
+      have hr : (G (n+2)).row n (by omega) =
+          (G (n+1)).row n (by omega) :=
+        congrArg (fun a : AgedPrefix A B (k+(n+1)) =>
+          a.row n (by omega)) (hstep (n+1))
+      rw [← hr]
+      exact (G (n+2)).adjacent n (by omega) }
+  refine ⟨H,?_⟩
+  apply AgedPrefix.ext_rows
+  intro n hn
+  exact congrArg (fun a : AgedPrefix A B k => a.row n hn) (hbase (n+1))
+
+theorem nonempty_agedEmbedding (hh : Hereditary K) (hf : FreeClosed K)
+    (hD : LeftDense B) : Nonempty (AgedEmbedding A B) := by
+  obtain ⟨H,_⟩ := extend_agedPrefix hh hf hD (AgedPrefix.empty A B)
+  exact ⟨H⟩
+
 namespace FiniteSourceEmb
 
 variable {k : ℕ} {D : Model P (Fin (k+1))}
