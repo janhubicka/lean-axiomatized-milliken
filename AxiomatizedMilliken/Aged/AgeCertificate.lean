@@ -34,7 +34,7 @@ def prefixEmbedding (B : Model P ℕ) {n h : ℕ} (hn : n ≤ h) :
   toFun := Fin.castLE hn
   injective := by
     intro x y he
-    exact Fin.ext (congrArg Fin.val he)
+    exact Fin.ext (congrArg (fun z : Fin h => z.val) he)
   map_unary _ := rfl
   map_rel _ _ := rfl
 

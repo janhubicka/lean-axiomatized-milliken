@@ -40,7 +40,7 @@ def finitePrefixEmb {m n : ℕ} (B : Model P (Fin n)) (h : m ≤ n) :
     Emb (B.finitePrefix h) B :=
   Emb.pullEmbedding B (Fin.castLE h) (by
     intro x y he
-    exact Fin.ext (congrArg Fin.val he))
+    exact Fin.ext (congrArg (fun z : Fin n => z.val) he))
 
 theorem old_finitePrefix {n : ℕ} (B : Model P (Fin (n+1))) :
     B.old = B.finitePrefix (Nat.le_succ n) := rfl

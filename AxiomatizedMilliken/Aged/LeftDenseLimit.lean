@@ -162,7 +162,7 @@ theorem bounded_embedding {V : Type} [Finite V] {D : Model P V}
     exact Nat.lt_succ_of_le h
   exact ⟨n,{
     toFun := fun v => ⟨e.toFun v,hv v⟩
-    injective := fun _ _ h => e.injective (congrArg Fin.val h)
+    injective := fun _ _ h => e.injective (congrArg (fun z : Fin n => z.val) h)
     map_unary := e.map_unary
     map_rel := e.map_rel },fun _ => rfl⟩
 
