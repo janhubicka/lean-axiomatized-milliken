@@ -44,3 +44,5 @@ import AxiomatizedMilliken.Aged.WordAgeMaps
 import AxiomatizedMilliken.Aged.WordDenseMatrix
 
 import AxiomatizedMilliken.Aged.RelativeStage
+
+import AxiomatizedMilliken.Aged.RelativeConstruction

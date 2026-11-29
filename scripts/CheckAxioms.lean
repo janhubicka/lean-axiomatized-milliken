@@ -585,3 +585,9 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Aged.RelativeStage.FullMap.extend
 #print axioms AxiomatizedMilliken.Aged.RelativeStage.rowInvariant_of_cut
 #print axioms AxiomatizedMilliken.Aged.RelativeStage.decide_row
+
+#print axioms AxiomatizedMilliken.Aged.RelativeStage.initial_fullMap
+#print axioms AxiomatizedMilliken.Aged.RelativeStage.successorFullMap
+#print axioms AxiomatizedMilliken.Aged.RelativeStage.successorFullMap_invariant
+#print axioms AxiomatizedMilliken.Aged.RelativeStage.successor_compatible
+#print axioms AxiomatizedMilliken.Aged.RelativeStage.coded_pigeonhole
