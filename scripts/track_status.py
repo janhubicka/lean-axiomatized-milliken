@@ -86,6 +86,8 @@ def main():
         evidence["main"] = total("main")
         print("Main theorem:", evidence["main"])
         print("Overall (including Ellentuck):", evidence["overall"])
+    elif any(t["scope"] == "appendix" for t in summary):
+        print("Aged appendix validation:", evidence["overall"])
     else:
         print("Application validation:", evidence["overall"])
     (args.out / "track-status.json").write_text(json.dumps(evidence, indent=2) + "\n")
