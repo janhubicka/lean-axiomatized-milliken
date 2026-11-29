@@ -149,6 +149,7 @@ theorem successor_age (K : ModelClass P) (hh : Hereditary K)
     change D.glue (singleton (B.unary (Fin.last n)))
       (fun v _ => successorMap γ (φ v) (Fin.last n)) = _
     rw [← hu,hcross]
+    rfl
   have hψ : augmentLabels B (successorMap γ ∘ φ) = γ ∘ ψ := by
     funext x
     cases x with
