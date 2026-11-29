@@ -110,14 +110,15 @@ theorem completeModel_good (hh : Hereditary K) (hf : FreeClosed K)
       intro x
       change D.unary ⟨x.val.val,x.property⟩ =
         (if h : x.val.val < k then D.unary ⟨x.val.val,h⟩ else u)
-      rw [dif_pos x.property]
+      rw [dif_pos (show x.val.val < k from x.property)]
     map_rel := by
       intro x y
       change D.rel ⟨x.val.val,x.property⟩ ⟨y.val.val,y.property⟩ =
         (if hx : x.val.val < k then
           if hy : y.val.val < k then D.rel ⟨x.val.val,hx⟩ ⟨y.val.val,hy⟩ else P.zero
           else P.zero)
-      rw [dif_pos x.property,dif_pos y.property] }
+      rw [dif_pos (show x.val.val < k from x.property),
+        dif_pos (show y.val.val < k from y.property)] }
   let g : Emb (C.restrict T) (neutralModel u (Fin n)) := {
     toFun := Subtype.val
     injective := Subtype.val_injective
@@ -179,21 +180,20 @@ structure FiniteSourceEmb {k : ℕ} (D : Model P (Fin k)) (B : GoodPresentation 
 namespace FiniteSourceEmb
 
 variable {k : ℕ} {D : Model P (Fin k)} {A B : GoodPresentation K}
-variable (hD : A.model.initialModel k = D)
 
-theorem initial_eq (n : Fin k) :
+theorem initial_eq (hD : A.model.initialModel k = D) (n : Fin k) :
     A.model.initialModel n.val = D.finitePrefix n.isLt.le :=
   congrArg (fun M : Model P (Fin k) => M.finitePrefix n.isLt.le) hD
 
-theorem unary_eq (n : Fin k) : A.model.unary n.val = D.unary n :=
+theorem unary_eq (hD : A.model.initialModel k = D) (n : Fin k) : A.model.unary n.val = D.unary n :=
   congrArg (fun M : Model P (Fin k) => M.unary n) hD
 
-theorem coding_eq (n : Fin k) :
+theorem coding_eq (hD : A.model.initialModel k = D) (n : Fin k) :
     A.model.coding n.val = (fun i : Fin n.val => D.rel n (Fin.castLE n.isLt.le i)) :=
   congrArg (fun M : Model P (Fin k) => fun i : Fin n.val =>
     M.rel n (Fin.castLE n.isLt.le i)) hD
 
-def toPrefix (g : FiniteSourceEmb D B) : AgedPrefix A B k where
+def toPrefix (hD : A.model.initialModel k = D) (g : FiniteSourceEmb D B) : AgedPrefix A B k where
   row n hn := {
     height := (g.row ⟨n,hn⟩).height
     map := (g.row ⟨n,hn⟩).map
@@ -205,7 +205,7 @@ def toPrefix (g : FiniteSourceEmb D B) : AgedPrefix A B k where
     unary_eq := (unary_eq hD ⟨n,hn⟩).trans (g.row ⟨n,hn⟩).unary_eq }
   adjacent n hn := g.adjacent n hn
 
-def fromPrefix (g : AgedPrefix A B k) : FiniteSourceEmb D B where
+def fromPrefix (hD : A.model.initialModel k = D) (g : AgedPrefix A B k) : FiniteSourceEmb D B where
   row n := {
     height := (g.row n.val n.isLt).height
     map := (g.row n.val n.isLt).map
@@ -217,22 +217,19 @@ def fromPrefix (g : AgedPrefix A B k) : FiniteSourceEmb D B where
     unary_eq := (unary_eq hD n).symm.trans (g.row n.val n.isLt).unary_eq }
   adjacent n hn := g.adjacent n hn
 
-theorem from_to (g : FiniteSourceEmb D B) :
+theorem from_to (hD : A.model.initialModel k = D) (g : FiniteSourceEmb D B) :
     fromPrefix hD (toPrefix hD g) = g := by
   cases g
-  congr
-  funext n
-  cases n
-  rfl
+  congr <;> (funext n; cases n; rfl)
 
-theorem to_from (g : AgedPrefix A B k) :
+theorem to_from (hD : A.model.initialModel k = D) (g : AgedPrefix A B k) :
     toPrefix hD (fromPrefix hD g) = g := by
   apply AgedPrefix.ext_rows
   intro n hn
   cases g.row n hn
   rfl
 
-def equivPrefix : FiniteSourceEmb D B ≃ AgedPrefix A B k where
+def equivPrefix (hD : A.model.initialModel k = D) : FiniteSourceEmb D B ≃ AgedPrefix A B k where
   toFun := toPrefix hD
   invFun := fromPrefix hD
   left_inv := from_to hD
@@ -270,7 +267,7 @@ def post (g : FiniteSourceEmb D B) (H : AgedEmbedding B B) : FiniteSourceEmb D B
       rw [Fin.init_snoc,Fin.snoc_last] <;> rfl
     exact ha.trans (hb.trans hc)
 
-theorem toPrefix_post (g : FiniteSourceEmb D B) (H : AgedEmbedding B B) :
+theorem toPrefix_post (hD : A.model.initialModel k = D) (g : FiniteSourceEmb D B) (H : AgedEmbedding B B) :
     toPrefix hD (g.post H) = (toPrefix hD g).post H := by
   apply AgedPrefix.ext_rows
   intro n hn
