@@ -591,3 +591,13 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Aged.RelativeStage.successorFullMap_invariant
 #print axioms AxiomatizedMilliken.Aged.RelativeStage.successor_compatible
 #print axioms AxiomatizedMilliken.Aged.RelativeStage.coded_pigeonhole
+
+#print axioms AxiomatizedMilliken.Aged.AgedPrefix.height_mono
+#print axioms AxiomatizedMilliken.Aged.extensionStem
+#print axioms AxiomatizedMilliken.Aged.ExtensionStem.height_bound
+#print axioms AxiomatizedMilliken.Aged.row_eq_of_tuple
+#print axioms AxiomatizedMilliken.Aged.lastTuple_inj_on_fibre
+#print axioms AxiomatizedMilliken.Aged.fibreColour_eq
+#print axioms AxiomatizedMilliken.Aged.lastTuple_coded
+#print axioms AxiomatizedMilliken.Aged.relativeAged
+#print axioms AxiomatizedMilliken.Aged.agedMilliken

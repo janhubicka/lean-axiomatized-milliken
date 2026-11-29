@@ -112,6 +112,7 @@ theorem products_split (N k l : ℕ) :
       exact comp_assoc _ _ _
 
 variable (hp : ∀ N, (h N).FixedThrough N)
+include hp
 
 theorem products_fixed (N k : ℕ) :
     (products h N k).FixedThrough N := by
@@ -162,7 +163,7 @@ theorem tailLimit_fixed (N : ℕ) :
   intro n hn
   exact products_fixed h hp N (n+1) n hn
 
-abbrev fusionLimit := tailLimit h hp 0
+abbrev fusionLimit : AgedEmbedding A A := tailLimit h hp 0
 
 /-- Every sufficiently long finite product agrees exactly with the
 limit on the indicated source row. -/

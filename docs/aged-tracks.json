@@ -221,9 +221,22 @@
         {
           "id": "A501",
           "title": "Relative aged pigeonhole on one-level extensions",
-          "status": "open",
-          "module": null,
-          "declarations": []
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Aged.RelativeTheorem",
+          "declarations": [
+            "AxiomatizedMilliken.Aged.AgedPrefix.height_mono",
+            "AxiomatizedMilliken.Aged.extensionStem",
+            "AxiomatizedMilliken.Aged.ExtensionStem.height_bound",
+            "AxiomatizedMilliken.Aged.row_eq_of_tuple",
+            "AxiomatizedMilliken.Aged.lastTuple_inj_on_fibre",
+            "AxiomatizedMilliken.Aged.fibreColour_eq",
+            "AxiomatizedMilliken.Aged.lastTuple_coded",
+            "AxiomatizedMilliken.Aged.relativeAged",
+            "AxiomatizedMilliken.Aged.RelativeStage.coded_pigeonhole",
+            "AxiomatizedMilliken.Aged.RelativeStage.decide_row",
+            "AxiomatizedMilliken.Aged.wordDenseMatrix",
+            "AxiomatizedMilliken.Aged.completeWords_age"
+          ]
         },
         {
           "id": "A502",

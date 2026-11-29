@@ -60,12 +60,12 @@ def rel (i j : ℕ) : P.Binary :=
 
 theorem unary_at {n : ℕ} (i : Fin n) :
     C.unary i.val = (C.base n).unary i := by
-  exact (C.unary_eq (Nat.succ_le_of_lt i.property) (Fin.last i.val)).symm
+  exact (C.unary_eq (Nat.succ_le_of_lt i.isLt) (Fin.last i.val)).symm
 
 theorem rel_at {n : ℕ} (i j : Fin n) :
     C.rel i.val j.val = (C.base n).rel i j := by
   have h : max i.val j.val+1 ≤ n :=
-    Nat.succ_le_of_lt (max_lt_iff.mpr ⟨i.property,j.property⟩)
+    Nat.succ_le_of_lt (max_lt_iff.mpr ⟨i.isLt,j.isLt⟩)
   exact (C.rel_eq h
     (⟨i.val,Nat.lt_succ_of_le (le_max_left _ _)⟩ : Fin (max i.val j.val+1))
     ⟨j.val,Nat.lt_succ_of_le (le_max_right _ _)⟩).symm
@@ -228,7 +228,7 @@ theorem leftDense_onePoint (A : GoodPresentation K) (hA : LeftDense A) :
   obtain ⟨n,_,hmn,hu,hcode⟩ := hA m u v hv m
   refine ⟨n,?_,hu,?_⟩
   · intro x heq
-    have hlt := (g.toFun x).property
+    have hlt := (g.toFun x).isLt
     rw [hg x] at hlt
     omega
   · intro x

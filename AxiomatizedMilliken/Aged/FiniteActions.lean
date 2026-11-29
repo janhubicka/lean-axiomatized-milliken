@@ -46,11 +46,11 @@ theorem post_restrict (f : AgedPrefix A B k) (g : AgedEmbedding B C)
 /-- This bound is zero for the empty prefix. For nonempty prefixes
 it is the maximum of the target heights. -/
 def maxHeight (f : AgedPrefix A B k) : ℕ :=
-  Finset.univ.sup (fun i : Fin k => (f.row i.val i.property).height)
+  Finset.univ.sup (fun i : Fin k => (f.row i.val i.isLt).height)
 
 theorem height_le_max (f : AgedPrefix A B k) {i : ℕ} (hi : i < k) :
     (f.row i hi).height ≤ f.maxHeight :=
-  Finset.le_sup (f := fun j : Fin k => (f.row j.val j.property).height)
+  Finset.le_sup (f := fun j : Fin k => (f.row j.val j.isLt).height)
     (Finset.mem_univ (⟨i,hi⟩ : Fin k))
 
 theorem post_fixed (f : AgedPrefix A B k) (g : AgedEmbedding B B)
@@ -74,9 +74,9 @@ abbrev BoundedRowCode (P : Palette) (n N : ℕ) :=
 
 def boundedCode (N : ℕ) (f : {f : AgedPrefix A B k // f.maxHeight ≤ N}) :
     (i : Fin k) → BoundedRowCode (P := P) i.val N :=
-  fun i => ⟨⟨(f.val.row i.val i.property).height,
-    Nat.lt_succ_of_le ((f.val.height_le_max i.property).trans f.property)⟩,
-    (f.val.row i.val i.property).map⟩
+  fun i => ⟨⟨(f.val.row i.val i.isLt).height,
+    Nat.lt_succ_of_le ((f.val.height_le_max i.isLt).trans f.property)⟩,
+    (f.val.row i.val i.isLt).map⟩
 
 theorem row_eq_of_code {n N : ℕ} (r s : AgedRow A B n)
     (hr : r.height ≤ N) (hs : s.height ≤ N)
