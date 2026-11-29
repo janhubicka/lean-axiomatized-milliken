@@ -85,7 +85,7 @@ def limit : Model P ℕ where
       _ = P.flip ((C.base n).rel a b) := (C.base n).reverse a b
       _ = P.flip (C.rel i j) := congrArg P.flip (C.rel_at a b).symm
 
-theorem limit_prefix (n : ℕ) : C.limit.prefix n = C.base n := by
+theorem limit_prefix (n : ℕ) : C.limit.initialModel n = C.base n := by
   apply Model.eq_of_colours
   · funext i
     exact C.unary_at i
@@ -98,7 +98,7 @@ end CoherentBases
 with no extra lower bound follows by setting B := m. -/
 def LeftDense (A : GoodPresentation K) : Prop :=
   ∀ (m : ℕ) (u : P.Unary) (w : Words P m),
-    Allowed (K := K) (A.model.prefix m) u w →
+    Allowed (K := K) (A.model.initialModel m) u w →
       ∀ B : ℕ, ∃ (n : ℕ), B ≤ n ∧ m ≤ n ∧
         A.model.unary n = u ∧ A.model.coding n = padded w
 
@@ -142,16 +142,16 @@ theorem constructed_leftDense
   · change (C.base (n+1)).unary (Fin.last n) = u
     rw [hstage,extend_unary,hc.1]
   · change A.model.coding n = padded w
-    have hcode : lastCode (A.model.prefix (n+1)) = A.model.coding n := rfl
+    have hcode : lastCode (A.model.initialModel (n+1)) = A.model.coding n := rfl
     rw [← hcode]
-    change lastCode (C.limit.prefix (n+1)) = padded w
+    change lastCode (C.limit.initialModel (n+1)) = padded w
     rw [C.limit_prefix,hstage,extend_coding,hc.2]
 
 /-- An arbitrary finite submodel embedded in the infinite model
 may be placed inside a sufficiently large finite prefix. -/
 theorem bounded_embedding {V : Type} [Finite V] {D : Model P V}
     (A : GoodPresentation K) (e : Emb D A.model) :
-    ∃ (n : ℕ) (g : Emb D (A.model.prefix n)),
+    ∃ (n : ℕ) (g : Emb D (A.model.initialModel n)),
       ∀ v, (g.toFun v).val = e.toFun v := by
   classical
   letI : Fintype V := Fintype.ofFinite V
@@ -224,7 +224,7 @@ theorem leftDense_onePoint (A : GoodPresentation K) (hA : LeftDense A) :
   intro V _ D e u w hw
   obtain ⟨m,g,hg⟩ := bounded_embedding A e
   obtain ⟨v,hv,hcompat⟩ := allowed_over_embedding hh hf
-    (A.model.prefix m) (A.good m) g u w hw
+    (A.model.initialModel m) (A.good m) g u w hw
   obtain ⟨n,_,hmn,hu,hcode⟩ := hA m u v hv m
   refine ⟨n,?_,hu,?_⟩
   · intro x heq

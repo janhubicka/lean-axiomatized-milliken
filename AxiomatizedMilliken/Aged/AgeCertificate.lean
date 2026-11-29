@@ -30,7 +30,7 @@ variable {P : Palette} (K : ModelClass P)
 namespace Model
 
 def prefixEmbedding (B : Model P ℕ) {n h : ℕ} (hn : n ≤ h) :
-    Emb (B.prefix n) (B.prefix h) where
+    Emb (B.initialModel n) (B.initialModel h) where
   toFun := Fin.castLE hn
   injective := by
     intro x y he
@@ -42,7 +42,7 @@ end Model
 
 structure GoodPresentation (K : ModelClass P) where
   model : Model P ℕ
-  good : ∀ n, K (model.prefix n)
+  good : ∀ n, K (model.initialModel n)
 
 namespace GoodPresentation
 
@@ -70,13 +70,13 @@ theorem words_truncate_succ {L : Type} {σ : L → Fin 1} {n : ℕ}
 
 def profile {L : Type} {σ : L → Fin 1} {n : ℕ}
     (f : SortedFamily (forest P.zero) σ n) : Set (Test P L) :=
-  age K (B.model.prefix n) (words f)
+  age K (B.model.initialModel n) (words f)
 
 theorem profile_natural {L L' : Type} {σ : L → Fin 1} {n : ℕ}
     (f : SortedFamily (forest P.zero) σ n) (θ : L' → L) :
     B.profile (σ := σ ∘ θ) (fun l => f (θ l)) =
       pullAge θ (B.profile f) :=
-  age_natural K (B.model.prefix n) (words f) θ
+  age_natural K (B.model.initialModel n) (words f) θ
 
 theorem profile_mono (hh : Hereditary K) {L : Type} {σ : L → Fin 1}
     {n h : ℕ} (hn : n ≤ h) (f : SortedFamily (forest P.zero) σ h) :
@@ -103,10 +103,10 @@ theorem profile_zero_complete (hh : Hereditary K) (hf : FreeClosed K)
     B.profile f = B.profile (truncateFamily (forest P.zero) (Nat.le_succ n) f) := by
   unfold profile at ha ⊢
   rw [words_truncate_succ] at ha ⊢
-  have hactive : age K (B.model.prefix (n+1)) (fun l : H => words f l.val) =
-      age K (B.model.prefix (n+1)).old (fun l : H => Fin.init (words f l.val)) :=
+  have hactive : age K (B.model.initialModel (n+1)) (fun l : H => words f l.val) =
+      age K (B.model.initialModel (n+1)).old (fun l : H => Fin.init (words f l.val)) :=
     ha
-  exact age_zero_completion K hh hf (B.model.prefix (n+1)) (words f) H
+  exact age_zero_completion K hh hf (B.model.initialModel (n+1)) (words f) H
     hactive (fun l hl => ignored_last_zero P.zero (tagFamily (forest P.zero) f l) (hz l hl))
 
 /-- No hypothetical profile axioms remain: this is the literal

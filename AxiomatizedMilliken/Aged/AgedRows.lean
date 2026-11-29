@@ -39,8 +39,8 @@ structure AgedRow (A B : GoodPresentation K) (n : ℕ) where
   height : ℕ
   map : Words P n → Words P height
   injective : Function.Injective map
-  age_eq : age K (A.model.prefix n) (id : Words P n → Words P n) =
-    age K (B.model.prefix height) map
+  age_eq : age K (A.model.initialModel n) (id : Words P n → Words P n) =
+    age K (B.model.initialModel height) map
   coding_eq : map (A.model.coding n) = B.model.coding height
   unary_eq : A.model.unary n = B.model.unary height
 
@@ -93,12 +93,12 @@ def comp {n : ℕ} (r : AgedRow A B n) (s : AgedRow B C r.height) :
   age_eq := by
     have h := congrArg (pullAge r.map) s.age_eq
     calc
-      age K (A.model.prefix n) id = age K (B.model.prefix r.height) r.map :=
+      age K (A.model.initialModel n) id = age K (B.model.initialModel r.height) r.map :=
         r.age_eq
-      _ = pullAge r.map (age K (B.model.prefix r.height) id) :=
+      _ = pullAge r.map (age K (B.model.initialModel r.height) id) :=
         age_natural K _ id r.map
-      _ = pullAge r.map (age K (C.model.prefix s.height) s.map) := h
-      _ = age K (C.model.prefix s.height) (s.map ∘ r.map) :=
+      _ = pullAge r.map (age K (C.model.initialModel s.height) s.map) := h
+      _ = age K (C.model.initialModel s.height) (s.map ∘ r.map) :=
         (age_natural K _ s.map r.map).symm
   coding_eq := (congrArg s.map r.coding_eq).trans s.coding_eq
   unary_eq := r.unary_eq.trans s.unary_eq
@@ -107,9 +107,9 @@ def comp {n : ℕ} (r : AgedRow A B n) (s : AgedRow B C r.height) :
 successor bases. This connects the finite vertex permutation to
 the real row interface. -/
 theorem successor_age_eq (hh : Hereditary K) {n : ℕ} (r : AgedRow A B n) :
-    age K (A.model.prefix (n+1)) (id : Words P (n+1) → Words P (n+1)) =
-      age K (B.model.prefix (r.height+1)) (successorMap r.map) :=
-  successor_age K hh (A.model.prefix (n+1)) (B.model.prefix (r.height+1))
+    age K (A.model.initialModel (n+1)) (id : Words P (n+1) → Words P (n+1)) =
+      age K (B.model.initialModel (r.height+1)) (successorMap r.map) :=
+  successor_age K hh (A.model.initialModel (n+1)) (B.model.initialModel (r.height+1))
     r.map r.age_eq r.coding_eq r.unary_eq
 
 end AgedRow

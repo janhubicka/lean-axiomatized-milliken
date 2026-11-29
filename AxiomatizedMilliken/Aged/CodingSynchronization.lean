@@ -29,7 +29,7 @@ variable (d : I) (u : P.Unary)
 
 def Eligible (t : ZeroRays.FiniteTuple I P.Binary) : Prop :=
   (∃ h : ell ≤ t.1, ∀ i, Aged.cut h (t.2 i) = W i) ∧
-    age K (A.model.prefix t.1) t.2 = age K (A.model.prefix ell) W
+    age K (A.model.initialModel t.1) t.2 = age K (A.model.initialModel ell) W
 
 def Coded (t : ZeroRays.FiniteTuple I P.Binary) : Prop :=
   Eligible A W t ∧ t.2 d = A.model.coding t.1 ∧ A.model.unary t.1 = u
@@ -38,10 +38,10 @@ def Coded (t : ZeroRays.FiniteTuple I P.Binary) : Prop :=
 prescribed unary colour to the distinguished word of any
 eligible tuple. -/
 theorem eligible_allowed (hh : Hereditary K)
-    (hW : Allowed (K := K) (A.model.prefix ell) u (W d))
+    (hW : Allowed (K := K) (A.model.initialModel ell) u (W d))
     (t : ZeroRays.FiniteTuple I P.Binary) (ht : Eligible A W t) :
-    Allowed (K := K) (A.model.prefix t.1) u (t.2 d) := by
-  exact ((age_eq_iff K hh (A.model.prefix t.1) (A.model.prefix ell)
+    Allowed (K := K) (A.model.initialModel t.1) u (t.2 d) := by
+  exact ((age_eq_iff K hh (A.model.initialModel t.1) (A.model.initialModel ell)
     t.2 W).mp ht.2 (singleton u) (fun _ : Unit => d)).mpr hW
 
 /-- Every common zero extension stays in the same cone and has
@@ -62,7 +62,7 @@ theorem eligible_pad (hh : Hereditary K) (hf : FreeClosed K)
         (Aged.cut_comp hl hmn _).symm
       _ = Aged.cut hl (f i) := congrArg (Aged.cut hl) (hp i)
       _ = W i := he i
-  exact (age_pad hh hf (A.model.prefix n) hmn (A.good n) f).trans ha
+  exact (age_pad hh hf (A.model.initialModel n) hmn (A.good n) f).trans ha
 
 abbrev RayIndex := ZeroRays.AdmissibleRays P.zero (Eligible A W)
 
@@ -88,7 +88,7 @@ theorem rayPrefix_index (t : {t : ZeroRays.FiniteTuple I P.Binary // Eligible A 
 /-- Left-density realizes each key arbitrarily late. There is no
 assumption that an arbitrary infinite branch is a coding ray. -/
 theorem times_unbounded (hh : Hereditary K) (hD : LeftDense A)
-    (hW : Allowed (K := K) (A.model.prefix ell) u (W d))
+    (hW : Allowed (K := K) (A.model.initialModel ell) u (W d))
     (z : Key A W d) : Unbounded (times A W d u z) := by
   obtain ⟨x,hx⟩ := z.property
   obtain ⟨t,ht⟩ := x.property
@@ -124,7 +124,7 @@ The finite family is nonempty so its shared distinguished
 word determines a realized key. -/
 theorem synchronize (hh : Hereditary K) (hf : FreeClosed K)
     (hD : LeftDense A)
-    (hW : Allowed (K := K) (A.model.prefix ell) u (W d))
+    (hW : Allowed (K := K) (A.model.initialModel ell) u (W d))
     (q : ℕ) (χ : ZeroRays.FiniteTuple I P.Binary → Fin (q+1)) :
     ∃ κ : {t : ZeroRays.FiniteTuple I P.Binary // Eligible A W t} → Fin (q+1),
       (∀ {m n : ℕ} (h : m ≤ n) (f : I → Words P m)

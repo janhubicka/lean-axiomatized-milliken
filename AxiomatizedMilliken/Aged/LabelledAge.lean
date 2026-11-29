@@ -169,9 +169,9 @@ def old {n : ℕ} (B : Model P (Fin (n+1))) : Model P (Fin n) :=
 
 def oldEmbedding {n : ℕ} (B : Model P (Fin (n+1))) :
     Emb B.old B :=
-  Emb.pullEmbedding B Fin.castSucc Fin.castSucc_injective
+  Emb.pullEmbedding B Fin.castSucc (Fin.castSucc_injective n)
 
-def prefix (B : Model P ℕ) (n : ℕ) : Model P (Fin n) :=
+def initialModel (B : Model P ℕ) (n : ℕ) : Model P (Fin n) :=
   B.pull Fin.val
 
 def coding (B : Model P ℕ) (n : ℕ) : Fin n → P.Binary :=
