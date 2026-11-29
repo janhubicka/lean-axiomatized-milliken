@@ -103,3 +103,7 @@ Run 46199372474 at b42cd2646226650dbe5e3e93484133157563fadc built WordTree, Join
 ## Full application verification — release checkpoint
 
 Exact-head run 46202022158 at 496dbabd920238fc9d8f42b00971f51a59e081bd succeeded, including all 43 core obligations, all twelve Section 5 application milestones (P 5/5, W 4/4, X 3/3), the complete transitive-axiom report and fresh kernel replay. Evidence artifact: https://github.com/janhubicka/lean-axiomatized-milliken/actions/runs/46202022158/artifacts/15286394741 . The verified revision was fast-forwarded to main and PR #2 merged. All appendix developments are descendants of that revision, not part of the checked checkpoint.
+
+## Completed Section 5 checkpoint
+
+All twelve application milestones (P 5/5, W 4/4, X 3/3) and all 43 core milestones passed full release verification, including transitive-axiom audit and fresh kernel replay, at [496dbabd](https://github.com/janhubicka/lean-axiomatized-milliken/commit/496dbabd920238fc9d8f42b00971f51a59e081bd) in [run 46202022158](https://github.com/janhubicka/lean-axiomatized-milliken/actions/runs/46202022158). Main was fast-forwarded to that revision. Earlier partial reports above are historical. The aged appendix is a separate 13-item scope; see [AGED-VALIDATION.md](AGED-VALIDATION.md).

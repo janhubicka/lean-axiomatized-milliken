@@ -133,3 +133,25 @@ The manuscript's remark after the immediate-successor lemma also asserts existen
 ## Tenth appendix diagnostics: local relative stage and finite-height assembly compile
 
 Run [46272786505](https://github.com/janhubicka/lean-axiomatized-milliken/actions/runs/46272786505) at 8f188665cc97e7d3b3c0fd7e2913ea046638cbb9 built MillikenAssembly, WordDenseMatrix and RelativeStage, with the earlier 66/68 milestones unchanged (55/55 core/application, 11/13 appendix). Only RelativeConstruction failed. Replace the fragile simplification of the transported tail row by an explicit dependent transport lemma for the sequence, and expose the height bound ell ≤ n rather than leaving a sigma projection opaque to omega. Integrate the separately staged infinite-source nonvacuity and stem extension endpoints in the same new PR build. No new assumptions or changes to theorem statements. A501, A502 and all supplemental scope checks still require exact-head compilation and full audit/replay. Keep the verified main revision unchanged.
+
+## Final manuscript correspondence and release boundary
+
+The following is the endpoint map for the release review. It is not a claim that the current PR has passed. Names are relative to AxiomatizedMilliken.Aged unless otherwise qualified.
+
+| Manuscript label or scope | Lean endpoint(s) |
+|---|---|
+| lem:free-irred | freeClosed_iff_forb |
+| lem:left-dense-exists | exists_leftDense (age equality and one-point extension characterization), leftDense_iff_ordinary |
+| def:aemb, one-level criterion | AgedRow, AgedPrefix, AgedEmbedding, AgedPrefix.extension_iff, extensionStem |
+| lem:prop28 | successor_age, AgedRow.successor_age_eq |
+| lem:aemb-closure | AgedEmbedding.comp, AgedEmbedding.fusion_wordMap_eventually, AgedEmbedding.fusion_tail |
+| lem:age | GoodPresentation.certificate, GoodPresentation.profile_zero_complete, age_eq_iff |
+| rem:prop29-thm210 | completeWords_age, realize_fullMap, exists_aged_extension, extend_agedPrefix, nonempty_finiteSourceEmb |
+| cor:age | GoodPresentation.agedDenseMatrix, wordDenseMatrix |
+| lem:coding | CodingSynchronization.synchronize |
+| thm:aged | relativeAged, relativeAged_finite_source |
+| cor:aged-milliken | agedMilliken_finite_source |
+
+The final finite-source endpoint uses the intrinsic FiniteSourceEmb domain. Its equivalence with the finite-prefix domain commutes with postcomposition. Canonical labelled tests have domain Fin k, and age_eq_iff recovers arbitrary finite test domains. The diagonal is fixed to zero, corresponding to the manuscript's distinct-pair convention. The one-point property is the standard equivalent characterization of the countable Fraïssé limit, not a separate Lean proof of the back-and-forth automorphism construction. Zucker's envelope argument, cited after the final corollary, is not part of this formalization. No aged Ellentuck theorem is claimed here.
+
+The manuscript's whole-level matrix and fibre-persistence simplifications at bece4ad4d96a6eb04133ce3157ecf607268bb332 match the compiled WordDenseMatrix and MillikenAssembly architecture. All thirteen ledger items were checked against scripts/CheckAxioms.lean; their listed endpoints are present. Supplemental scope endpoints are also included in that script. A green release still requires the exact-head full build, complete axiom report and fresh kernel replay. The current run 46290912149 is in progress; do not promote it or update the manuscript verification claim until it finishes.
