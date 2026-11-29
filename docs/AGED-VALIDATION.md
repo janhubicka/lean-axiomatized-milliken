@@ -57,3 +57,7 @@ ProtectedFusion.lean gives the row-level monoid identities, literal fixed-throug
 ## First appendix compilation batch
 
 The entire Section 5 baseline is now green and merged at 496dbabd (run 46202022158). The accumulated nine implemented appendix milestones are ready for their first compilation. Open a dedicated draft PR from the staging branch, with its independent thirteen-item ledger. The four open obligations are left-dense existence, actual coding synchronization, relative aged pigeonhole and finite-height aged Milliken. Do not report any new appendix declarations as checked until their exact-head build and transitive-axiom report succeed. The full replay gate stays unchanged.
+
+## Left-dense construction: finite-stage layer
+
+LeftDenseConstruction.lean introduces the actual one-point request on a finite base, proves its zero-padded extension by the free-cover criterion, reindexes the added vertex as the final Fin vertex, and proves coherence of a sequence of good finite stages. Instead of the priority queue, Nat.pair / Nat.unpair revisits every request cofinally, including requests that become eligible only after the finite base is built. A fixed allowed singleton supplies the default extension; it is obtained from a nonempty good model. The infinite coherent limit, left-density proof and ordinary Fraïssé age/extension property still need implementation. A201 stays open. New source is staged on a separate branch from the active appendix PR to avoid cancellation. No validation promotion; nine of thirteen appendix milestones remain implemented.

@@ -513,3 +513,16 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Aged.AgedEmbedding.fusion_factor
 #print axioms AxiomatizedMilliken.Aged.AgedEmbedding.fusion_tail
 #print axioms AxiomatizedMilliken.Aged.AgedEmbedding.fusion_wordMap_eventually
+
+#print axioms AxiomatizedMilliken.Aged.Model.eq_of_colours
+#print axioms AxiomatizedMilliken.Aged.allowed_pad
+#print axioms AxiomatizedMilliken.Aged.extend_old
+#print axioms AxiomatizedMilliken.Aged.extend_unary
+#print axioms AxiomatizedMilliken.Aged.extend_coding
+#print axioms AxiomatizedMilliken.Aged.extend_good
+#print axioms AxiomatizedMilliken.Aged.allowed_zero
+#print axioms AxiomatizedMilliken.Aged.allowed_singleton_of_nonempty
+#print axioms AxiomatizedMilliken.Aged.requestAt_pair
+#print axioms AxiomatizedMilliken.Aged.request_cofinally
+#print axioms AxiomatizedMilliken.Aged.chooseRequest_realizes
+#print axioms AxiomatizedMilliken.Aged.states_old
