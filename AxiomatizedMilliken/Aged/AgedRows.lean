@@ -155,7 +155,6 @@ theorem appendRow_last (f : AgedPrefix A B k) (r : AgedRow A B k) :
     appendRow f r k (Nat.lt_succ_self k) = r := by
   unfold appendRow
   rw [dif_neg (Nat.lt_irrefl k)]
-  rfl
 
 /-- The extension condition is vacuous at the first level; later
 it is exactly compatibility with the last existing row. -/
@@ -226,7 +225,7 @@ def restrict (f : AgedEmbedding A B) (k : ℕ) : AgedPrefix A B k where
   row n _ := f.row n
   adjacent n _ := f.adjacent n
 
-def heights (f : AgedEmbedding A B) (n : ℕ) : ℕ :=
+abbrev heights (f : AgedEmbedding A B) (n : ℕ) : ℕ :=
   (f.row n).height
 
 theorem heights_strict (f : AgedEmbedding A B) : StrictMono f.heights :=
@@ -246,17 +245,17 @@ theorem prefix_eq (f : AgedEmbedding A B) {n m : ℕ} (hnm : n ≤ m)
       · subst n
         rfl
       · have hle : n ≤ m := by omega
-        have hstep := (f.adjacent m).prefix_eq w
-        calc
-          cut (f.heights_strict.monotone hnm) ((f.row (m+1)).map w) =
-              cut (f.heights_strict.monotone hle)
-                (cut (f.adjacent m).height_lt.le ((f.row (m+1)).map w)) :=
-            (cut_comp _ _ _).symm
-          _ = cut (f.heights_strict.monotone hle)
-                ((f.row m).map (Fin.init w)) :=
-            congrArg (cut (f.heights_strict.monotone hle)) hstep
-          _ = (f.row n).map (cut hle (Fin.init w)) := ih hle _
-          _ = (f.row n).map (cut hnm w) := rfl
+        let a : (f.row n).height ≤ (f.row m).height :=
+          f.heights_strict.monotone hle
+        let b : (f.row m).height ≤ (f.row (m+1)).height :=
+          (f.adjacent m).height_lt.le
+        have hstep : cut b ((f.row (m+1)).map w) = (f.row m).map (Fin.init w) :=
+          (f.adjacent m).prefix_eq w
+        have hind : cut a ((f.row m).map (Fin.init w)) =
+            (f.row n).map (cut hle (Fin.init w)) := ih hle (Fin.init w)
+        have hlast : cut hle (Fin.init w) = cut hnm w := rfl
+        exact (cut_comp a b ((f.row (m+1)).map w)).symm.trans
+          ((congrArg (cut a) hstep).trans (hind.trans (congrArg (f.row n).map hlast)))
 
 /-- The first mandatory edge at the image of level n is preserved
 even if the source endpoint lies several levels above n. -/
@@ -293,20 +292,17 @@ theorem post_compatible (g : AgedEmbedding B C) {n : ℕ}
   change cut (Nat.succ_le_of_lt (g.heights_strict hlt))
       ((g.row s.height).map (s.map w)) =
     successorMap ((g.row r.height).map ∘ r.map) w
-  rw [g.first_edge_eq hlt,he w]
-  have hi :
-      Fin.init (successorMap (g.row r.height).map (successorMap r.map w)) =
-        Fin.init (successorMap ((g.row r.height).map ∘ r.map) w) := by
-    simp only [successorMap_init,Function.comp_apply]
-  have hl :
-      (successorMap (g.row r.height).map (successorMap r.map w)) (Fin.last _) =
-        (successorMap ((g.row r.height).map ∘ r.map) w) (Fin.last _) := by
-    simp only [successorMap_last]
-  calc
-    _ = Fin.snoc (Fin.init (successorMap ((g.row r.height).map ∘ r.map) w))
-        ((successorMap ((g.row r.height).map ∘ r.map) w) (Fin.last _)) := by
-      rw [← hi,← hl,Fin.snoc_init_self]
-    _ = _ := Fin.snoc_init_self _
+  have hfirst := g.first_edge_eq hlt (s.map w)
+  have hnext : successorMap (g.row r.height).map
+      (cut h (s.map w)) =
+        successorMap (g.row r.height).map (successorMap r.map w) :=
+    congrArg (successorMap (g.row r.height).map) (he w)
+  have hlast :
+      successorMap (g.row r.height).map (successorMap r.map w) =
+        successorMap ((g.row r.height).map ∘ r.map) w := by
+    unfold successorMap
+    rw [Fin.init_snoc,Fin.snoc_last] <;> rfl
+  exact hfirst.trans (hnext.trans hlast)
 
 def comp (g : AgedEmbedding B C) (f : AgedEmbedding A B) : AgedEmbedding A C where
   row n := (f.row n).comp (g.row (f.row n).height)
