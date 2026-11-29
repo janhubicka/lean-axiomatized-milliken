@@ -169,10 +169,14 @@ def glueEmbedding {A : Model P V} {B : Model P W}
     | inl x =>
       cases y with
       | inl y => exact congrArg Sum.inl (e.injective (Sum.inl.inj h))
-      | inr y => exact (Sum.noConfusion h)
+      | inr y =>
+          change (Sum.inl (e.toFun x) : X ⊕ Y) = Sum.inr (g.toFun y) at h
+          cases h
     | inr x =>
       cases y with
-      | inl y => exact (Sum.noConfusion h)
+      | inl y =>
+          change (Sum.inr (g.toFun x) : X ⊕ Y) = Sum.inl (e.toFun y) at h
+          cases h
       | inr y => exact congrArg Sum.inr (g.injective (Sum.inr.inj h))
   map_unary x := by
     cases x with

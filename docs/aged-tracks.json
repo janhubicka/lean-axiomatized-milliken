@@ -46,9 +46,24 @@
         {
           "id": "A201",
           "title": "Existence of left-dense enumerated Fraïssé limit",
-          "status": "open",
-          "module": null,
-          "declarations": []
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Aged.LeftDenseLimit",
+          "declarations": [
+            "AxiomatizedMilliken.Aged.CoherentBases.prefix_eq",
+            "AxiomatizedMilliken.Aged.CoherentBases.limit_prefix",
+            "AxiomatizedMilliken.Aged.constructed_leftDense",
+            "AxiomatizedMilliken.Aged.bounded_embedding",
+            "AxiomatizedMilliken.Aged.allowed_over_embedding",
+            "AxiomatizedMilliken.Aged.leftDense_onePoint",
+            "AxiomatizedMilliken.Aged.embed_fin",
+            "AxiomatizedMilliken.Aged.age_eq_class",
+            "AxiomatizedMilliken.Aged.exists_leftDense",
+            "AxiomatizedMilliken.Aged.allowed_pad",
+            "AxiomatizedMilliken.Aged.extend_old",
+            "AxiomatizedMilliken.Aged.request_cofinally",
+            "AxiomatizedMilliken.Aged.chooseRequest_realizes",
+            "AxiomatizedMilliken.Aged.states_old"
+          ]
         },
         {
           "id": "A202",

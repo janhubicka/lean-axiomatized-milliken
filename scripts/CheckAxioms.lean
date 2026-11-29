@@ -526,3 +526,13 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Aged.request_cofinally
 #print axioms AxiomatizedMilliken.Aged.chooseRequest_realizes
 #print axioms AxiomatizedMilliken.Aged.states_old
+
+#print axioms AxiomatizedMilliken.Aged.CoherentBases.prefix_eq
+#print axioms AxiomatizedMilliken.Aged.CoherentBases.limit_prefix
+#print axioms AxiomatizedMilliken.Aged.constructed_leftDense
+#print axioms AxiomatizedMilliken.Aged.bounded_embedding
+#print axioms AxiomatizedMilliken.Aged.allowed_over_embedding
+#print axioms AxiomatizedMilliken.Aged.leftDense_onePoint
+#print axioms AxiomatizedMilliken.Aged.embed_fin
+#print axioms AxiomatizedMilliken.Aged.age_eq_class
+#print axioms AxiomatizedMilliken.Aged.exists_leftDense
