@@ -282,29 +282,35 @@ def identity (A : GoodPresentation K) : AgedEmbedding A A where
 /-- Composition uses the literal mandatory-edge relation, not
 the stronger and generally false assertion that whole gaps have
 the same sequence of letters. -/
+theorem post_compatible (g : AgedEmbedding B C) {n : ℕ}
+    (r : AgedRow A B n) (s : AgedRow A B (n+1))
+    (hs : r.Compatible s) :
+    (r.comp (g.row r.height)).Compatible (s.comp (g.row s.height)) := by
+  obtain ⟨h,he⟩ := hs
+  have hlt : r.height < s.height := h
+  refine ⟨Nat.succ_le_of_lt (g.heights_strict hlt),?_⟩
+  intro w
+  change cut (Nat.succ_le_of_lt (g.heights_strict hlt))
+      ((g.row s.height).map (s.map w)) =
+    successorMap ((g.row r.height).map ∘ r.map) w
+  rw [g.first_edge_eq hlt,he w]
+  have hi :
+      Fin.init (successorMap (g.row r.height).map (successorMap r.map w)) =
+        Fin.init (successorMap ((g.row r.height).map ∘ r.map) w) := by
+    simp only [successorMap_init,Function.comp_apply]
+  have hl :
+      (successorMap (g.row r.height).map (successorMap r.map w)) (Fin.last _) =
+        (successorMap ((g.row r.height).map ∘ r.map) w) (Fin.last _) := by
+    simp only [successorMap_last]
+  calc
+    _ = Fin.snoc (Fin.init (successorMap ((g.row r.height).map ∘ r.map) w))
+        ((successorMap ((g.row r.height).map ∘ r.map) w) (Fin.last _)) := by
+      rw [← hi,← hl,Fin.snoc_init_self]
+    _ = _ := Fin.snoc_init_self _
+
 def comp (g : AgedEmbedding B C) (f : AgedEmbedding A B) : AgedEmbedding A C where
   row n := (f.row n).comp (g.row (f.row n).height)
-  adjacent n := by
-    obtain ⟨h,he⟩ := f.adjacent n
-    have hlt : (f.row n).height < (f.row (n+1)).height := h
-    refine ⟨Nat.succ_le_of_lt (g.heights_strict hlt),?_⟩
-    intro w
-    change cut (Nat.succ_le_of_lt (g.heights_strict hlt))
-        ((g.row (f.row (n+1)).height).map ((f.row (n+1)).map w)) =
-      successorMap ((g.row (f.row n).height).map ∘ (f.row n).map) w
-    rw [g.first_edge_eq hlt,he w]
-    have hi :
-        Fin.init (successorMap (g.row (f.row n).height).map (successorMap (f.row n).map w)) =
-          Fin.init (successorMap ((g.row (f.row n).height).map ∘ (f.row n).map) w) := by
-      rw [successorMap_init,successorMap_init,successorMap_init]
-      rfl
-    have hl :
-        (successorMap (g.row (f.row n).height).map (successorMap (f.row n).map w)) (Fin.last _) =
-          (successorMap ((g.row (f.row n).height).map ∘ (f.row n).map) w) (Fin.last _) := by
-      rw [successorMap_last,successorMap_last,successorMap_last]
-    exact ((Fin.snoc_init_self _).symm.trans
-      ((congrArg₂ (fun u a => Fin.snoc (α := fun _ => P.Binary) u a) hi hl).trans
-        (Fin.snoc_init_self _)))
+  adjacent n := g.post_compatible (f.row n) (f.row (n+1)) (f.adjacent n)
 
 /-- An ambient map on the literal full word tree. -/
 def wordMap (f : AgedEmbedding A B) :

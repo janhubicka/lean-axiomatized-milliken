@@ -544,3 +544,17 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Aged.CodingSynchronization.times_unbounded
 #print axioms AxiomatizedMilliken.Aged.CodingSynchronization.eventually_coded
 #print axioms AxiomatizedMilliken.Aged.CodingSynchronization.synchronize
+
+#print axioms AxiomatizedMilliken.Aged.AgedEmbedding.post_compatible
+#print axioms AxiomatizedMilliken.Aged.AgedPrefix.post_assoc
+#print axioms AxiomatizedMilliken.Aged.AgedPrefix.post_identity
+#print axioms AxiomatizedMilliken.Aged.AgedPrefix.post_restrict
+#print axioms AxiomatizedMilliken.Aged.AgedPrefix.post_fixed
+#print axioms AxiomatizedMilliken.Aged.AgedPrefix.boundedCode_injective
+#print axioms AxiomatizedMilliken.Aged.AgedPrefix.bounded_finite
+#print axioms AxiomatizedMilliken.Aged.AgedPrefix.exactHeight_finite
+#print axioms AxiomatizedMilliken.Aged.decides_post
+#print axioms AxiomatizedMilliken.Aged.decide_finset
+#print axioms AxiomatizedMilliken.Aged.decide_stage
+#print axioms AxiomatizedMilliken.Aged.decide_all
+#print axioms AxiomatizedMilliken.Aged.finiteHeight_of_relative
