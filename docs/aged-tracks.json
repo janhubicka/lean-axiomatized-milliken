@@ -53,9 +53,21 @@
         {
           "id": "A202",
           "title": "Labelled age, aged embeddings and one-level extension criterion",
-          "status": "open",
-          "module": null,
-          "declarations": []
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Aged.AgedRows",
+          "declarations": [
+            "AxiomatizedMilliken.Aged.age_eq_iff",
+            "AxiomatizedMilliken.Aged.AgedRow.Compatible.height_lt",
+            "AxiomatizedMilliken.Aged.AgedRow.Compatible.prefix_eq",
+            "AxiomatizedMilliken.Aged.AgedRow.successor_age_eq",
+            "AxiomatizedMilliken.Aged.AgedPrefix.snoc_restrict",
+            "AxiomatizedMilliken.Aged.AgedPrefix.snoc_last",
+            "AxiomatizedMilliken.Aged.AgedPrefix.extension_iff",
+            "AxiomatizedMilliken.Aged.AgedEmbedding.heights_strict",
+            "AxiomatizedMilliken.Aged.AgedEmbedding.prefix_eq",
+            "AxiomatizedMilliken.Aged.AgedEmbedding.first_edge_eq",
+            "AxiomatizedMilliken.Aged.AgedEmbedding.wordMap_injective"
+          ]
         },
         {
           "id": "A203",

@@ -486,3 +486,17 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Aged.GoodPresentation.ageMap_of_lift
 #print axioms AxiomatizedMilliken.Aged.GoodPresentation.ambientCell_admissible
 #print axioms AxiomatizedMilliken.Aged.GoodPresentation.agedDenseMatrix
+
+#print axioms AxiomatizedMilliken.Aged.AgedRow.Compatible.height_lt
+#print axioms AxiomatizedMilliken.Aged.AgedRow.Compatible.prefix_eq
+#print axioms AxiomatizedMilliken.Aged.AgedRow.comp
+#print axioms AxiomatizedMilliken.Aged.AgedRow.successor_age_eq
+#print axioms AxiomatizedMilliken.Aged.AgedPrefix.snoc_restrict
+#print axioms AxiomatizedMilliken.Aged.AgedPrefix.snoc_last
+#print axioms AxiomatizedMilliken.Aged.AgedPrefix.extension_iff
+#print axioms AxiomatizedMilliken.Aged.AgedEmbedding.heights_strict
+#print axioms AxiomatizedMilliken.Aged.AgedEmbedding.prefix_eq
+#print axioms AxiomatizedMilliken.Aged.AgedEmbedding.first_edge_eq
+#print axioms AxiomatizedMilliken.Aged.AgedEmbedding.comp
+#print axioms AxiomatizedMilliken.Aged.AgedEmbedding.wordMap_injective
+#print axioms AxiomatizedMilliken.Aged.AgedEmbedding.wordMap_comp
