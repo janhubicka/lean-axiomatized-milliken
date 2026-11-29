@@ -92,14 +92,16 @@ theorem decide_stage (hrel : RelativeProperty A B) (hk : 0 < k)
     ∃ U : AgedEmbedding B B, U.FixedThrough N ∧
       ∀ f : AgedPrefix A B k, f.maxHeight = N → Decides χ (H.comp U) f := by
   classical
-  let F := (AgedPrefix.exactHeight_finite (A := A) (B := B) (k := k) N).toFinset
-  have hF : ∀ f ∈ F, f.maxHeight = N := by
-    intro f hf
-    exact (Set.Finite.mem_toFinset _).mp hf
+  let S : Set (AgedPrefix A B k) := {f | f.maxHeight = N}
+  have hS : S.Finite := AgedPrefix.exactHeight_finite N
+  let F := hS.toFinset
+  have hmem (f : AgedPrefix A B k) : f ∈ F ↔ f ∈ S :=
+    Set.Finite.mem_toFinset hS
+  have hF : ∀ f ∈ F, f.maxHeight = N := fun f hf => (hmem f).mp hf
   obtain ⟨U,hU,hdec⟩ := decide_finset χ hrel hk N H F hF
   refine ⟨U,hU,?_⟩
   intro f hf
-  exact hdec f ((Set.Finite.mem_toFinset _).mpr hf)
+  exact hdec f ((hmem f).mpr hf)
 
 /-- The finite-stage decisions survive in a single aged map.
 This is the exact place where protected tail factorization is used. -/
@@ -115,8 +117,8 @@ theorem decide_all (hrel : RelativeProperty A B) (hk : 0 < k) :
     induction N with
     | zero => rfl
     | succ N ih =>
-        change (products h 0 N).comp (h N) = (H N).comp (h N)
-        rw [ih]
+        change (products h 0 N).comp (h (0+N)) = (H N).comp (h N)
+        rw [Nat.zero_add,ih]
   refine ⟨fusionLimit h hp,?_⟩
   intro f
   let N := f.maxHeight

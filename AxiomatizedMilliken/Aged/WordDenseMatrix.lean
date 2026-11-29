@@ -66,9 +66,12 @@ theorem word_le_of_cut {n h : ℕ} (hn : n ≤ h)
   have ha : AtLevel.ancestor (tree P.zero) hn ((tower P.zero).encode v) =
       (tower P.zero).encode w := by
     apply ((tower P.zero).levelEquiv n).injective
-    rw [(tower P.zero).decode_ancestor,(tower P.zero).decode_encode,
-      (tower P.zero).decode_encode]
-    exact he
+    change (tower P.zero).decode
+      (AtLevel.ancestor (tower P.zero).ambient hn ((tower P.zero).encode v)) =
+        (tower P.zero).decode ((tower P.zero).encode w)
+    exact ((tower P.zero).decode_ancestor hn _).trans
+      ((congrArg (cut hn) ((tower P.zero).decode_encode v)).trans
+        (he.trans ((tower P.zero).decode_encode w).symm))
   have hl := AtLevel.ancestor_le (tree P.zero) hn ((tower P.zero).encode v)
   rw [ha] at hl
   exact hl
@@ -161,34 +164,40 @@ theorem wordDenseMatrix (A : GoodPresentation K) (hh : Hereditary K)
     {w | tagWord w ∈ Set.range (A.oldTagged hh hf roots (X := X))}
   let θ : Y → Set.range (A.oldTagged hh hf roots (X := X)) :=
     fun w => ⟨tagWord w.val,w.property⟩
-  let partial : Y → Words P (m+H) := fun w => decodeWord (L.map (θ w))
-  have hcut (w : Y) : cut hnH (partial w) = w.val := by
+  let liftWords : Y → Words P (m+H) := fun w => decodeWord (L.map (θ w))
+  have hcut (w : Y) : cut hnH (liftWords w) = w.val := by
     exact (decodeWord_ancestor hnH (L.map (θ w))).symm.trans
       ((congrArg (decodeWord (P := P)) (L.ancestor (θ w))).trans (decodeWord_tag w.val))
   have hpres : age K (A.model.initialModel (m+n)) (fun w : Y => w.val) =
-      age K (A.model.initialModel (m+H)) partial := by
-    have h := congrArg (pullAge θ) L.preserves
-    rw [← A.taggedAge_pullback,← A.taggedAge_pullback] at h
-    rw [taggedAge_word,taggedAge_word] at h
-    have hval : (fun w : Y => decodeWord ((θ w).val)) = (fun w : Y => w.val) :=
+      age K (A.model.initialModel (m+H)) liftWords := by
+    let U := Set.range (A.oldTagged hh hf roots (X := X))
+    have hLage : age K (A.model.initialModel (m+H))
+        (fun v : U => decodeWord (L.map v)) =
+        age K (A.model.initialModel (m+n)) (fun v : U => decodeWord v.val) :=
+      L.preserves
+    have h := age_family_pullback (A.model.initialModel (m+H))
+      (A.model.initialModel (m+n)) _ _ hLage θ
+    change age K (A.model.initialModel (m+H)) liftWords =
+      age K (A.model.initialModel (m+n)) (fun w : Y => decodeWord (tagWord w.val)) at h
+    have hval : (fun w : Y => decodeWord (tagWord w.val)) = (fun w : Y => w.val) :=
       funext (fun w => decodeWord_tag w.val)
     exact (congrArg (age K (A.model.initialModel (m+n))) hval).symm.trans h.symm
-  let g := completeWords Y partial
-  refine ⟨H,hMH,g,completeWords_cut hnH Y partial hcut,
-    completeWords_age hh hf A hnH Y partial hcut hpres,?_⟩
-  intro f hf heAge
+  let g := completeWords Y liftWords
+  refine ⟨H,hMH,g,completeWords_cut hnH Y liftWords hcut,
+    completeWords_age hh hf A hnH Y liftWords hcut hpres,?_⟩
+  intro f hprefix heAge
   have hbase (j : Fin e) : cut (Nat.le_add_right m n) (f j) = W j := by
     calc
       cut (Nat.le_add_right m n) (f j) =
           cut (Nat.le_add_right m r) (cut (Nat.add_le_add_left hrn m) (f j)) :=
         (cut_comp _ _ _).symm
-      _ = cut (Nat.le_add_right m r) (eta j) := congrArg (cut _) (hf j)
+      _ = cut (Nat.le_add_right m r) (eta j) := congrArg (cut _) (hprefix j)
       _ = W j := he j
   let x : (j : Fin e) → {v // v ∈ X j} := fun j =>
     ⟨coneEncodeWord (W j) (f j) (hbase j),
       coneWord_le (W j) (z j) _ hrn (by
         rw [coneWord_encode]
-        exact hf j)⟩
+        exact hprefix j)⟩
   have hold (j : Fin e) : A.oldTagged hh hf roots ⟨j,x j⟩ = tagWord (f j) := by
     have hword : decodeWord (A.oldTagged hh hf roots ⟨j,x j⟩) = f j :=
       coneWord_encode (W j) (f j) (hbase j)
@@ -208,8 +217,8 @@ theorem wordDenseMatrix (A : GoodPresentation K) (hh : Hereditary K)
   have hnew : g ∘ f = fun j => decodeWord
       (L.map ⟨A.oldTagged hh hf roots ⟨j,x j⟩,⟨⟨j,x j⟩,rfl⟩⟩) := by
     funext j
-    change completeWords Y partial (f j) = _
-    rw [completeWords_mem Y partial (f j) (hmem j)]
+    change completeWords Y liftWords (f j) = _
+    rw [completeWords_mem Y liftWords (f j) (hmem j)]
     exact congrArg (fun w => decodeWord (L.map w)) (Subtype.ext (hold j).symm)
   rw [hnew]
   exact hcolour
