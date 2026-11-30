@@ -1,0 +1,265 @@
+{
+  "schema": 1,
+  "definition": "Aged-embedding appendix only. Equal-weight theorem milestones, independent of the 43 core and 12 Section 5 obligations. Partial exact-head module builds plus transitive axiom checks certify implemented milestones; full release replay is a separate gate. A supplied left-dense structure is not a proof of existence.",
+  "tracks": [
+    {
+      "id": "A1",
+      "name": "Finite binary structures and free amalgamation",
+      "scope": "appendix",
+      "items": [
+        {
+          "id": "A101",
+          "title": "Normalized palettes, restrictions, embeddings and gluing",
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Aged.BinaryStructure",
+          "declarations": [
+            "AxiomatizedMilliken.Aged.Model.Emb.comp",
+            "AxiomatizedMilliken.Aged.Model.Emb.inverse",
+            "AxiomatizedMilliken.Aged.Model.glue",
+            "AxiomatizedMilliken.Aged.Model.glueEmbedding",
+            "AxiomatizedMilliken.Aged.Model.irreducible_in_one_side",
+            "AxiomatizedMilliken.Aged.Model.freeCover_remove_pair"
+          ]
+        },
+        {
+          "id": "A102",
+          "title": "Free-amalgamation / forbidden-irreducible equivalence",
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Aged.FreeAmalgamation",
+          "declarations": [
+            "AxiomatizedMilliken.Aged.forb_hereditary",
+            "AxiomatizedMilliken.Aged.forb_empty",
+            "AxiomatizedMilliken.Aged.forb_freeClosed",
+            "AxiomatizedMilliken.Aged.minimalBad_irreducible",
+            "AxiomatizedMilliken.Aged.exists_minimalBad",
+            "AxiomatizedMilliken.Aged.minimalBad_forb_iff",
+            "AxiomatizedMilliken.Aged.freeClosed_iff_forb"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "name": "Left-dense coding presentations and age maps",
+      "scope": "appendix",
+      "items": [
+        {
+          "id": "A201",
+          "title": "Existence of left-dense enumerated Fraïssé limit",
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Aged.LeftDenseLimit",
+          "declarations": [
+            "AxiomatizedMilliken.Aged.CoherentBases.prefix_eq",
+            "AxiomatizedMilliken.Aged.CoherentBases.limit_prefix",
+            "AxiomatizedMilliken.Aged.constructed_leftDense",
+            "AxiomatizedMilliken.Aged.bounded_embedding",
+            "AxiomatizedMilliken.Aged.allowed_over_embedding",
+            "AxiomatizedMilliken.Aged.leftDense_onePoint",
+            "AxiomatizedMilliken.Aged.embed_fin",
+            "AxiomatizedMilliken.Aged.age_eq_class",
+            "AxiomatizedMilliken.Aged.exists_leftDense",
+            "AxiomatizedMilliken.Aged.allowed_pad",
+            "AxiomatizedMilliken.Aged.extend_old",
+            "AxiomatizedMilliken.Aged.request_cofinally",
+            "AxiomatizedMilliken.Aged.chooseRequest_realizes",
+            "AxiomatizedMilliken.Aged.states_old"
+          ]
+        },
+        {
+          "id": "A202",
+          "title": "Labelled age, aged embeddings and one-level extension criterion",
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Aged.AgedRows",
+          "declarations": [
+            "AxiomatizedMilliken.Aged.age_eq_iff",
+            "AxiomatizedMilliken.Aged.AgedRow.Compatible.height_lt",
+            "AxiomatizedMilliken.Aged.AgedRow.Compatible.prefix_eq",
+            "AxiomatizedMilliken.Aged.AgedRow.successor_age_eq",
+            "AxiomatizedMilliken.Aged.AgedPrefix.snoc_restrict",
+            "AxiomatizedMilliken.Aged.AgedPrefix.snoc_last",
+            "AxiomatizedMilliken.Aged.AgedPrefix.extension_iff",
+            "AxiomatizedMilliken.Aged.AgedEmbedding.heights_strict",
+            "AxiomatizedMilliken.Aged.AgedEmbedding.prefix_eq",
+            "AxiomatizedMilliken.Aged.AgedEmbedding.first_edge_eq",
+            "AxiomatizedMilliken.Aged.AgedEmbedding.wordMap_injective"
+          ]
+        },
+        {
+          "id": "A203",
+          "title": "Immediate-successor age map (move one base vertex into test)",
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Aged.ImmediateSuccessor",
+          "declarations": [
+            "AxiomatizedMilliken.Aged.moveVertexEmbedding",
+            "AxiomatizedMilliken.Aged.move_vertex_good_iff",
+            "AxiomatizedMilliken.Aged.successorMap_injective",
+            "AxiomatizedMilliken.Aged.successor_age",
+            "AxiomatizedMilliken.Aged.age_eq_iff"
+          ]
+        },
+        {
+          "id": "A204",
+          "title": "Composition and pointwise fusion of aged embeddings",
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Aged.ProtectedFusion",
+          "declarations": [
+            "AxiomatizedMilliken.Aged.AgedRow.comp",
+            "AxiomatizedMilliken.Aged.AgedEmbedding.comp",
+            "AxiomatizedMilliken.Aged.AgedEmbedding.wordMap_comp",
+            "AxiomatizedMilliken.Aged.AgedEmbedding.comp_assoc",
+            "AxiomatizedMilliken.Aged.AgedEmbedding.comp_id_source",
+            "AxiomatizedMilliken.Aged.AgedEmbedding.comp_id_target",
+            "AxiomatizedMilliken.Aged.AgedEmbedding.fixed_wordMap",
+            "AxiomatizedMilliken.Aged.AgedEmbedding.fixed_comp",
+            "AxiomatizedMilliken.Aged.AgedEmbedding.products_split",
+            "AxiomatizedMilliken.Aged.AgedEmbedding.products_row_stable",
+            "AxiomatizedMilliken.Aged.AgedEmbedding.tailLimit_fixed",
+            "AxiomatizedMilliken.Aged.AgedEmbedding.fusionLimit_eventually",
+            "AxiomatizedMilliken.Aged.AgedEmbedding.fusion_factor",
+            "AxiomatizedMilliken.Aged.AgedEmbedding.fusion_tail",
+            "AxiomatizedMilliken.Aged.AgedEmbedding.fusion_wordMap_eventually"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "name": "Age certificate and dense matrices",
+      "scope": "appendix",
+      "items": [
+        {
+          "id": "A301",
+          "title": "P1–P4 for labelled ages on the actual word tree, with free-amalgamation zero completion",
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Aged.AgeCertificate",
+          "declarations": [
+            "AxiomatizedMilliken.Aged.Model.prefixEmbedding",
+            "AxiomatizedMilliken.Aged.GoodPresentation.profile_natural",
+            "AxiomatizedMilliken.Aged.GoodPresentation.profile_mono",
+            "AxiomatizedMilliken.Aged.GoodPresentation.profile_empty_constant",
+            "AxiomatizedMilliken.Aged.GoodPresentation.profile_zero_complete",
+            "AxiomatizedMilliken.Aged.GoodPresentation.certificate",
+            "AxiomatizedMilliken.Aged.GoodPresentation.interval_iff_age",
+            "AxiomatizedMilliken.Aged.GoodPresentation.extension_iff_age",
+            "AxiomatizedMilliken.Aged.age_eq_iff",
+            "AxiomatizedMilliken.Aged.age_zero_completion"
+          ]
+        },
+        {
+          "id": "A302",
+          "title": "Zero extension and aged dense matrices on the actual cones",
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Aged.AgedDenseMatrix",
+          "declarations": [
+            "AxiomatizedMilliken.Aged.GoodPresentation.taggedAge_pullback",
+            "AxiomatizedMilliken.Aged.GoodPresentation.ExtensionAgeMap.injective",
+            "AxiomatizedMilliken.Aged.GoodPresentation.oldTagged_injective",
+            "AxiomatizedMilliken.Aged.GoodPresentation.newTagged_ancestor",
+            "AxiomatizedMilliken.Aged.GoodPresentation.lift_joint_age",
+            "AxiomatizedMilliken.Aged.GoodPresentation.ageMap_of_lift",
+            "AxiomatizedMilliken.Aged.GoodPresentation.ambientCell_admissible",
+            "AxiomatizedMilliken.Aged.GoodPresentation.agedDenseMatrix",
+            "AxiomatizedMilliken.Aged.GoodPresentation.zero_extension_age",
+            "AxiomatizedMilliken.Aged.GoodPresentation.cone_admissible_iff_age"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "name": "Coding synchronization",
+      "scope": "appendix",
+      "items": [
+        {
+          "id": "A401",
+          "title": "Countable keyed simultaneous colour stabilization",
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Aged.Synchronization",
+          "declarations": [
+            "AxiomatizedMilliken.Aged.Synchronization.unbounded_colour",
+            "AxiomatizedMilliken.Aged.Synchronization.stages_nested",
+            "AxiomatizedMilliken.Aged.Synchronization.countable_agreement",
+            "AxiomatizedMilliken.Aged.Synchronization.keyed_agreement",
+            "AxiomatizedMilliken.Aged.Synchronization.totalize_of_valid"
+          ]
+        },
+        {
+          "id": "A402",
+          "title": "Countable zero-ray tuple indices and invariance under padding",
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Aged.ZeroRays",
+          "declarations": [
+            "AxiomatizedMilliken.Aged.ZeroRays.ray_pad",
+            "AxiomatizedMilliken.Aged.ZeroRays.tupleRays_extend",
+            "AxiomatizedMilliken.Aged.ZeroRays.countable_tupleRays",
+            "AxiomatizedMilliken.Aged.ZeroRays.countable_admissible",
+            "AxiomatizedMilliken.Aged.ZeroRays.colour_extend"
+          ]
+        },
+        {
+          "id": "A403",
+          "title": "Coding-time unboundedness and synchronization for actual age-admissible tuples",
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Aged.CodingSynchronization",
+          "declarations": [
+            "AxiomatizedMilliken.Aged.age_pad",
+            "AxiomatizedMilliken.Aged.CodingSynchronization.eligible_allowed",
+            "AxiomatizedMilliken.Aged.CodingSynchronization.eligible_pad",
+            "AxiomatizedMilliken.Aged.CodingSynchronization.rayPrefix_index",
+            "AxiomatizedMilliken.Aged.CodingSynchronization.times_unbounded",
+            "AxiomatizedMilliken.Aged.CodingSynchronization.eventually_coded",
+            "AxiomatizedMilliken.Aged.CodingSynchronization.synchronize"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "name": "Aged Ramsey theorems",
+      "scope": "appendix",
+      "items": [
+        {
+          "id": "A501",
+          "title": "Relative aged pigeonhole on one-level extensions",
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Aged.RelativeTheorem",
+          "declarations": [
+            "AxiomatizedMilliken.Aged.AgedPrefix.height_mono",
+            "AxiomatizedMilliken.Aged.extensionStem",
+            "AxiomatizedMilliken.Aged.ExtensionStem.height_bound",
+            "AxiomatizedMilliken.Aged.row_eq_of_tuple",
+            "AxiomatizedMilliken.Aged.lastTuple_inj_on_fibre",
+            "AxiomatizedMilliken.Aged.fibreColour_eq",
+            "AxiomatizedMilliken.Aged.lastTuple_coded",
+            "AxiomatizedMilliken.Aged.relativeAged",
+            "AxiomatizedMilliken.Aged.RelativeStage.coded_pigeonhole",
+            "AxiomatizedMilliken.Aged.RelativeStage.decide_row",
+            "AxiomatizedMilliken.Aged.wordDenseMatrix",
+            "AxiomatizedMilliken.Aged.completeWords_age"
+          ]
+        },
+        {
+          "id": "A502",
+          "title": "Finite-height aged Milliken by fusion",
+          "status": "implemented",
+          "module": "AxiomatizedMilliken.Aged.FiniteSource",
+          "declarations": [
+            "AxiomatizedMilliken.Aged.neutral_good",
+            "AxiomatizedMilliken.Aged.completeModel_initial",
+            "AxiomatizedMilliken.Aged.completeModel_good",
+            "AxiomatizedMilliken.Aged.finite_source_completion",
+            "AxiomatizedMilliken.Aged.FiniteSourceEmb.initial_eq",
+            "AxiomatizedMilliken.Aged.FiniteSourceEmb.coding_eq",
+            "AxiomatizedMilliken.Aged.FiniteSourceEmb.equivPrefix",
+            "AxiomatizedMilliken.Aged.FiniteSourceEmb.toPrefix_post",
+            "AxiomatizedMilliken.Aged.agedMilliken_finite_source",
+            "AxiomatizedMilliken.Aged.agedMilliken",
+            "AxiomatizedMilliken.Aged.finiteHeight_of_relative",
+            "AxiomatizedMilliken.Aged.decide_all",
+            "AxiomatizedMilliken.Aged.AgedPrefix.bounded_finite"
+          ]
+        }
+      ]
+    }
+  ]
+}

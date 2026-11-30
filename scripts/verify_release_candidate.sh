@@ -18,11 +18,14 @@ mkdir -p "$logdir"
   # revision, but separate partial axiom reports.
   core_audit_rc=0
   application_audit_rc=0
+  aged_audit_rc=0
   python3 scripts/track_status.py --build-log "$logdir/build.log" --out "$logdir" || core_audit_rc=$?
   python3 scripts/track_status.py --ledger docs/application-tracks.json \
     --build-log "$logdir/build.log" --out "$logdir/applications" || application_audit_rc=$?
-  if test "$core_audit_rc" -ne 0 || test "$application_audit_rc" -ne 0; then
-    echo "Partial audit failed at $head; see both track reports"
+  python3 scripts/track_status.py --ledger docs/aged-tracks.json \
+    --build-log "$logdir/build.log" --out "$logdir/aged" || aged_audit_rc=$?
+  if test "$core_audit_rc" -ne 0 || test "$application_audit_rc" -ne 0 || test "$aged_audit_rc" -ne 0; then
+    echo "Partial audit failed at $head; see separate track reports"
     exit 1
   fi
   if test "$build_rc" -ne 0; then
