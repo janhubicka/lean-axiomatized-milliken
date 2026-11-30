@@ -52,3 +52,5 @@ import AxiomatizedMilliken.Aged.RelativeTheorem
 import AxiomatizedMilliken.Aged.FiniteSource
 
 import AxiomatizedMilliken.Aged.ScopeAudit
+
+import AxiomatizedMilliken.Applications.Tetrahedron.Valuation

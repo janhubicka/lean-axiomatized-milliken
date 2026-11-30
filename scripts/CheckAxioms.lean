@@ -622,3 +622,17 @@ import AxiomatizedMilliken
 #print axioms AxiomatizedMilliken.Aged.nonempty_finiteSourceEmb
 #print axioms AxiomatizedMilliken.Aged.extend_agedPrefix
 #print axioms AxiomatizedMilliken.Aged.nonempty_agedEmbedding
+
+#print axioms AxiomatizedMilliken.Applications.Tetrahedron.finite_level
+#print axioms AxiomatizedMilliken.Applications.Tetrahedron.edge_tetrahedron_free
+#print axioms AxiomatizedMilliken.Applications.Tetrahedron.edge_mono_free
+#print axioms AxiomatizedMilliken.Applications.Tetrahedron.padded_bit
+#print axioms AxiomatizedMilliken.Applications.Tetrahedron.padded_coding_bit
+#print axioms AxiomatizedMilliken.Applications.Tetrahedron.padded_pass
+#print axioms AxiomatizedMilliken.Applications.Tetrahedron.padded_even_row
+#print axioms AxiomatizedMilliken.Applications.Tetrahedron.padded_duplicate
+#print axioms AxiomatizedMilliken.Applications.Tetrahedron.padded_final_zero
+#print axioms AxiomatizedMilliken.Applications.Tetrahedron.paddedVertex_injective
+#print axioms AxiomatizedMilliken.Applications.Tetrahedron.padded_edge_iff
+#print axioms AxiomatizedMilliken.Applications.Tetrahedron.padded_mono_edge_iff
+#print axioms AxiomatizedMilliken.Applications.Tetrahedron.common_ones_of_profile
