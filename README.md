@@ -23,21 +23,21 @@ The verified core and Section 5 baseline is [496dbabd](https://github.com/janhub
 passed the full build, all 55 milestones, the complete transitive-axiom audit and fresh kernel replay.
 
 The aged appendix is tracked independently in [PR #3](https://github.com/janhubicka/lean-axiomatized-milliken/pull/3).
-The most recent completed partial audit recorded here is [run 46291662090](https://github.com/janhubicka/lean-axiomatized-milliken/actions/runs/46291662090)
-at 3ba57c236f8a0a46f639e3d922858bc23bd495d7:
+The most recent completed partial audit recorded here is [run 46305174068](https://github.com/janhubicka/lean-axiomatized-milliken/actions/runs/46305174068)
+at 4ed27b6b7b52ea1fe35014a5ef5e28e47b659b04:
 
 | Scope | Implemented | Validated |
 |---|---:|---:|
 | [Main theorem and Ellentuck](docs/validation-tracks.json) | 43/43 | 43/43 |
 | [Section 5 applications](docs/application-tracks.json) | 12/12 | 12/12 |
-| [Aged appendix](docs/aged-tracks.json) | 13/13 | 12/13 |
-| Total | 68/68 | 67/68 |
+| [Aged appendix](docs/aged-tracks.json) | 13/13 | 13/13 |
+| Total | 68/68 | 68/68 |
 
 These are equal-weight checklist counts, not effort estimates. Partial
 compilation and axiom evidence is not a full release replay. See
 [core architecture](docs/VALIDATION.md), [applications](docs/APPLICATION-VALIDATION.md)
 and [appendix validation](docs/AGED-VALIDATION.md) for exact revisions and the
-remaining scope. The remaining milestone is the arbitrary finite-source transport; the latest run reports only a round-trip row equality error. Full appendix replay is pending.
+remaining scope. All 68 tracked milestones pass the partial axiom reports. The supplementary countable-source scope proof still has a row projection elaboration error; full appendix replay is pending.
 
 The AxiomatizedMilliken/Aged/ directory implements the normalized binary
 structure model, labelled-age certificates, coding synchronization,

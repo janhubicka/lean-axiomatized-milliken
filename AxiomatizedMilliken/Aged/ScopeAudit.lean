@@ -124,7 +124,9 @@ theorem extend_agedPrefix (hh : Hereditary K) (hf : FreeClosed K)
   refine ⟨H,?_⟩
   apply AgedPrefix.ext_rows
   intro n hn
-  exact congrArg (fun a : AgedPrefix A B k => a.row n hn) (hbase (n+1))
+  have he := congrArg (fun a : AgedPrefix A B k => a.row n hn) (hbase (n+1))
+  change (G (n+1)).row n (by omega) = f.row n hn
+  exact he
 
 theorem nonempty_agedEmbedding (hh : Hereditary K) (hf : FreeClosed K)
     (hD : LeftDense B) : Nonempty (AgedEmbedding A B) := by
